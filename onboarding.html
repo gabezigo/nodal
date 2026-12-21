@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nodal — Onboarding</title>
+  <link rel="icon" href="./favicon.svg?v=e08a62" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #3a3938;
+      --frame: #232221;
+      --rail: #1c1b19;
+      --surface: #2a2927;
+      --hover: #32302e;
+      --fg: #f7f3ef;
+      --secondary: #d9d0ca;
+      --muted: #8d8682;
+      --line: rgba(240, 227, 222, 0.09);
+      --line-strong: rgba(240, 227, 222, 0.16);
+      --accent: #e08a62;
+      --danger: #e07a82;
+      --radius-frame: 1.25rem;
+      --radius-card: 0.85rem;
+      --radius-control: 0.7rem;
+      --sel-border: color-mix(in srgb, var(--accent) 28%, transparent);
+      --sel-bg: color-mix(in srgb, var(--accent) 5%, var(--surface));
+      --sel-icon: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--secondary);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+    .frame {
+      width: 100%;
+      max-width: 1080px;
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      overflow: hidden;
+      border-radius: var(--radius-frame);
+      border: 1px solid var(--line);
+      background: var(--frame);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+    }
+    .rail {
+      position: relative;
+      overflow: hidden;
+      background: var(--rail);
+      border-right: 1px solid var(--line);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .rail-inner { position: relative; z-index: 1; }
+    .logo { display: flex; align-items: center; gap: 0.625rem; color: var(--accent); }
+    .logo svg.mark { width: 24px; height: 24px; }
+    .steps { list-style: none; margin: 3.5rem 0 0; padding: 0; display: flex; flex-direction: column; }
+    .step {
+      position: relative;
+      display: flex;
+      gap: 0.875rem;
+      padding-bottom: 1.75rem;
+    }
+    .step:last-child { padding-bottom: 0; }
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 12.5px;
+      top: 28px;
+      bottom: 2px;
+      width: 1px;
+      background: var(--line);
+    }
+    .step.is-done:not(:last-child)::before,
+    .is-finished .step:not(:last-child)::before {
+      background: color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+    .marker {
+      position: relative;
+      z-index: 1;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step.is-active .marker {
+      border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+      color: var(--fg);
+    }
+    .step.is-done .marker,
+    .is-finished .marker {
+      border-color: transparent;
+      background: var(--accent);
+      color: var(--rail);
+    }
+    .step-title { display: block; font-size: 13.5px; font-weight: 500; line-height: 1.25; color: var(--muted); }
+    .step.is-active .step-title,
+    .step.is-done .step-title,
+    .is-finished .step-title { color: var(--fg); }
+    .step-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+    .motif {
+      pointer-events: none;
+      position: absolute;
+      left: -2rem;
+      bottom: -1.5rem;
+      width: 300px;
+      height: 250px;
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem;
+    }
+    .stage-inner { width: 100%; max-width: 420px; margin: auto 0; }
+    .panel { display: none; }
+    .panel.is-on { display: block; }
+    .head { text-align: center; margin-bottom: 2rem; }
+    .badge {
+      width: 42px; height: 42px; margin: 0 auto 1.25rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--secondary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      text-wrap: balance;
+    }
+    .sub {
+      margin: 0.5rem auto 0;
+      max-width: 34ch;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+    .stack { display: flex; flex-direction: column; gap: 0.625rem; }
+    .choice, .tile, .win {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: inherit;
+      text-align: left;
+      border-radius: var(--radius-card);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .choice:hover, .tile:hover, .win:hover {
+      border-color: var(--line-strong);
+      background: var(--hover);
+    }
+    .choice.is-on, .tile.is-on, .win.is-on {
+      border-color: var(--sel-border);
+      background: var(--sel-bg);
+    }
+    .choice { display: flex; align-items: flex-start; gap: 0.875rem; padding: 0.875rem 1rem; }
+    .choice-ico {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 0.7rem;
+      border: 1px solid var(--line);
+      background: var(--rail);
+      color: var(--secondary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .choice.is-on .choice-ico { border-color: var(--sel-icon); color: var(--accent); }
+    .choice strong { display: block; font-size: 14px; font-weight: 500; color: var(--fg); }
+    .choice > span:not(.choice-ico) { display: block; }
+    .choice > span:not(.choice-ico) > span {
+      display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--muted);
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+    .tile {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.75rem 0.875rem;
+    }
+    .tile-left { display: flex; align-items: center; gap: 0.625rem; min-width: 0; color: var(--muted); }
+    .tile.is-on .tile-left { color: var(--accent); }
+    .tile-left span { color: var(--fg); font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .check { color: var(--line-strong); display: flex; }
+    .tile.is-on .check { color: var(--accent); }
+    .wins { margin-bottom: 1.25rem; }
+    .win { display: flex; align-items: center; gap: 0.625rem; padding: 0.875rem; color: var(--muted); }
+    .win.is-on { color: var(--accent); }
+    .win span { color: var(--fg); font-size: 13px; font-weight: 500; }
+    label.field { display: block; margin-bottom: 0.375rem; font-size: 13px; font-weight: 500; color: var(--secondary); }
+    input[type="text"] {
+      width: 100%;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--fg);
+      font: inherit;
+      font-size: 13.5px;
+      padding: 0.75rem 0.875rem;
+      outline: none;
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .summary {
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 0.75rem 1rem; font-size: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row:last-child { border-bottom: 0; }
+    .row b { font-weight: 500; color: var(--fg); text-align: right; }
+    .row em { font-style: normal; color: var(--muted); flex-shrink: 0; }
+    .note {
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--rail);
+      padding: 0.75rem 0.875rem;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .err { min-height: 1.25rem; margin-top: 0.75rem; text-align: center; font-size: 12.5px; color: var(--danger); }
+    .err.is-muted { color: var(--muted); }
+    .actions { margin-top: 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .primary, .ghost {
+      height: 44px; width: 100%;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .primary:hover:not(:disabled), .ghost:hover { background: var(--hover); }
+    .primary:disabled { opacity: 0.6; }
+    .back {
+      border: 0; background: none; color: var(--muted); font-size: 13px; padding: 0.25rem 0.5rem;
+    }
+    .back:hover:not(:disabled) { color: var(--fg); }
+    .back:disabled { opacity: 0.35; }
+    .post { display: none; gap: 0.625rem; margin-top: 0.75rem; }
+    .post.is-on { display: flex; }
+    .ghost { flex: 1; border-color: var(--line); color: var(--secondary); font-size: 13.5px; font-weight: 400; }
+    .ghost:hover { color: var(--fg); border-color: var(--line-strong); }
+    .dots { margin-top: 2rem; display: flex; justify-content: center; gap: 0.375rem; }
+    .dot { height: 6px; width: 6px; border-radius: 999px; background: var(--line-strong); transition: width 0.2s, background 0.2s; }
+    .dot.is-done { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .dot.is-on { width: 20px; background: var(--accent); }
+    @media (max-width: 860px) {
+      .page { padding: 1rem; align-items: stretch; }
+      .frame { grid-template-columns: 1fr; min-height: 0; }
+      .rail { border-right: 0; border-bottom: 1px solid var(--line); }
+      .steps { margin-top: 1.5rem; flex-direction: row; gap: 1rem; overflow-x: auto; }
+      .step { flex-direction: column; gap: 0.5rem; min-width: 140px; padding-bottom: 0; }
+      .step::before, .step-sub { display: none; }
+      .stage { padding: 2rem 1.25rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="frame" id="frame">
+      <aside class="rail">
+        <div class="rail-inner">
+          <div class="logo">
+            <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <mask id="nodal-mark">
+                  <rect width="32" height="32" fill="white"></rect>
+                  <rect x="-5" y="14" width="40" height="4" fill="black" transform="rotate(-45 16 16)"></rect>
+                </mask>
+              </defs>
+              <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="6" mask="url(#nodal-mark)"></circle>
+              <circle cx="16" cy="16" r="2.5" fill="currentColor"></circle>
+            </svg>
+            <svg viewBox="0 0 75 36" width="75" height="36" xmlns="http://www.w3.org/2000/svg" aria-label="Nodal">
+              <defs>
+                <mask id="mask-nodal">
+                  <rect width="100%" height="100%" fill="white"></rect>
+                  <rect x="-10" y="16" width="100" height="1.5" fill="black" transform="rotate(-45 28 18)"></rect>
+                </mask>
+              </defs>
+              <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#mask-nodal)">Nodal</text>
+            </svg>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+        <svg class="motif" viewBox="0 0 300 250" aria-hidden="true">
+          <defs>
+            <pattern id="dotgrid" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="1.15" cy="1.15" r="1.05" fill="rgba(232, 220, 212, 0.34)"></circle>
+            </pattern>
+            <mask id="logo-cut">
+              <rect width="300" height="250" fill="black"></rect>
+              <circle cx="108" cy="168" r="72" fill="white"></circle>
+              <circle cx="108" cy="168" r="48" fill="black"></circle>
+              <rect x="28" y="156" width="168" height="24" fill="black" transform="rotate(-45 108 168)"></rect>
+              <circle cx="108" cy="168" r="9" fill="white"></circle>
+            </mask>
+            <radialGradient id="fade" cx="28%" cy="82%" r="62%">
+              <stop offset="0%" stop-color="white"></stop>
+              <stop offset="55%" stop-color="white"></stop>
+              <stop offset="100%" stop-color="black"></stop>
+            </radialGradient>
+            <mask id="fade-mask"><rect width="300" height="250" fill="url(#fade)"></rect></mask>
+          </defs>
+          <g mask="url(#fade-mask)">
+            <rect width="300" height="250" fill="url(#dotgrid)" mask="url(#logo-cut)"></rect>
+          </g>
+        </svg>
+      </aside>
+      <section class="stage">
+        <div class="stage-inner">
+          <div class="panel is-on" data-panel="0"></div>
+          <div class="panel" data-panel="1"></div>
+          <div class="panel" data-panel="2"></div>
+          <div class="panel" data-panel="3"></div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="actions" id="nav">
+            <button type="button" class="primary" id="next">Continue</button>
+            <button type="button" class="back" id="back" disabled>Back</button>
+          </div>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const WEBHOOK_URL = "";
+    const ICO = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    const svg = (inner, extra) => `<svg ${extra || ICO}>${inner}</svg>`;
+    const PATH_LABELS = { self_guided: "Self-guided tour", live_human: "Live call with a human", none: "No onboarding" };
+    const ROUTING = {
+      self_guided: "n8n routing: create onboarding ticket, ping Slack, and open workspace with the start-when-ready prompt.",
+      live_human: "n8n routing: create onboarding ticket, email calendar booking link, ping CS in Slack, and set status to In Progress.",
+      none: "n8n routing: skip ticket creation, mark onboarding Done in CRM, and redirect straight to the workspace."
+    };
+    const STEPS = [
+      ["Onboarding path", "Choose how you start"],
+      ["Your workflow", "Features you use"],
+      ["First win", "Early momentum"],
+      ["Ready to go", "Routing summary"]
+    ];
+    const CHECK = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12L10.6667 15L16 9"/></svg>`;
+    const CIRCLE = (on) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z" ${on ? 'fill="currentColor"' : ""}></path><path d="M8 12L10.6667 15L16 9" ${on ? 'stroke="#1c1b19"' : ""}></path></svg>`;
+
+    const state = {
+      step: 0,
+      path: "self_guided",
+      features: ["Issues & Tracking"],
+      firstWin: "Plan our first sprint",
+      note: "",
+      done: false,
+      sending: false
+    };
+
+    const panels = [...document.querySelectorAll(".panel")];
+    const err = document.getElementById("err");
+    const next = document.getElementById("next");
+    const back = document.getElementById("back");
+    const nav = document.getElementById("nav");
+    const frame = document.getElementById("frame");
+
+    function payload() {
+      return {
+        product: "nodal",
+        onboarding_path: state.path,
+        create_ticket: state.path !== "none",
+        workflow_features: state.path === "none" ? [] : state.features,
+        first_win: state.path === "none" ? null : state.firstWin,
+        context_note: state.path === "none" ? null : state.note.trim() || null,
+        submitted_at: new Date().toISOString()
+      };
+    }
+
+    function head(icon, title, sub) {
+      return `<div class="head"><div class="badge">${icon}</div><h1>${title}</h1><p class="sub">${sub}</p></div>`;
+    }
+
+    function paintSteps() {
+      document.getElementById("steps").innerHTML = STEPS.map(([title, sub], i) => {
+        const active = !state.done && i === state.step;
+        const complete = state.done || i < state.step;
+        return `<li class="step${active ? " is-active" : ""}${complete ? " is-done" : ""}">
+          <span class="marker">${complete ? CHECK : i + 1}</span>
+          <span><span class="step-title">${title}</span><span class="step-sub">${sub}</span></span>
+        </li>`;
+      }).join("");
+      frame.classList.toggle("is-finished", state.done);
+      document.getElementById("dots").innerHTML = [0, 1, 2, 3].map((i) => {
+        const on = i === state.step && !state.done;
+        const done = state.done || i < state.step;
+        return `<span class="dot${on ? " is-on" : ""}${done ? " is-done" : ""}"></span>`;
+      }).join("");
+    }
+
+    function render() {
+      panels.forEach((p, i) => p.classList.toggle("is-on", i === state.step));
+      paintSteps();
+      err.textContent = "";
+      err.classList.remove("is-muted");
+      next.textContent = state.sending ? "Sending..." : state.step === 3 ? "Complete setup" : "Continue";
+      next.disabled = state.sending;
+      back.disabled = state.sending || state.step === 0 || state.done;
+      nav.style.display = state.done ? "none" : "flex";
+    }
+
+    function choice(value, icon, title, body) {
+      const on = state.path === value;
+      return `<button type="button" class="choice${on ? " is-on" : ""}" data-path="${value}">
+        <span class="choice-ico">${icon}</span>
+        <span><strong>${title}</strong><span>${body}</span></span>
+      </button>`;
+    }
+
+    panels[0].innerHTML = head(
+      svg('<path d="M15 19C15 20.6569 13.6569 22 12 22C10.3431 22 9 20.6569 9 19C9 17.3431 10.3431 16 12 16C13.6569 16 15 17.3431 15 19ZM12 16C12 13.7909 13.7909 12 16 12L22 12M19 9L22 12L19 15M12 9L12 2M9 5L12 2L15 5M9 12L2 12M5 15L2 12L5 9"/>'),
+      "How do you want to onboard?",
+      "Pick the format that fits your team. We only train on what matters."
+    ) + `<div class="stack">
+      ${choice("self_guided", svg('<path d="M6 5H5.5C3.567 5 2 6.567 2 8.5C2 10.433 3.567 12 5.5 12H15.5C17.433 12 19 13.567 19 15.5C19 17.433 17.433 19 15.5 19H8M8 19C8 20.657 6.6569 22 5 22C3.3431 22 2 20.657 2 19C2 17.343 3.3431 16 5 16C6.6569 16 8 17.343 8 19ZM6 2.558V7.442C6 7.856 6.4361 8.126 6.8067 7.94L11.6919 5.498C12.1027 5.293 12.1027 4.707 11.6919 4.502L6.8067 2.06C6.4361 1.874 6 2.144 6 2.558ZM22 5C22 6.657 20.6569 8 19 8C17.3431 8 16 6.657 16 5C16 3.343 17.3431 2 19 2C20.6569 2 22 3.343 22 5Z"/>'), "Self-guided tour", "Interactive walkthrough inside Nodal, with a start-when-ready prompt.")}
+      ${choice("live_human", svg('<path d="M10 20L5 20C3.3431 20 2 18.6569 2 17L2 7C2 5.3431 3.3431 4 5 4L19 4C20.6569 4 22 5.3431 22 7L22 7M6.5 9.77C6.5 9.17 7.1106 8.8 7.5813 9.12L11.3339 11.67C11.5554 11.82 11.5554 12.18 11.3339 12.33L7.5813 14.88C7.1106 15.2 6.5 14.83 6.5 14.23L6.5 9.77ZM18 10C19.1046 10 20 10.8954 20 12C20 13.1046 19.1046 14 18 14C16.8954 14 16 13.1046 16 12C16 10.8954 16.8954 10 18 10ZM14 20C14 18.8954 14.8954 18 16 18L20 18C21.1046 18 22 18.8954 22 20"/>'), "Live call with a human", "Finish this form to receive a booking link and auto-create an onboarding ticket.")}
+      ${choice("none", svg('<path d="M16 3L22 9M22 3L16 9M8 13H10C13.3137 13 16 15.6863 16 19V20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20V19C2 15.6863 4.68629 13 8 13ZM9 3C10.6569 3 12 4.34315 12 6C12 7.65685 10.6569 9 9 9C7.34315 9 6 7.65685 6 6C6 4.34315 7.34315 3 9 3Z"/>'), "No onboarding", "Skip straight to the workspace and mark onboarding complete in your CRM.")}
+    </div>`;
+
+    const FEATURES = [
+      ["Issues & Tracking", `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 4.75V4.25C1 2.45507 2.45507 1 4.25 1H4.75C5.16421 1 5.5 1.33579 5.5 1.75C5.5 2.16421 5.16421 2.5 4.75 2.5H4.25C3.2835 2.5 2.5 3.2835 2.5 4.25V4.75C2.5 5.16421 2.16421 5.5 1.75 5.5C1.33579 5.5 1 5.16421 1 4.75Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.25 1L11.75 1C13.5449 1 15 2.45507 15 4.25V4.75L14.9961 4.82715C14.9575 5.20512 14.6382 5.5 14.25 5.5C13.8618 5.5 13.5425 5.20512 13.5039 4.82715L13.5 4.75V4.25C13.5 3.2835 12.7165 2.5 11.75 2.5H11.25C10.8358 2.5 10.5 2.16421 10.5 1.75C10.5 1.33579 10.8358 1 11.25 1Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M4.75 14.9951H4.25C2.45507 14.9951 1 13.54 1 11.7451L1 11.2451L1.00391 11.168C1.04253 10.79 1.36183 10.4951 1.75 10.4951C2.13817 10.4951 2.45747 10.79 2.49609 11.168L2.5 11.2451V11.7451C2.5 12.7116 3.2835 13.4951 4.25 13.4951H4.75C5.16421 13.4951 5.5 13.8309 5.5 14.2451C5.5 14.6593 5.16421 14.9951 4.75 14.9951Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.25 15H11.75C13.5449 15 15 13.5449 15 11.75V11.25L14.9961 11.1729C14.9575 10.7949 14.6382 10.5 14.25 10.5C13.8618 10.5 13.5425 10.7949 13.5039 11.1729L13.5 11.25V11.75C13.5 12.7165 12.7165 13.5 11.75 13.5H11.25C10.8358 13.5 10.5 13.8358 10.5 14.25C10.5 14.6642 10.8358 15 11.25 15Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z"/></svg>`],
+      ["Sprints & Cycles", svg('<path d="M20.1806 7.3661C21.3618 8.9482 22 10.8697 22 12.8441C22 13.2036 21.9789 13.5628 21.9366 13.9198M13.9197 21.9367C13.5627 21.9789 13.2035 22.0001 12.844 22.0001C10.8696 22.0001 8.9481 21.3619 7.3661 20.1806M4.4317 9.2294C5.3575 7.0748 7.0747 5.3575 9.2293 4.4317M17.2138 4C17.2138 5.1046 16.3183 6 15.2138 6C14.1092 6 13.2138 5.1046 13.2138 4C13.2138 2.8954 14.1092 2 15.2138 2C16.3183 2 17.2138 2.8954 17.2138 4ZM21.3183 19.3183C21.3183 20.4229 20.4229 21.3183 19.3183 21.3183C18.2137 21.3183 17.3183 20.4229 17.3183 19.3183C17.3183 18.2138 18.2137 17.3183 19.3183 17.3183C20.4229 17.3183 21.3183 18.2138 21.3183 19.3183ZM6 15.2138C6 16.3184 5.1045 17.2138 4 17.2138C2.8954 17.2138 2 16.3184 2 15.2138C2 14.1092 2.8954 13.2138 4 13.2138C5.1045 13.2138 6 14.1092 6 15.2138Z"/>')],
+      ["Roadmaps & Timeline", svg('<path d="M3 3L3 19C3 20.1046 3.8954 21 5 21L21 21M7 7L12 7M10 12L16 12M13 17L16 17"/><path d="M19.5492 2.3739L20.1373 3.8648C20.3173 4.3213 20.6787 4.6827 21.1352 4.8627L22.6261 5.4508C22.8518 5.5397 23 5.7576 23 6C23 6.2424 22.8518 6.4603 22.6261 6.5492L21.1352 7.1373C20.6787 7.3173 20.3173 7.6787 20.1373 8.1352L19.5492 9.6261C19.4603 9.8518 19.2424 10 19 10C18.7576 10 18.5397 9.8518 18.4508 9.6261L17.8627 8.1352C17.6827 7.6787 17.3213 7.3173 16.8648 7.1373L15.3739 6.5492C15.1482 6.4603 15 6.2424 15 6C15 5.7576 15.1482 5.5397 15.3739 5.4508L16.8648 4.8627C17.3213 4.6827 17.6827 4.3213 17.8627 3.8648L18.4508 2.3739C18.5397 2.1482 18.7576 2 19 2C19.2424 2 19.4603 2.1482 19.5492 2.3739Z" fill="currentColor" stroke="none"/>')],
+      ["Docs & Specs", svg('<path d="M4 11V6C4 3.79086 5.79086 2 8 2H14L20 8V11M14 2V5C14 6.65685 15.3431 8 17 8H20"/><path d="M2.75 15.25H4.69C5.77 15.25 6.64 16.11 6.64 17.17V20.33C6.64 21.39 5.77 22.25 4.69 22.25H2.75M12.13 15.25C13.2 15.25 14.07 16.11 14.07 17.17V20.33C14.07 21.39 13.2 22.25 12.13 22.25C11.06 22.25 10.19 21.39 10.19 20.33V17.17C10.19 16.11 11.06 15.25 12.13 15.25ZM21.25 16.21C20.81 15.46 19.91 15.09 19.06 15.31C18.21 15.54 17.62 16.3 17.62 17.17V20.33C17.62 21.2 18.21 21.96 19.06 22.18C19.91 22.41 20.81 22.04 21.25 21.29"/>', 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"')],
+      ["GitHub / GitLab Sync", svg('<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 15.8V12a3 3 0 0 0-3-3H6"/>')],
+      ["Slack Alerts", svg('<path d="M12 3C14.7614 3 17 5.23858 17 8C17 13 19 14 19 15C19 15.5523 18.5523 16 18 16H6C5.44772 16 5 15.5523 5 15C5 14 7 13 7 8C7 5.23858 9.23858 3 12 3ZM10.2679 20C10.6252 20.6188 11.2855 21 12 21C12.7145 21 13.3748 20.6188 13.7321 20M21 8C21 6.22 20.4722 4.48 19.4833 3M3 8C3 6.22 3.5278 4.48 4.5167 3"/>')]
+    ];
+
+    function paintFeatures() {
+      const wf = svg('<path d="M3 6L6 6C7.5 6 8.9 6.8 9.6 8.1L10.2387 9.1379M13.7613 14.8621L14.4 15.9C15.1 17.2 16.5 18 18 18L21 18M11 13.625L14.4 8.1C15.1 6.8 16.5 6 18 6L21 6M18 3L21 6L18 9M18 15L21 18L18 21"/><path d="M5.4119 16.2804L5.853 17.3986C5.988 17.741 6.259 18.012 6.6014 18.147L7.7196 18.5881C7.8888 18.6548 8 18.8182 8 19C8 19.1818 7.8888 19.3452 7.7196 19.4119L6.6014 19.853C6.259 19.988 5.988 20.259 5.853 20.6014L5.4119 21.7196C5.3452 21.8888 5.1818 22 5 22C4.8182 22 4.6548 21.8888 4.5881 21.7196L4.147 20.6014C4.012 20.259 3.741 19.988 3.3986 19.853L2.2804 19.4119C2.1112 19.3452 2 19.1818 2 19C2 18.8182 2.1112 18.6548 2.2804 18.5881L3.3986 18.147C3.741 18.012 4.012 17.741 4.147 17.3986L4.5881 16.2804C4.6548 16.1112 4.8182 16 5 16C5.1818 16 5.3452 16.1112 5.4119 16.2804Z" fill="currentColor" stroke="none"/>');
+      panels[1].innerHTML = head(wf, "What does your workflow look like?", "Select only the capabilities you need so onboarding stays focused.")
+        + `<div class="grid">${FEATURES.map(([label, icon]) => {
+          const on = state.features.includes(label);
+          return `<button type="button" class="tile${on ? " is-on" : ""}" data-feature="${label}"><span class="tile-left">${icon}<span>${label}</span></span><span class="check">${CIRCLE(on)}</span></button>`;
+        }).join("")}</div>`;
+    }
+
+    const WINS = [
+      ["Plan our first sprint", svg('<path d="M11 21H6C4.34315 21 3 19.6569 3 18V8C3 6.34315 4.34315 5 6 5H18C19.6569 5 21 6.34315 21 8V11M7 11H17M8 3V7M16 3V7M15 18L17 20L21 16"/>')],
+      ["Triage bugs cleanly", svg('<path d="M2 4H22M2 11H22M2 18H6M10 18H14M18 18L20 20L22 16"/>')],
+      ["Auto-link pull requests", svg('<path d="M6 21V9M18 15V10C18 7.79086 16.2091 6 14 6H13M6 3C7.6569 3 9 4.3431 9 6C9 7.6569 7.6569 9 6 9C4.3431 9 3 7.6569 3 6C3 4.3431 4.3431 3 6 3ZM18 15C19.6569 15 21 16.3431 21 18C21 19.6569 19.6569 21 18 21C16.3431 21 15 19.6569 15 18C15 16.3431 16.3431 15 18 15Z"/>')],
+      ["Share a roadmap", svg('<path d="M5 5L16.7192 5C16.9029 5 17.0829 5.0506 17.2397 5.1461L20.5205 7.1461C21.1599 7.5359 21.1599 8.4641 20.5205 8.8539L17.2397 10.8539C17.0829 10.9494 16.9029 11 16.7192 11L5 11C3.8954 11 3 10.1046 3 9L3 7C3 5.8954 3.8954 5 5 5ZM12 2L12 5M12 11L12 22M8 22L16 22"/>')]
+    ];
+
+    function paintWins() {
+      panels[2].innerHTML = head(
+        svg('<path d="M2 17L8.5 10.5L13.5 15.5L21.4 7.6M16 7H21.5C21.7761 7 22 7.22386 22 7.5V13"/>'),
+        "What counts as a win today?",
+        "Helps us prioritize the first action inside your workspace."
+      ) + `<div class="grid wins">${WINS.map(([label, icon]) => {
+        const on = state.firstWin === label;
+        return `<button type="button" class="win${on ? " is-on" : ""}" data-win="${label}">${icon}<span>${label}</span></button>`;
+      }).join("")}</div>
+      <label class="field" for="winNote">Optional context for your team or n8n ticket</label>
+      <input id="winNote" type="text" placeholder="Example: migrating 12 engineers from Jira this week" value="${state.note.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}" />`;
+      document.getElementById("winNote").addEventListener("input", (e) => { state.note = e.target.value; });
+    }
+
+    function openWorkspace() {
+      const features = {
+        "Issues & Tracking": "issues", "Sprints & Cycles": "sprints", "Roadmaps & Timeline": "roadmaps",
+        "Docs & Specs": "docs", "GitHub / GitLab Sync": "integrations", "Slack Alerts": "integrations"
+      };
+      const prefs = {
+        state: state.path === "none" ? "complete" : state.path === "live_human" ? "later" : "prompt",
+        features: state.path === "none" ? [] : [...new Set(state.features.map(name => features[name]).filter(Boolean))],
+        done: []
+      };
+      try { localStorage.setItem("nodal_onboarding", JSON.stringify(prefs)); } catch {}
+      location.href = "./app.html";
+    }
+
+    function paintSummary() {
+      const p = payload();
+      const icon = state.done ? CIRCLE(true) : svg('<path d="M12.4382 2.1011L21.4382 6.4886C22.1873 6.8538 22.1873 7.9212 21.4382 8.2864L12.4382 12.6739C12.1616 12.8087 11.8384 12.8087 11.5618 12.6739L2.5618 8.2864C1.8127 7.9212 1.8127 6.8538 2.5618 6.4886L11.5618 2.1011C11.8384 1.9663 12.1616 1.9663 12.4382 2.1011ZM2 12.625L11.5618 17.2864C11.7001 17.3538 11.85 17.3875 12 17.3875M2 17.2375L11.5618 21.8989C11.7001 21.9663 11.85 22 12 22M16 19L18 21L22 17"/>');
+      panels[3].innerHTML = head(
+        icon,
+        state.done ? (WEBHOOK_URL ? "Setup dispatched" : "Ready to explore") : "Ready to route",
+        WEBHOOK_URL ? (state.done ? "Your routing preferences are recorded." : "Review your selections before sending to n8n.") : (state.done ? "Open your workspace to apply these preferences in this browser." : "Review your selections before opening Nodal.")
+      ) + `<div class="summary">
+        <div class="row"><em>Onboarding path</em><b>${PATH_LABELS[p.onboarding_path]}</b></div>
+        <div class="row"><em>Workflow features</em><b>${p.workflow_features.length ? p.workflow_features.join(", ") : "Skipped"}</b></div>
+        <div class="row"><em>First win</em><b>${p.first_win || "Skipped"}</b></div>
+        <div class="row"><em>Context note</em><b id="context-note"></b></div>
+      </div>
+      <p class="note">${WEBHOOK_URL ? ROUTING[p.onboarding_path] : "Demo mode · No ticket or email will be sent."}</p>
+      ${state.done ? '<button type="button" class="primary" id="open-app" onclick="openWorkspace()">Open workspace →</button>' : ""}
+      <div class="post${state.done ? " is-on" : ""}">
+        <button type="button" class="ghost" id="restart">Start over</button>
+        <button type="button" class="ghost" id="copy">Copy payload</button>
+      </div>`;
+      document.getElementById('context-note').textContent = p.context_note || "None";
+      const restart = document.getElementById("restart");
+      const copy = document.getElementById("copy");
+      if (restart) restart.onclick = () => {
+        state.step = 0; state.path = "self_guided"; state.features = ["Issues & Tracking"];
+        state.firstWin = "Plan our first sprint"; state.note = ""; state.done = false;
+        paintAll();
+      };
+      if (copy) copy.onclick = async () => {
+        const body = JSON.stringify(payload(), null, 2);
+        try { await navigator.clipboard.writeText(body); }
+        catch {
+          const ta = document.createElement("textarea");
+          ta.value = body; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        err.textContent = "Payload JSON copied.";
+        err.classList.add("is-muted");
+      };
+    }
+
+    function paintAll() {
+      paintFeatures();
+      paintWins();
+      paintSummary();
+      panels[0].querySelectorAll("[data-path]").forEach((btn) => {
+        btn.classList.toggle("is-on", btn.dataset.path === state.path);
+      });
+      render();
+    }
+
+    document.body.addEventListener("click", (e) => {
+      const pathBtn = e.target.closest("[data-path]");
+      if (pathBtn) { state.path = pathBtn.dataset.path; paintAll(); return; }
+      const feat = e.target.closest("[data-feature]");
+      if (feat) {
+        const v = feat.dataset.feature;
+        state.features = state.features.includes(v) ? state.features.filter((x) => x !== v) : [...state.features, v];
+        paintFeatures();
+        return;
+      }
+      const win = e.target.closest("[data-win]");
+      if (win) { state.firstWin = win.dataset.win; paintWins(); }
+    });
+
+    next.onclick = async () => {
+      err.textContent = "";
+      if (state.step === 0) { state.step = state.path === "none" ? 3 : 1; paintSummary(); render(); return; }
+      if (state.step === 1) {
+        if (!state.features.length) { err.textContent = "Select at least one workflow feature."; return; }
+        state.step = 2; render(); return;
+      }
+      if (state.step === 2) { state.step = 3; paintSummary(); render(); return; }
+      state.sending = true; render();
+      const body = payload();
+      try {
+        if (WEBHOOK_URL) {
+          const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+        state.done = true;
+      } catch {
+        state.done = false;
+      } finally {
+        state.sending = false;
+        paintSummary();
+        render();
+        if (!state.done) err.textContent = "Could not reach the webhook. Please try again.";
+      }
+    };
+
+    back.onclick = () => {
+      if (state.done) return;
+      state.step = state.step === 3 && state.path === "none" ? 0 : Math.max(0, state.step - 1);
+      render();
+    };
+
+    paintAll();
+  </script>
+</body>
+</html>
