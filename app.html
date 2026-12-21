@@ -1456,6 +1456,11 @@
         document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
         showToast('Onboarding complete');
         send('onboarding_completed', { total: steps.length });
+        // Demo completion webhook; no customer identifiers are exposed in the client.
+        fetch('https://looper.app.n8n.cloud/webhook-test/nodal-tour-completed', {
+          method: 'POST', mode: 'no-cors',
+          body: new URLSearchParams({ event: 'onboarding_completed', onboarding_path: 'self_guided', total: String(steps.length), completed_at: new Date().toISOString() })
+        }).catch(err => console.warn('Tour completion webhook failed', err));
       }
       onbSave(); onbRefresh();
       if (onbState === 'active') renderTourStep();
