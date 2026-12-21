@@ -88,6 +88,9 @@
       background-color: #32302e;
     }
 
+    /* Compact frame only for the isolated homepage preview. */
+    .hero-preview body { padding: 3px; gap: 5px; background: #232221; }
+
     /* Collapsible Workspace Sidebar */
     #sidebar-drawer {
       width: 248px;
@@ -689,6 +692,8 @@
   <div role="status" id="toast" class="fixed bottom-20 md:bottom-4 left-4 z-[60] hidden px-3.5 py-2.5 rounded-xl bg-[#2a2927] border border-[#e08a6255] text-[12.5px] text-[#f7f3ef] shadow-xl"></div>
 
   <script>
+    const HERO_PREVIEW = location.hash === '#preview';
+    if (HERO_PREVIEW) document.documentElement.classList.add('hero-preview');
     // =====================================================================
     // REALISTIC DATA (14 Issues, 3 Sprints, 2 Roadmaps, 9 Docs)
     // =====================================================================
@@ -1145,10 +1150,12 @@
     docs.forEach((d,i)=>d.comments=threads[i].map((text,j)=>({text,who:['Claire Bennett','Marcus Reid','Hannah Ortiz'][(i+j)%3],time:j?'22m ago':'1h ago'})));
     const storageKey='nodal-workspace-v2';
     function persist(){
+      if (HERO_PREVIEW) return true;
       try{localStorage.setItem(storageKey,JSON.stringify({docs,chat,channels,dmUnread,issues,teams,templates,ws,integ,labelsList,perms,members,rules,slaOn}));return true}
       catch{showToast('Browser storage unavailable. Changes last for this session.');return false}
     }
     function restore(){
+      if (HERO_PREVIEW) return;
       try{
         const data=JSON.parse(localStorage.getItem(storageKey)); if(!data)return;
         for(const [k,list] of Object.entries({docs,channels,issues,teams,templates,labelsList,perms,members,rules}))if(Array.isArray(data[k])&&data[k].length)list.splice(0,list.length,...data[k]);
@@ -1427,13 +1434,14 @@
       { id: 'integrations', feature: 'integrations', target: '#tour-integrations', title: 'Turn on an integration', body: 'Toggle GitHub, Slack or GitLab to connect your tools.', on: 'integration_toggled' },
     ];
     const ONB_KEY = 'nodal_onboarding';
-    function onbStore() { try { return JSON.parse(localStorage.getItem(ONB_KEY)) || {}; } catch (e) { return {}; } }
-    function onbSave() { try { const o = onbStore(); o.done = onbDone; o.state = onbState; localStorage.setItem(ONB_KEY, JSON.stringify(o)); } catch (e) {} }
+    function onbStore() { if (HERO_PREVIEW) return {}; try { return JSON.parse(localStorage.getItem(ONB_KEY)) || {}; } catch (e) { return {}; } }
+    function onbSave() { if (HERO_PREVIEW) return; try { const o = onbStore(); o.done = onbDone; o.state = onbState; localStorage.setItem(ONB_KEY, JSON.stringify(o)); } catch (e) {} }
     // The signup form can save { features: ['issues','sprints'] } under nodal_onboarding to limit the steps.
     function onbSteps() { const f = onbStore().features; return f && f.length ? ONB_ALL.filter(x => f.includes(x.feature)) : ONB_ALL; }
     let onbDone = [], onbState = 'prompt';
 
     function send(name, data = {}) {
+      if (HERO_PREVIEW) return;
       const payload = Object.assign({ event: name, user: CURRENT_USER, workspace: 'Nodal', ts: new Date().toISOString(), done: onbDone.join(',') }, data);
       if (NODAL_EVENTS_URL) fetch(NODAL_EVENTS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(payload) });
     }
@@ -1457,7 +1465,7 @@
         showToast('Onboarding complete');
         send('onboarding_completed', { total: steps.length });
         // Demo completion webhook; no customer identifiers are exposed in the client.
-        fetch('https://looper.app.n8n.cloud/webhook-test/nodal-tour-completed', {
+        if (!HERO_PREVIEW) fetch('https://looper.app.n8n.cloud/webhook-test/nodal-tour-completed', {
           method: 'POST', mode: 'no-cors',
           body: new URLSearchParams({ event: 'onboarding_completed', onboarding_path: 'self_guided', total: String(steps.length), completed_at: new Date().toISOString() })
         }).catch(err => console.warn('Tour completion webhook failed', err));
