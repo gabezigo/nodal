@@ -34,31 +34,22 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--canvas);
+      background: var(--frame);
       color: var(--secondary);
       font-family: Inter, system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     button { font-family: inherit; cursor: pointer; }
     button:disabled { cursor: default; }
-    .page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem;
-    }
     .frame {
+      position: relative;
       width: 100%;
-      max-width: 1080px;
-      min-height: 660px;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: grid;
-      grid-template-columns: 300px 1fr;
-      overflow: hidden;
-      border-radius: var(--radius-frame);
-      border: 1px solid var(--line);
+      grid-template-columns: clamp(260px, 24vw, 360px) minmax(0, 1fr);
+      overflow: clip;
       background: var(--frame);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
     }
     .rail {
       position: relative;
@@ -277,15 +268,39 @@
     .dot { height: 6px; width: 6px; border-radius: 999px; background: var(--line-strong); transition: width 0.2s, background 0.2s; }
     .dot.is-done { background: color-mix(in srgb, var(--accent) 55%, transparent); }
     .dot.is-on { width: 20px; background: var(--accent); }
-    @media (max-width: 860px) {
-      .page { padding: 1rem; align-items: stretch; }
-      .frame { grid-template-columns: 1fr; min-height: 0; }
-      .rail { border-right: 0; border-bottom: 1px solid var(--line); }
-      .steps { margin-top: 1.5rem; flex-direction: row; gap: 1rem; overflow-x: auto; }
-      .step { flex-direction: column; gap: 0.5rem; min-width: 140px; padding-bottom: 0; }
-      .step::before, .step-sub { display: none; }
-      .stage { padding: 2rem 1.25rem; }
+    .stage { min-width: 0; }
+    .row b { min-width: 0; overflow-wrap: anywhere; }
+    @media (min-width: 801px) {
+      .rail { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; min-height: 440px; }
+    }
+    @media (min-width: 801px) and (max-height: 550px) {
+      .rail { padding-block: 1rem; }
+      .steps { margin-top: 1.25rem; }
+      .step:not(:last-child) { padding-bottom: 1rem; }
+      .motif { width: 210px; height: 175px; left: -20px; bottom: -16px; }
+    }
+    @media (max-width: 800px) {
+      .frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .rail { position: static; overflow: visible; padding: 1rem 1.25rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      .steps { margin-top: 1rem; flex-direction: row; }
+      .step { flex: 1; flex-direction: column; align-items: center; text-align: center; gap: .5rem; padding: 0; }
+      .step:not(:last-child)::before { top: 13px; left: calc(50% + 15px); width: calc(100% - 30px); height: 1px; }
+      .stage { padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); }
+      .stage-inner { position: relative; }
+      .motif { width: 160px; height: auto; left: -16px; bottom: -12px; }
+      #dotgrid circle { r: 1.65px; fill: rgba(232,220,212,.45); }
+      .dots { margin-top: 3rem; }
+    }
+    @media (max-width: 540px) {
+      .rail { padding: .75rem 1rem; }
+      .step-title { font-size: 12px; text-wrap: balance; }
+      .step-sub { display: none; }
+      .head { margin-bottom: 1.25rem; }
+      .badge { margin-bottom: .875rem; }
       .grid { grid-template-columns: 1fr; }
+      .row { flex-wrap: wrap; gap: .4rem; }
+      .row b { margin-left: auto; }
+      .choice { gap: .625rem; padding: .8rem; }
     }
   </style>
 </head>
