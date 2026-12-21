@@ -38,22 +38,39 @@ a.nav-link:hover { color: var(--fg); }
 .cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #f2ae8e; background: linear-gradient(180deg, #ec9d78 0%, #d88460 100%); color: #241811; border-radius: 8px; font-size: 13px; font-weight: 500; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.23), 0 3px 16px rgba(224,138,98,.17); transition: background .15s ease, box-shadow .15s ease; }
 .cta:hover { background: linear-gradient(180deg, #f0a783, #e08a62); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 22px rgba(224,138,98,.25); }
 .cta svg { width: 13px; height: 13px; flex: none; }
-.menu-toggle { display: none; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 7px; width: 34px; height: 34px; place-items: center; padding: 0; cursor: pointer; }
-.mobile-nav { display: none; }
+.menu-toggle, .mobile-nav { display: none; }
 @media (max-width: 920px) {
-  .header-inner { display: flex; justify-content: space-between; min-height: 60px; padding: 0 24px; gap: 18px; }
+  .site-header { position: sticky; top: 0; z-index: 20; }
+  .header-inner { position: relative; z-index: 2; background: var(--bg); min-height: 60px; padding: 0 20px; gap: 12px; }
   .primary-nav, .header-actions .login { display: none; }
-  .header-actions { margin-left: auto; gap: 12px; }
-  .menu-toggle { display: grid; }
-  .mobile-nav:not([hidden]) { display: grid; padding: 8px 24px 20px; border-top: 1px solid var(--line); }
-  .mobile-nav .nav-link { padding: 5px 0; min-height: 44px; }
+  .header-actions { margin-left: auto; gap: 0; }
+  .menu-toggle { display: inline-flex; align-items: center; min-height: 36px; border: 0; background: transparent; padding: 0 0 0 12px; position: relative; color: var(--fg); cursor: pointer; }
+  .menu-toggle::before { content: ''; position: absolute; left: 0; height: 16px; width: 1px; background: rgba(240,227,222,.45); }
+  .menu-label { display: block; overflow: hidden; height: 16px; width: 49px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 16px; }
+  .menu-label-track { display: flex; flex-direction: column; transition: transform 240ms cubic-bezier(.2,.75,.25,1); }
+  .menu-open .menu-label-track { transform: translateY(-50%); }
+  .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: var(--bg); flex-direction: column; justify-content: center; align-items: flex-start; gap: 9px; padding: 76px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translateY(100%); transition: transform 280ms cubic-bezier(.76,0,.24,1) 380ms, visibility 0s 660ms; }
+  .mobile-nav .nav-link { display: block; min-height: auto; font-size: clamp(29px,7.5vw,38px); font-weight: 400; line-height: 1.28; color: var(--fg); opacity: 0; transform: translateY(16px); transition: transform 190ms ease, opacity 190ms ease; transition-delay: calc((5 - var(--i)) * 38ms); }
+  .mobile-nav .nav-link:hover { color: var(--accent); }
+  .mobile-nav .nav-link:nth-child(1) { --i: 0; }
+  .mobile-nav .nav-link:nth-child(2) { --i: 1; }
+  .mobile-nav .nav-link:nth-child(3) { --i: 2; }
+  .mobile-nav .nav-link:nth-child(4) { --i: 3; }
+  .mobile-nav .nav-link:nth-child(5) { --i: 4; }
+  .mobile-nav .nav-link:nth-child(6) { --i: 5; }
+  .menu-open { overflow: hidden; }
+  .menu-open .mobile-nav { visibility: visible; transform: translateY(0); transition-delay: 0s; }
+  .menu-open .mobile-nav .nav-link { opacity: 1; transform: translateY(0); transition-delay: calc(280ms + var(--i) * 38ms); }
 }
 @media (max-width: 360px) {
-  .header-inner { padding: 0 14px; gap: 10px; }
-  .header-actions { gap: 8px; }
-  .cta { padding: 0 10px; }
+  .header-inner { padding: 0 14px; gap: 9px; }
+  .menu-toggle { padding-left: 9px; }
+  .cta { padding: 0 8px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+@media (max-height: 480px) and (max-width: 920px) {
+  .mobile-nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -70,6 +87,9 @@ a.nav-link:hover { color: var(--fg); }
         <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#mask-nodal)">Nodal</text>
       </svg>
     </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button">
+      <span class="menu-label" aria-hidden="true"><span class="menu-label-track"><span>MENU</span><span>CLOSE</span></span></span>
+    </button>
     <nav class="primary-nav" aria-label="Main navigation">
       <a class="nav-link" href="/app">Product</a>
       <span class="nav-link" aria-disabled="true">Solutions</span>
@@ -79,17 +99,15 @@ a.nav-link:hover { color: var(--fg); }
     <div class="header-actions">
       <a class="nav-link login" href="/app">Log in</a>
       <a class="cta" href="/onboarding">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" inert>
     <a class="nav-link" href="/app">Product</a>
     <span class="nav-link" aria-disabled="true">Solutions</span>
     <a class="nav-link" href="/">Resources</a>
     <span class="nav-link" aria-disabled="true">Pricing</span>
     <a class="nav-link login" href="/app">Log in</a>
+    <a class="nav-link" href="/onboarding">Get started</a>
   </nav>
 </header>
 <main id="main"></main>
@@ -97,13 +115,14 @@ a.nav-link:hover { color: var(--fg); }
 const toggle = document.querySelector('.menu-toggle');
 const menu = document.getElementById('mobile-navigation');
 function setMenu(open) {
-  menu.hidden = !open;
+  document.body.classList.toggle('menu-open', open);
+  menu.inert = !open;
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 }
-toggle.addEventListener('click', () => setMenu(menu.hidden));
+toggle.addEventListener('click', () => setMenu(menu.inert));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+  if (event.key === 'Escape' && !menu.inert) { setMenu(false); toggle.focus(); }
 });
 matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
 </script>
