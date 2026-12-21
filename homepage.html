@@ -74,7 +74,7 @@ a.nav-link:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
 /* Homepage hero */
-.hero { overflow: clip; padding: 76px 0 70px; }
+.hero { overflow: clip; padding: 76px 0 70px; background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
 .hero-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 32px; }
 .hero h1 { margin: 0; color: var(--fg); font-size: clamp(44px, 4.2vw, 62px); line-height: 1.035; letter-spacing: -.055em; font-weight: 600; text-wrap: balance; }
@@ -83,18 +83,16 @@ a.nav-link:hover { color: var(--fg); }
 .hero-actions .cta { min-height: 42px; padding: 0 15px; font-size: 14px; }
 .hero-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; border: 1px solid rgba(240,227,222,.16); border-radius: 8px; color: var(--fg); background: #262421; font-size: 14px; font-weight: 500; transition: background .15s ease; }
 .hero-secondary:hover { background: var(--hover); }
-.hero-product { --preview-scale: 1; min-width: 0; position: relative; }
-.hero-product::before { content: ''; position: absolute; inset: -45px -160px -30px -70px; background: radial-gradient(ellipse at 35% 40%, rgba(224,138,98,.065), transparent 66%); pointer-events: none; }
-.hero-window { width: calc(1320px * var(--preview-scale)); height: calc(680px * var(--preview-scale)); position: relative; overflow: hidden; border: 1px solid rgba(240,227,222,.19); border-radius: 15px; background: #232221; box-shadow: 0 24px 70px #0d0b093d, 0 0 0 5px #f0e3de05; }
-.hero-window iframe { display: block; width: 1320px; height: 680px; border: 0; transform: scale(var(--preview-scale)); transform-origin: top left; pointer-events: none; }
-.hero-window::after { content: ''; position: absolute; inset: auto 0 0; height: 100px; background: linear-gradient(transparent, rgba(28,27,25,.87)); pointer-events: none; }
+.hero-product { --preview-scale: 1; min-width: 0; position: relative; width: calc(100% + max(24px, (100vw - 1180px) / 2 + 24px)); overflow: clip; mask-image: linear-gradient(to right, #000 0 calc(100% - 96px), transparent 100%), linear-gradient(to bottom, #000 0 82%, transparent 100%); mask-composite: intersect; }
+.hero-window { width: calc(1320px * var(--preview-scale)); height: calc(680px * var(--preview-scale)); position: relative; overflow: hidden; border: 1px solid rgba(240,227,222,.12); border-radius: 11px; background: #232221; }
+.hero-window iframe { display: block; width: 1320px; height: 680px; border: 0; transform: scale(var(--preview-scale)); transform-origin: top left; }
 @media (min-width: 921px) and (max-width: 1199px) {
   .hero { padding-top: 62px; }
   .hero-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
   .hero-product { --preview-scale: .88; }
 }
 @media (max-width: 920px) {
-  .hero { padding: 58px 0 48px; }
+  .hero { padding: 58px 0 48px; background: var(--bg); }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 0 24px; gap: 40px; }
   .hero-copy { padding: 0; max-width: 530px; }
   .hero h1 { font-size: clamp(42px, 7vw, 60px); text-wrap: initial; max-width: 500px; }
@@ -104,7 +102,7 @@ a.nav-link:hover { color: var(--fg); }
 @media (max-width: 520px) {
   .hero { padding-top: 48px; }
   .hero-inner { padding: 0 20px; gap: 36px; }
-  .hero-product { --preview-scale: .67; }
+  .hero-product { --preview-scale: .67; width: calc(100% + 20px); mask-image: linear-gradient(to right, #000 0 calc(100% - 38px), transparent 100%), linear-gradient(to bottom, #000 0 84%, transparent 100%); }
   .hero h1 { font-size: 42px; }
   .hero p { font-size: 15px; }
 }
@@ -161,7 +159,7 @@ a.nav-link:hover { color: var(--fg); }
       </div>
       <div class="hero-product">
         <div class="hero-window">
-          <iframe src="/app#preview" title="Preview of the Nodal issues workspace" sandbox="allow-scripts" tabindex="-1" inert></iframe>
+          <iframe src="/app#preview" title="Preview of the Nodal issues workspace" sandbox="allow-scripts"></iframe>
         </div>
       </div>
     </div>
