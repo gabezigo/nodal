@@ -37,16 +37,17 @@ a.nav-link:hover { color: var(--fg); }
 .login { color: var(--fg); }
 .cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #f2ae8e; background: linear-gradient(180deg, #ec9d78 0%, #d88460 100%); color: #241811; border-radius: 8px; font-size: 13px; font-weight: 500; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.23), 0 3px 16px rgba(224,138,98,.17); transition: background .15s ease, box-shadow .15s ease; }
 .cta:hover { background: linear-gradient(180deg, #f0a783, #e08a62); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 22px rgba(224,138,98,.25); }
-.cta svg { width: 13px; height: 13px; flex: none; }
+.cta svg { width: 16px; height: 16px; flex: none; }
 .menu-toggle, .mobile-nav { display: none; }
 @media (max-width: 920px) {
   .site-header { position: sticky; top: 0; z-index: 20; }
-  .header-inner { position: relative; z-index: 2; background: var(--bg); min-height: 54px; padding: 0 20px; gap: 12px; }
+  .header-inner { position: relative; z-index: 2; background: var(--bg); min-height: 54px; padding: 0 20px; --nav-gap: 14px; gap: var(--nav-gap); }
+  .brand .wordmark { margin-right: -11px; }
   .primary-nav, .header-actions .login { display: none; }
   .header-actions { margin-left: auto; gap: 0; }
-  .menu-toggle { display: inline-flex; align-items: center; min-height: 36px; border: 0; background: transparent; padding: 0 0 0 12px; position: relative; color: var(--fg); cursor: pointer; }
-  .menu-toggle::before { content: ''; position: absolute; left: 0; height: 16px; width: 1px; background: rgba(240,227,222,.45); }
-  .menu-label { display: block; overflow: hidden; height: 16px; width: 49px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .12em; line-height: 16px; }
+  .menu-toggle { display: inline-flex; align-items: center; min-height: 36px; border: 0; background: transparent; padding: 0 0 0 calc(var(--nav-gap) + 1px); position: relative; color: var(--fg); cursor: pointer; }
+  .menu-toggle::before { content: ''; position: absolute; left: 0; height: 19px; width: 1px; background: rgba(240,227,222,.45); }
+  .menu-label { display: block; overflow: hidden; height: 18px; width: 55px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: .08em; line-height: 18px; }
   .menu-label-track { display: flex; flex-direction: column; transition: transform 300ms cubic-bezier(.22,1,.36,1); }
   .menu-open .menu-label-track { transform: translateY(-50%); }
   .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: #181715; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; padding: 70px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translate3d(0,100%,0); transition: transform 340ms cubic-bezier(.65,0,.35,1) 415ms, visibility 0s 755ms; }
@@ -64,8 +65,7 @@ a.nav-link:hover { color: var(--fg); }
   .menu-open .mobile-nav .nav-link > span { opacity: 1; transform: translate3d(0,0,0); transition: transform 300ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; transition-delay: calc(350ms + var(--i) * 35ms); }
 }
 @media (max-width: 360px) {
-  .header-inner { padding: 0 14px; gap: 9px; }
-  .menu-toggle { padding-left: 9px; }
+  .header-inner { padding: 0 14px; --nav-gap: 10px; }
   .cta { padding: 0 8px; }
 }
 @media (max-height: 480px) and (max-width: 920px) {
@@ -99,7 +99,7 @@ a.nav-link:hover { color: var(--fg); }
     </nav>
     <div class="header-actions">
       <a class="nav-link login" href="/app">Log in</a>
-      <a class="cta" href="/onboarding">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+      <a class="cta" href="/onboarding">Get started <!-- Keyline Icons, arrow-right (MIT) — https://keylineicons.com/ --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
     </div>
   </div>
   <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" inert>
