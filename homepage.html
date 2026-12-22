@@ -510,6 +510,11 @@ a.nav-link:hover { color: var(--fg); }
  .footer-nav a:nth-child(6n){padding-right:0}
 }
 @media(min-width:521px) and (max-width:920px){.footer-nav{flex-wrap:wrap;row-gap:14px}}
+.workflow-more{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1.4;font-weight:500;color:var(--accent);width:max-content;max-width:100%;margin:0 0 20px;transition:color .15s}
+.workflow-more svg{width:15px;height:15px;flex:none;transition:transform .2s}
+.workflow-more:hover{color:var(--fg)}.workflow-more:hover svg{transform:translateX(3px)}
+.workflow-details p{margin-bottom:12px}
+@media(max-width:920px){.workflow-more{margin:14px 0 0}.workflow-details p{margin-bottom:0}}
 </style>
 </head>
 <body>
@@ -732,6 +737,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-roadmaps"><div>
               <h3>Set a clear direction.</h3>
               <p>Map out upcoming work, see who owns it and keep track of what’s coming next.</p>
+              <a class="workflow-more" href="/product-roadmaps">Explore roadmaps <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
           <li class="workflow-step">
@@ -739,6 +745,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-sprints" inert><div>
               <h3>Plan a sprint your team can finish.</h3>
               <p>Choose what to work on and see how much is left before the sprint ends.</p>
+              <a class="workflow-more" href="/product-sprints">Explore sprints <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
           <li class="workflow-step">
@@ -746,6 +753,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-issues" inert><div>
               <h3>Keep every issue moving.</h3>
               <p>Track bugs and features from backlog to done, with clear priorities and owners.</p>
+              <a class="workflow-more" href="/product-issues">Explore issues <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
           <li class="workflow-step">
@@ -753,6 +761,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-docs" inert><div>
               <h3>Keep decisions close to the work.</h3>
               <p>Write specs and link them to issues so your team can find the context it needs.</p>
+              <a class="workflow-more" href="/product-docs">Explore docs <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
           <li class="workflow-step">
@@ -760,6 +769,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-chat" inert><div>
               <h3>Talk where the work happens.</h3>
               <p>Discuss issues in team channels or direct messages without switching apps.</p>
+              <a class="workflow-more" href="/product-chat">Explore chat <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
           <li class="workflow-step">
@@ -767,6 +777,7 @@ a.nav-link:hover { color: var(--fg); }
             <div class="workflow-details" id="workflow-agent" inert><div>
               <h3>Get answers without digging.</h3>
               <p>Ask Nodal about an issue and get its status, owner and due date right in chat.</p>
+              <a class="workflow-more" href="/product-agent">Explore Nodal agent <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
             </div></div>
           </li>
         </ol>
