@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1b19">
+<title>Sprints | Nodal</title>
+<link rel="icon" href="/favicon.svg?v=e08a62" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #1c1b19;
+  --fg: #f7f3ef;
+  --muted: #b7afa9;
+  --accent: #e08a62;
+  --line: rgba(240,227,222,.09);
+  --hover: #2a2927;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 60px; max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); width: max-content; flex: none; }
+.mark { width: 22px; height: 22px; flex: none; display: block; }
+.wordmark { width: 64px; height: 31px; display: block; overflow: visible; }
+.primary-nav { display: flex; align-items: center; gap: 36px; position: relative; padding-left: 22px; }
+.primary-nav::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 23px; width: 1px; background: rgba(240,227,222,.45); }
+.nav-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 400; letter-spacing: -.018em; white-space: nowrap; color: var(--muted); transition: color .15s ease; }
+a.nav-link:hover { color: var(--fg); }
+.header-actions { display: flex; margin-left: auto; align-items: center; gap: 24px; white-space: nowrap; }
+.login { color: var(--fg); }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #f2ae8e; background: linear-gradient(180deg, #ec9d78 0%, #d88460 100%); color: #241811; border-radius: 8px; font-size: 13px; font-weight: 500; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.23), 0 3px 16px rgba(224,138,98,.17); transition: background .15s ease, box-shadow .15s ease; }
+.cta:hover { background: linear-gradient(180deg, #f0a783, #e08a62); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 22px rgba(224,138,98,.25); }
+.cta svg { width: 16px; height: 16px; flex: none; }
+.menu-toggle, .mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .site-header { position: sticky; top: 0; z-index: 20; }
+  .header-inner { position: relative; z-index: 2; background: var(--bg); min-height: 54px; padding: 0 20px; --nav-gap: 14px; gap: var(--nav-gap); }
+  .brand .wordmark { margin-right: -11px; }
+  .primary-nav, .header-actions .login { display: none; }
+  .header-actions { margin-left: auto; gap: 0; }
+  .menu-toggle { display: inline-flex; align-items: center; min-height: 36px; border: 0; background: transparent; padding: 0 0 0 calc(var(--nav-gap) + 1px); position: relative; color: var(--fg); cursor: pointer; }
+  .menu-toggle::before { content: ''; position: absolute; left: 0; height: 19px; width: 1px; background: rgba(240,227,222,.45); }
+  .menu-label { display: block; overflow: hidden; height: 18px; width: 55px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: .08em; line-height: 18px; }
+  .menu-label-track { display: flex; flex-direction: column; transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .menu-open .menu-label-track { transform: translateY(-50%); }
+  .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: #181715; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; padding: 70px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translate3d(0,100%,0); transition: transform 340ms cubic-bezier(.65,0,.35,1) 415ms, visibility 0s 755ms; }
+  .mobile-nav .nav-link { display: block; overflow: hidden; min-height: auto; font-size: clamp(30px,7.8vw,38px); font-weight: 400; letter-spacing: -.035em; line-height: 1.32; color: var(--fg); }
+  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((7 - var(--i)) * 35ms); }
+  .mobile-nav .nav-link:hover { color: var(--accent); }
+  .mobile-nav .nav-link:nth-child(1) { --i: 0; }
+  .mobile-nav .nav-link:nth-child(2) { --i: 1; }
+  .mobile-nav .nav-link:nth-child(3) { --i: 2; }
+  .mobile-nav .nav-link:nth-child(4) { --i: 3; }
+  .mobile-nav .nav-link:nth-child(5) { --i: 4; }
+  .mobile-nav .nav-link:nth-child(6) { --i: 5; }
+  .mobile-nav .nav-link:nth-child(7) { --i: 6; }
+  .mobile-nav .nav-link:nth-child(8) { --i: 7; }
+  .menu-open { overflow: hidden; }
+  .menu-open .mobile-nav { visibility: visible; transform: translate3d(0,0,0); transition: transform 350ms cubic-bezier(.65,0,.35,1), visibility 0s; }
+  .menu-open .mobile-nav .nav-link > span { opacity: 1; transform: translate3d(0,0,0); transition: transform 300ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; transition-delay: calc(350ms + var(--i) * 35ms); }
+}
+@media (max-width: 360px) {
+  .header-inner { padding: 0 14px; --nav-gap: 10px; }
+  .cta { padding: 0 8px; }
+}
+@media (max-height: 480px) and (max-width: 920px) {
+  .mobile-nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.site-footer { background:var(--bg); border-top:1px solid var(--line); }
+.footer-inner { max-width:1180px; margin:auto; padding:97px 24px 91px; }
+.footer-row { display:flex; align-items:center; justify-content:space-between; gap:22px; }
+.footer-brandline { display:flex; align-items:center; gap:15px; }
+.footer-brandline .brand { color:var(--accent); }
+.footer-tagline { border-left:1px solid #f0e3de50; padding-left:15px; font-size:14px; color:var(--fg); }
+.footer-top-links,.footer-nav,.footer-legal { display:flex; align-items:center; gap:14px; }
+.footer-nav a + a,.footer-legal a + a { border-left:1px solid #f0e3de38; padding-left:14px; }
+.footer-top-links a,.footer-nav a,.footer-legal a,.footer-copyright { color:var(--muted); font-size:13px; line-height:1.35; }
+.footer-top-links a:hover,.footer-nav a:hover,.footer-legal a:hover { color:var(--fg); }
+.footer-middle { margin-top:38px; }
+.footer-prompt { display:flex; align-items:center; flex-wrap:wrap; gap:16px; color:var(--muted); font-size:14px; }
+.footer-link { display:inline-flex; align-items:center; gap:7px; color:var(--fg); font-weight:500; white-space:nowrap; }
+.footer-link:hover { color:var(--accent); }
+.footer-bottom { margin-top:27px; padding-top:24px; border-top:1px solid #e08a623f; }
+.footer-copyright { font-size:12px; }
+.footer-legal a { font-size:12px; }
+@media (max-width:920px) {
+ .end-cta-inner { padding:76px 24px; gap:34px; grid-template-columns:1fr; }
+ .end-cta-actions { justify-self:start; }
+ .end-cta::before { inset:0 0 0 25%; }
+ .footer-inner { padding:76px 24px; }
+ .footer-row { flex-wrap:wrap; }
+ .footer-middle { gap:25px; }
+}
+@media (max-width:520px) {
+ .end-cta-inner { padding:68px 20px; gap:28px; }
+ .end-cta h2 { font-size:36px; }
+ .end-cta p { font-size:15px; }
+ .footer-inner { padding:62px 20px 65px; }
+ .footer-row { flex-direction:column; align-items:flex-start; gap:26px; }
+ .footer-brandline { flex-direction:column; align-items:flex-start; gap:12px; }
+ .footer-tagline { border:0; padding:0; }
+ .footer-middle { margin-top:38px; gap:32px; }
+ .footer-prompt { gap:10px 16px; }
+ .footer-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px 0; width:100%; }
+ .footer-nav a { padding:0 10px; }
+ .footer-nav a:nth-child(3n+1) { padding-left:0; border:0; }
+ .footer-bottom { margin-top:26px; padding-top:25px; gap:26px; }
+}
+
+
+
+[hidden]{display:none!important}
+.primary-nav{gap:clamp(16px,2.2vw,28px)}
+.mobile-nav .nav-link:nth-child(8){--i:7}
+.footer-link svg{width:17px;height:17px;flex:none}
+.footer-link svg{width:17px;height:17px;flex:none}
+@media(min-width:921px){
+ .footer-nav{display:grid;grid-template-columns:repeat(6,max-content);gap:14px 0;justify-content:end}
+ .footer-nav a{padding-right:14px}
+ .footer-nav a:nth-child(6n+1){border-left:0;padding-left:0}
+ .footer-nav a:nth-child(6n){padding-right:0}
+}
+@media(min-width:521px) and (max-width:920px){.footer-nav{flex-wrap:wrap;row-gap:14px}}
+.end-cta { position:relative; isolation:isolate; overflow:hidden; background:var(--accent); color:#261c17; }
+.end-cta::before { content:""; position:absolute; z-index:-1; inset:0 0 0 38%; background-image:radial-gradient(#44271b55 1.25px,transparent 1.5px); background-size:7px 7px; mask-image:linear-gradient(to right,transparent 0%,#0005 25%,#000b 63%,#000 100%); pointer-events:none; }
+.end-cta-inner { max-width:1180px; margin:auto; padding:90px 24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:48px; align-items:center; }
+.end-cta h2 { margin:0; font-size:clamp(38px,5vw,62px); line-height:1.06; font-weight:600; letter-spacing:-.055em; max-width:17ch; text-wrap:balance; }
+.end-cta p { margin:18px 0 0; max-width:39ch; font-size:16px; font-weight:500; line-height:1.6; color:#55372b; text-wrap:balance; }
+.end-cta-actions { justify-self:end; display:flex; flex-direction:column; align-items:flex-start; gap:11px; }
+.end-cta-button { display:inline-flex; align-items:center; justify-content:space-between; gap:24px; min-height:45px; padding:0 16px; border-radius:7px; background:#211d1a; color:var(--fg); border:1px solid #382920; font-size:15px; font-weight:500; transition:background .18s; }
+.end-cta-button:hover { background:#332923; }
+.end-cta-button svg,.footer-link svg { width:17px; height:17px; flex:none; }
+.end-cta-note { color:#2b1c16; font-size:13px; font-weight:550; text-shadow:0 0 5px var(--accent),0 0 9px var(--accent); }
+.product-nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.product-nav-inner{max-width:1180px;padding:0 24px;margin:auto;display:flex;align-items:center;gap:clamp(18px,3.4vw,42px);overflow:auto;scrollbar-width:none}
+.product-nav-inner::-webkit-scrollbar{display:none}
+.product-nav a{display:inline-flex;align-items:center;min-height:53px;flex:none;font-size:13px;color:var(--muted);border-bottom:1px solid transparent;white-space:nowrap}
+.product-nav a:hover,.product-nav a[aria-current=page]{color:var(--accent)}
+.product-nav a[aria-current=page]{border-bottom-color:var(--accent)}
+.product-nav .product-back{margin-right:auto;color:var(--fg);gap:8px}
+.product-back svg{width:15px;height:15px;transform:rotate(180deg)}
+.product-section{overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%);border-bottom:1px solid var(--line)}
+.product-inner{max-width:1180px;margin:auto;padding:86px 24px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}
+.product-hero .product-inner{padding-block:108px 96px;min-height:480px}
+.product-copy{min-width:0}
+.product-eyebrow{font-size:14px;color:var(--accent);font-weight:500;display:block;margin:0 0 20px}
+.product-copy h1,.product-copy h2{font-weight:600;letter-spacing:-.052em;line-height:1.1;text-wrap:balance;margin:0;color:var(--fg)}
+.product-copy h1{font-size:clamp(40px,4.7vw,61px);max-width:15ch}
+.product-copy h2{font-size:clamp(29px,3.1vw,42px);max-width:20ch}
+.product-copy p{font-size:16px;line-height:1.65;color:var(--muted);max-width:39ch;text-wrap:balance;margin:20px 0 0}
+.product-hero .cta{min-height:43px;padding:0 15px;gap:17px;margin-top:30px;font-size:14px}
+.product-hero .product-caption{margin-top:13px;font-size:12px;color:var(--muted)}
+.product-frame{margin:0;min-width:0}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;color:var(--muted);font-size:12px;font-weight:500}
+.preview-head strong{font-weight:500;color:var(--fg)}
+.preview-head span{color:var(--muted);font-size:11px}
+.preview-head span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.product-window{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f0e3de24;border-top-color:#f0e3de48;border-left-color:#f0e3de48;background:#232221;border-radius:11px}
+.product-window iframe{display:block;width:100%;height:var(--frame-height);border:0;background:#232221}
+.product-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#211f1d80,transparent 22px);border-radius:inherit;z-index:1}
+.product-next{border-bottom:1px solid var(--line)}
+.product-next-inner{max-width:1180px;margin:auto;padding:49px 24px;display:flex;justify-content:space-between;gap:32px;align-items:center}
+.product-next a{display:flex;flex-direction:column;font-size:17px;gap:9px;font-weight:500;color:var(--fg)}
+.product-next small{color:var(--muted);font-size:12px;font-weight:400}
+.product-next a:last-child{text-align:right;align-items:flex-end;margin-left:auto}
+.product-next a:hover{color:var(--accent)}
+.product-next a svg{width:17px;height:17px;vertical-align:-3px;margin-left:7px;color:var(--accent)}
+.product-next a.prev svg{transform:rotate(180deg);margin-left:0;margin-right:7px}
+@media(max-width:920px){
+.product-nav-inner{padding-inline:24px;gap:25px}
+.product-section{background:var(--bg)}
+.product-inner,.product-hero .product-inner{grid-template-columns:1fr;padding:76px 24px;gap:39px;min-height:0}
+.product-copy h1{max-width:18ch}
+.product-copy p{max-width:45ch}
+.product-next-inner{padding:36px 24px}
+.end-cta-inner{padding:76px 24px;gap:34px;grid-template-columns:1fr}.end-cta-actions{justify-self:start}
+}
+@media(max-width:520px){
+.product-nav-inner{padding-inline:20px;gap:20px}.product-nav a{min-height:45px;font-size:12px}
+.product-inner,.product-hero .product-inner{padding:62px 20px;gap:32px}
+.product-copy h1{font-size:38px;max-width:17ch}.product-copy h2{font-size:29px}.product-copy p{font-size:15px;max-width:36ch}
+.product-eyebrow{margin-bottom:14px}.product-hero .cta{margin-top:25px}
+.product-frame{margin-inline:-8px}.product-window{border-radius:9px}
+.product-window iframe{height:clamp(320px,var(--frame-height),420px)}
+.product-next-inner{padding:32px 20px}
+.end-cta-inner{padding:68px 20px;gap:28px}.end-cta h2{font-size:36px}.end-cta p{font-size:15px}
+}
+</style></head><body><header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/homepage" aria-label="Nodal home">
+      <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="nodal-mark"><rect width="32" height="32" fill="white"/><rect x="-5" y="14" width="40" height="4" fill="black" transform="rotate(-45 16 16)"/></mask></defs>
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="6" mask="url(#nodal-mark)"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="wordmark" viewBox="0 0 75 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="mask-nodal"><rect width="100%" height="100%" fill="white"/><rect x="-10" y="16" width="100" height="1.5" fill="black" transform="rotate(-45 28 18)"/></mask></defs>
+        <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#mask-nodal)">Nodal</text>
+      </svg>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button">
+      <span class="menu-label" aria-hidden="true"><span class="menu-label-track"><span>MENU</span><span>CLOSE</span></span></span>
+    </button>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a class="nav-link" href="/homepage#workflow">Product</a>
+      <span class="nav-link" aria-disabled="true">Solutions</span>
+      <a class="nav-link" href="/">Resources</a>
+      <a class="nav-link" href="/docs">Docs</a>
+      <a class="nav-link" href="/customers">Customers</a>
+      <a class="nav-link" href="/pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-link login" href="/app">Log in</a>
+      <a class="cta" href="/onboarding">Get started <!-- Keyline Icons, arrow-right (MIT) — https://keylineicons.com/ --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" inert>
+    <a class="nav-link" href="/app"><span>Product</span></a>
+    <span class="nav-link" aria-disabled="true"><span>Solutions</span></span>
+    <a class="nav-link" href="/"><span>Resources</span></a>
+    <a class="nav-link" href="/docs"><span>Docs</span></a>
+    <a class="nav-link" href="/customers"><span>Customers</span></a>
+    <a class="nav-link" href="/pricing"><span>Pricing</span></a>
+    <a class="nav-link login" href="/app"><span>Log in</span></a>
+    <a class="nav-link" href="/onboarding"><span>Get started</span></a>
+  </nav>
+</header><nav class="product-nav" aria-label="Product workflows"><div class="product-nav-inner"><a class="product-back" href="/homepage#workflow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All workflows</a><a href="/product-roadmaps">Roadmaps</a><a href="/product-sprints" aria-current="page">Sprints</a><a href="/product-issues">Issues</a><a href="/product-docs">Docs</a><a href="/product-chat">Chat</a><a href="/product-agent">Nodal agent</a></div></nav><main><section class="product-section product-hero" aria-labelledby="product-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Sprints</span><h1 id="product-title">Plan a sprint your team can finish.</h1><p>Check progress against every issue in the current sprint. Spot unfinished work before it carries over.</p><a class="cta" href="/onboarding">Start building <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><div class="product-caption">Free for teams of up to 5.</div></div><figure class="product-frame"><figcaption class="preview-head"><strong>Active sprint</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:390px"><iframe loading="eager" title="Sprints – Active sprint" src="/app?showcase=1&amp;feature=sprints-active#preview"></iframe></div></figure></div></section><section class="product-section" aria-labelledby="feature-1-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Upcoming sprint</span><h2 id="feature-1-title">Give the next cycle a head start.</h2><p>Review upcoming issues, priorities and owners before the next sprint begins, rather than planning from scratch.</p></div><figure class="product-frame"><figcaption class="preview-head"><strong>Upcoming sprint</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:350px"><iframe loading="lazy" title="Sprints – Upcoming sprint" src="/app?showcase=1&amp;feature=sprints-upcoming#preview"></iframe></div></figure></div></section><section class="product-section" aria-labelledby="feature-2-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Completed sprints</span><h2 id="feature-2-title">Look back at what actually shipped.</h2><p>Review the completed sprint and its activity to see what the team finished and what changed along the way.</p></div><figure class="product-frame"><figcaption class="preview-head"><strong>Completed sprints</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:320px"><iframe loading="lazy" title="Sprints – Completed sprints" src="/app?showcase=1&amp;feature=sprints-completed#preview"></iframe></div></figure></div></section><nav class="product-next" aria-label="More product workflows"><div class="product-next-inner"><a class="prev" href="/product-roadmaps"><small>Previous workflow</small><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg>Roadmaps</span></a><a href="/product-issues"><small>Next workflow</small><span>Issues<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span></a></div></nav><section class="end-cta" aria-labelledby="end-cta-title">
+    <div class="end-cta-inner">
+      <div><h2 id="end-cta-title">Build without the busywork.</h2><p>Give your software team more time to focus on the product and less time managing the work.</p></div>
+      <div class="end-cta-actions"><a class="end-cta-button" href="/onboarding">Start building <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><span class="end-cta-note">Free for teams of up to 5.</span></div>
+    </div>
+  </section></main><footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-row">
+      <div class="footer-brandline"><a class="brand" href="/homepage" aria-label="Nodal home">
+      <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="footer-nodal-mark"><rect width="32" height="32" fill="white"/><rect x="-5" y="14" width="40" height="4" fill="black" transform="rotate(-45 16 16)"/></mask></defs>
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="6" mask="url(#footer-nodal-mark)"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="wordmark" viewBox="0 0 75 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="footer-mask-nodal"><rect width="100%" height="100%" fill="white"/><rect x="-10" y="16" width="100" height="1.5" fill="black" transform="rotate(-45 28 18)"/></mask></defs>
+        <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#footer-mask-nodal)">Nodal</text>
+      </svg>
+    </a><span class="footer-tagline">Less busywork. More building.</span></div>
+      <nav class="footer-top-links" aria-label="Account"><a href="/app?tour=1">Take a tour</a><a href="/app">Log in</a></nav>
+    </div>
+    <div class="footer-row footer-middle">
+      <div class="footer-prompt"><span>Ready to build?</span><a class="footer-link" href="/onboarding">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></div>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/homepage#workflow">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/docs">Docs</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a><a href="/support" >Support</a><a href="/contact">Contact</a><a href="/community">Community</a><a href="/careers">Careers</a></nav>
+    </div>
+    <div class="footer-row footer-bottom"><span class="footer-copyright">© 2026 Nodal</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
+  </div>
+</footer><script>const toggle = document.querySelector('.menu-toggle');
+const menu = document.getElementById('mobile-navigation');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menu.inert = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+toggle.addEventListener('click', () => setMenu(menu.inert));
+menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.inert) { setMenu(false); toggle.focus(); }
+});
+matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
+
+
+
+
+
+</script></body></html>
