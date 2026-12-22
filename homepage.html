@@ -335,30 +335,37 @@ a.nav-link:hover { color: var(--fg); }
           </div>
           <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true">
   <defs>
-    <pattern id="benefit-focus-sparse" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.45" fill="currentColor"/></pattern>
+    <pattern id="benefit-focus-sparse" width="8.5" height="8.5" patternUnits="userSpaceOnUse"><circle cx="4.25" cy="4.25" r="1.55" fill="currentColor"/></pattern>
     <pattern id="benefit-focus-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern>
     <mask id="benefit-focus-chaos" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
       <rect width="300" height="250" fill="black"/>
-      <g fill="none" stroke="#999" stroke-width="12" stroke-linejoin="round">
-        <rect x="14" y="70" width="85" height="61" rx="5" transform="rotate(-14 56 100)"/>
-        <path d="M15 91h83" transform="rotate(-14 56 100)"/>
-        <rect x="49" y="119" width="74" height="55" rx="5" transform="rotate(12 86 146)"/>
-        <path d="M49 136h74" transform="rotate(12 86 146)"/>
-        <path d="M16 157h22l-10-10m10 10-10 10"/>
-        <path d="M65 52h24l10 10v21H65z"/>
+      <g transform="translate(7 62) rotate(-11 45 34)">
+        <rect x="0" y="0" width="88" height="66" rx="5" fill="black" stroke="#999" stroke-width="10"/>
+        <path d="M5 17H83" stroke="#999" stroke-width="9"/>
+        <circle cx="13" cy="8" r="3.8" fill="#bbb"/><circle cx="25" cy="8" r="3.8" fill="#bbb"/>
+        <path d="M14 31h56M14 45h37" stroke="#666" stroke-width="9" stroke-linecap="round"/>
       </g>
-      <circle cx="113" cy="86" r="19" fill="#aaa"/>
-      <path d="M113 75v12m0 6v3" stroke="black" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="30" cy="190" r="5" fill="#777"/><circle cx="111" cy="190" r="5" fill="#777"/>
+      <g transform="translate(43 113) rotate(9 43 33)">
+        <rect x="0" y="0" width="87" height="64" rx="5" fill="black" stroke="#bbb" stroke-width="10"/>
+        <path d="M5 17H82" stroke="#bbb" stroke-width="9"/>
+        <circle cx="13" cy="8" r="3.8" fill="#ddd"/><circle cx="25" cy="8" r="3.8" fill="#ddd"/>
+        <path d="M14 31h56M14 45h37" stroke="#888" stroke-width="9" stroke-linecap="round"/>
+      </g>
+      <circle cx="118" cy="80" r="17" fill="#ddd"/>
+      <path d="M118 70v11m0 6v3" stroke="black" stroke-width="6" stroke-linecap="round"/>
+      <path d="M12 142v17q0 15 16 15h9m-11-10 11 10-11 10M113 51H96q-12 0-12-12m-9 10 9-10 9 10" fill="none" stroke="#aaa" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     </mask>
     <mask id="benefit-focus-build" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
       <rect width="300" height="250" fill="black"/>
-      <path d="M166 112l61-34 61 34-61 34z" fill="white"/>
-      <path d="M166 120l57 32v44l-57-33z" fill="#aaa"/>
-      <path d="M231 152l57-32v43l-57 33z" fill="white"/>
-      <path d="M190 67l37-21 37 21-37 21z" fill="white"/>
-      <path d="M190 75l33 18v27l-33-19z" fill="#aaa"/>
-      <path d="M231 93l33-18v26l-33 19z" fill="white"/>
+      <g stroke="black" stroke-width="4" stroke-linejoin="round">
+        <path d="M163 127l63-35 63 35-63 35z" fill="#eee"/>
+        <path d="M163 127l63 35v43l-63-35z" fill="#aaa"/>
+        <path d="M226 162l63-35v43l-63 35z" fill="white"/>
+        <path d="M226 150l30-17v29l-30 17z" fill="#d0d0d0"/>
+        <path d="M191 73l35-20 35 20-35 20z" fill="white"/>
+        <path d="M191 73l35 20v48l-35-20z" fill="#aaa"/>
+        <path d="M226 93l35-20v48l-35 20z" fill="white"/>
+      </g>
     </mask>
   </defs>
   <rect width="300" height="250" fill="url(#benefit-focus-sparse)" mask="url(#benefit-focus-chaos)"/>
