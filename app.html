@@ -1925,7 +1925,13 @@
         if (!['roadmaps','sprints','issues','docs','chat','agent'].includes(page)) return;
         if (sheet.open) sheet.close();
         closeDetailPanel();
-        if (page === 'agent') { openChat('dm:Nodal', false); switchPage('chat'); }
+        if (page === 'agent') {
+          const example = 'Who owns NOD-139, and when is it due?';
+          if (chat['dm:Nodal'].length === 1) {
+            chat['dm:Nodal'].push(m('David Park', example, '10:04 AM'), m('Nodal', nodalAnswer(example), '10:04 AM'));
+          }
+          openChat('dm:Nodal', false); switchPage('chat');
+        }
         else if (page === 'chat') { openChat('engineering', false); switchPage('chat'); }
         else { switchPage(page); }
         $id('workspace-view').scrollTop = 0;
