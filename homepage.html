@@ -169,6 +169,17 @@ a.nav-link:hover { color: var(--fg); }
   .benefit h3 { font-size: 20px; }
   .benefit p { font-size: 14px; margin-top: 8px; }
 }
+
+@media (min-width: 921px) {
+  .benefits { --benefit-row: 278px; --benefit-inset: 78px; --benefit-pin: 96px; --benefit-heading: clamp(32px, 3.5vw, 48px); }
+  .benefits-intro { padding: 0; margin-top: var(--benefit-pin); top: var(--benefit-pin); margin-bottom: max(0px, calc(var(--benefit-row) - var(--benefit-inset) + 18px - 2.24 * var(--benefit-heading))); }
+  .benefit { min-height: var(--benefit-row); }
+  .benefit > div { align-self: start; padding-top: calc(var(--benefit-inset) - 14px); }
+  .benefits:last-child::after { content: ''; display: block; height: max(0px, calc(100vh - var(--benefit-pin) - var(--benefit-row) + var(--benefit-inset) - 18px)); }
+}
+@media (min-width: 921px) and (max-width: 1199px) {
+  .benefits { --benefit-row: 216px; --benefit-inset: 52px; --benefit-pin: 70px; }
+}
 </style>
 </head>
 <body>
@@ -322,14 +333,61 @@ a.nav-link:hover { color: var(--fg); }
             <h3>Spend more time building.</h3>
             <p>Spend less time switching between tools and chasing updates, and more time solving problems.</p>
           </div>
-          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="benefit-focus-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern><mask id="benefit-focus-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g fill="none" stroke-width="16"><circle cx="72" cy="125" r="51" stroke="#454545"/><circle cx="228" cy="125" r="51" stroke="#454545"/><circle cx="72" cy="125" r="51" stroke="#b0b0b0" stroke-dasharray="28 35 33 47 22 155.44" transform="rotate(-90 72 125)"/><circle cx="228" cy="125" r="51" stroke="white" stroke-dasharray="242 78.44" transform="rotate(-90 228 125)"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M72 96v29l20 12" stroke="#aaa"/><path d="M228 96v29l20 12" stroke="white"/></g><circle cx="72" cy="125" r="6" fill="#aaa"/><circle cx="228" cy="125" r="6" fill="white"/></mask></defs><rect width="300" height="250" fill="url(#benefit-focus-dots)" mask="url(#benefit-focus-cut)"/></svg>
+          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true">
+  <defs>
+    <pattern id="benefit-focus-sparse" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.45" fill="currentColor"/></pattern>
+    <pattern id="benefit-focus-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern>
+    <mask id="benefit-focus-chaos" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
+      <rect width="300" height="250" fill="black"/>
+      <g fill="none" stroke="#999" stroke-width="12" stroke-linejoin="round">
+        <rect x="14" y="70" width="85" height="61" rx="5" transform="rotate(-14 56 100)"/>
+        <path d="M15 91h83" transform="rotate(-14 56 100)"/>
+        <rect x="49" y="119" width="74" height="55" rx="5" transform="rotate(12 86 146)"/>
+        <path d="M49 136h74" transform="rotate(12 86 146)"/>
+        <path d="M16 157h22l-10-10m10 10-10 10"/>
+        <path d="M65 52h24l10 10v21H65z"/>
+      </g>
+      <circle cx="113" cy="86" r="19" fill="#aaa"/>
+      <path d="M113 75v12m0 6v3" stroke="black" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="30" cy="190" r="5" fill="#777"/><circle cx="111" cy="190" r="5" fill="#777"/>
+    </mask>
+    <mask id="benefit-focus-build" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
+      <rect width="300" height="250" fill="black"/>
+      <path d="M166 112l61-34 61 34-61 34z" fill="white"/>
+      <path d="M166 120l57 32v44l-57-33z" fill="#aaa"/>
+      <path d="M231 152l57-32v43l-57 33z" fill="white"/>
+      <path d="M190 67l37-21 37 21-37 21z" fill="white"/>
+      <path d="M190 75l33 18v27l-33-19z" fill="#aaa"/>
+      <path d="M231 93l33-18v26l-33 19z" fill="white"/>
+    </mask>
+  </defs>
+  <rect width="300" height="250" fill="url(#benefit-focus-sparse)" mask="url(#benefit-focus-chaos)"/>
+  <rect width="300" height="250" fill="url(#benefit-focus-dots)" mask="url(#benefit-focus-build)"/>
+</svg>
         </li>
         <li class="benefit">
           <div>
             <h3>Keep everyone aligned.</h3>
             <p>Give your team clarity on what matters, who’s doing what and what needs to happen next.</p>
           </div>
-          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="benefit-alignment-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern><mask id="benefit-alignment-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><path d="M240 45v160" stroke="#737373" stroke-width="7"/><g fill="none" stroke-linecap="round" stroke-width="12"><path d="M23 65H240M23 125H240M23 185H240" stroke="#454545"/><path d="M78 65H240M46 125H240M112 185H240" stroke="#b0b0b0"/></g><g fill="#888"><circle cx="78" cy="65" r="15"/><circle cx="46" cy="125" r="15"/><circle cx="112" cy="185" r="15"/></g><g fill="black"><circle cx="78" cy="65" r="6"/><circle cx="46" cy="125" r="6"/><circle cx="112" cy="185" r="6"/></g><g fill="white"><path d="M240 43l19 11v22l-19 11-19-11V54z"/><path d="M240 103l19 11v22l-19 11-19-11v-22z"/><path d="M240 163l19 11v22l-19 11-19-11v-22z"/></g><g fill="black"><path d="M240 54l10 6v10l-10 6-10-6V60z"/><path d="M240 114l10 6v10l-10 6-10-6v-10z"/><path d="M240 174l10 6v10l-10 6-10-6v-10z"/></g><g fill="white"><circle cx="240" cy="65" r="4"/><circle cx="240" cy="125" r="4"/><circle cx="240" cy="185" r="4"/></g></mask></defs><rect width="300" height="250" fill="url(#benefit-alignment-dots)" mask="url(#benefit-alignment-cut)"/></svg>
+          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true">
+  <defs>
+    <pattern id="benefit-alignment-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern>
+    <mask id="benefit-alignment-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
+      <rect width="300" height="250" fill="black"/>
+      <g fill="none" stroke="#aaa" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M85 54h29c40 0 36 71 79 71"/>
+        <path d="M85 125h108"/>
+        <path d="M85 196h29c40 0 36-71 79-71"/>
+      </g>
+      <circle cx="49" cy="37" r="13" fill="#ddd"/><path d="M25 71v-4c0-13 11-21 24-21s24 8 24 21v4z" fill="#ddd"/><circle cx="49" cy="108" r="13" fill="#ddd"/><path d="M25 142v-4c0-13 11-21 24-21s24 8 24 21v4z" fill="#ddd"/><circle cx="49" cy="179" r="13" fill="#ddd"/><path d="M25 213v-4c0-13 11-21 24-21s24 8 24 21v4z" fill="#ddd"/>
+      <path d="M238 76l43 25v49l-43 25-43-25v-49z" fill="white"/>
+      <path d="M238 93l28 16v33l-28 16-28-16v-33z" fill="black"/>
+      <path d="M219 125l13 13 23-25" fill="none" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <rect width="300" height="250" fill="url(#benefit-alignment-dots)" mask="url(#benefit-alignment-cut)"/>
+</svg>
         </li>
         <li class="benefit">
           <div>
