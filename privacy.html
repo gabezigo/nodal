@@ -288,6 +288,99 @@ a.nav-link:hover { color: var(--fg); }
 @media(min-width:921px){.footer-nav{display:grid;grid-template-columns:repeat(6,max-content);gap:14px 0;justify-content:end}.footer-nav a{padding-right:14px}.footer-nav a:nth-child(6n+1){border-left:0;padding-left:0}.footer-nav a:nth-child(6n){padding-right:0}}
 @media(max-width:920px){.ed-split{background:var(--bg)}.ed-wrap{grid-template-columns:1fr;gap:44px;padding:78px 24px}.ed-intro h1{font-size:clamp(36px,6vw,48px)}.ed-intro p{max-width:42ch}.ed-sticky{position:static}.ed-toc{display:flex;flex-wrap:wrap;gap:12px 20px}.ed-auth{grid-template-columns:1fr;min-height:0;background:var(--bg)}.auth-art{background:#211f1d;padding:55px 24px}.auth-panel{padding:70px 0}.ed-photo img{max-height:420px}}
 @media(max-width:520px){.ed-wrap{padding:65px 20px;gap:35px}.ed-intro h1{font-size:36px}.ed-intro h2{font-size:31px}.ed-intro p{font-size:15px;max-width:37ch;margin-top:17px}.ed-grid{grid-template-columns:1fr;gap:10px}.integration-card{min-height:145px;padding:19px}.ed-values .ed-row{grid-template-columns:1fr;gap:8px}.ed-photo img{min-height:230px}.status-overview{align-items:flex-start;flex-direction:column;padding:19px}.status-row{padding:16px}.ed-blog-card{grid-template-columns:minmax(0,1fr) 75px;gap:12px}.ed-blog-art{width:75px}.auth-panel{padding:64px 0}.ed-legal-section p{font-size:14px}}
+
+/* The split line and content gutters share the same coordinate at every viewport. */
+.ed-split{background:linear-gradient(90deg,var(--bg) 0 calc(50% - 118px),#211f1d calc(50% - 118px) 100%)}
+.ed-wrap{max-width:none;width:100%;padding:0;gap:0;grid-template-columns:minmax(0,calc(50% - 118px)) minmax(0,1fr);align-items:stretch}
+.ed-wrap.center{align-items:stretch}
+.ed-wrap> :first-child{min-width:0;padding:88px 48px 88px max(28px,calc((100% - 942px)/2));padding-left:max(28px,calc((100vw - 1180px)/2 + 24px))}
+.ed-wrap> :nth-child(2){min-width:0;padding:88px max(28px,calc((100vw - 1180px)/2 + 24px)) 88px 56px}
+.ed-wrap.center> :first-child,.ed-wrap.center> :nth-child(2){align-self:center}
+.ed-intro{min-width:0}
+.ed-intro h1{font-size:clamp(36px,3.5vw,48px);line-height:1.1;max-width:17ch;letter-spacing:-.05em;text-wrap:balance}
+.ed-intro h2{font-size:clamp(30px,2.9vw,39px);max-width:22ch;line-height:1.15;text-wrap:balance}
+.ed-intro p{font-size:16px;line-height:1.65;max-width:34ch;text-wrap:balance;margin:19px 0 0}
+.ed-text h2{font-size:27px;max-width:29ch;line-height:1.22}
+.ed-text h3{font-size:20px;max-width:30ch}
+.ed-text p{font-size:15px;line-height:1.7;max-width:62ch;text-wrap:pretty}
+.ed-text .ed-row{padding:24px 0;gap:8px}
+.ed-text .ed-row:first-child{padding-top:0}
+.ed-text .ed-row:last-child{padding-bottom:0}
+.ed-sticky{position:sticky;top:0;align-self:start}
+.ed-toc{margin-top:32px;gap:0;border-top:1px solid var(--line);max-width:29ch}
+.ed-toc a{display:block;width:100%;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ed-legal-section{padding:31px 0;scroll-margin-top:36px}
+.ed-legal-section h2{font-size:24px}
+.ed-legal-section p{max-width:66ch}
+.ed-grid{gap:0 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.integration-card{border:0;border-top:1px solid var(--line);border-radius:0;background:none;min-height:0;padding:23px 0 25px;gap:9px}
+.integration-card .name{font-size:18px}
+.integration-card p{max-width:33ch;font-size:14px;text-wrap:pretty;margin:2px 0}
+.integration-card .ed-quiet{color:var(--muted);font-size:12px;margin-top:4px}
+.integration-card[data-status="Workspace control"] .ed-quiet{color:var(--accent)}
+.integration-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px}
+.integration-toolbar label{font-size:13px;color:var(--muted)}
+.integration-toolbar select{font:inherit;font-size:13px;min-width:160px;color:var(--fg);background:#282624;border:1px solid #f0e3de25;border-radius:6px;padding:8px 12px}
+.integration-toolbar strong{font-size:17px;font-weight:550;color:var(--fg)}
+.integration-catalog-note{font-size:13px;color:var(--muted);line-height:1.6;max-width:58ch;margin:20px 0 0}
+.ed-photo img{mask-image:none}
+.about-purpose{max-width:62ch}
+.about-purpose p{font-size:17px;line-height:1.7}
+.about-purpose p+p{margin-top:22px}
+.about-mark{position:relative;min-height:255px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-mark svg{width:min(390px,90%);height:auto;opacity:.42;mask-image:linear-gradient(100deg,transparent 0%,#000 44%,#000 85%,transparent)}
+.about-values{display:grid;grid-template-columns:1fr;gap:0}
+.about-values .ed-row{display:grid;grid-template-columns: minmax(0, 1fr) minmax(0,1fr);gap:25px;align-items:start}
+.about-values .ed-row h3{max-width:21ch}
+.about-values .ed-row p{max-width:38ch}
+.about-career{background:var(--bg);border-bottom:1px solid var(--line)}
+.about-career-inner{max-width:1180px;margin:auto;padding:74px 24px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.about-career h2{font-size:clamp(29px,3vw,39px);letter-spacing:-.045em;line-height:1.13;margin:0;text-wrap:balance}
+.about-career p{color:var(--muted);font-size:15px;line-height:1.65;max-width:42ch;margin:14px 0 0;text-wrap:balance}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 14px}
+.team-grid figure{margin:0;min-width:0}
+.team-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.65);border:1px solid var(--line);border-radius:8px}
+.team-grid strong{display:block;font-size:15px;margin:10px 0 2px}
+.team-grid small{display:block;color:var(--muted);font-size:12px}
+.security-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid #e08a6240;background:#e08a6210;color:var(--accent);border-radius:9px;flex:none}
+.security-icon svg{width:21px;height:21px}
+.security-rows .ed-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:17px}
+.security-rows h2{margin:0 0 8px;font-size:22px}
+.security-rows p{margin:0}
+.auth-panel .ed-primary{margin-bottom:24px}
+.auth-panel .ed-quiet{font-size:13px;line-height:1.6;max-width:37ch}
+.auth-panel .ed-quiet a{color:var(--accent)}
+.auth-art .ed-row{display:none}
+.auth-art{background:#211f1d}
+.auth-art .auth-sub{position:relative;font-size:16px;color:var(--muted);max-width:32ch;line-height:1.65;text-wrap:balance}
+@media(max-width:920px){
+.ed-split{background:var(--bg)}
+.ed-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;padding:70px 24px}
+.ed-wrap> :first-child,.ed-wrap> :nth-child(2){padding:0;align-self:start}
+.ed-intro h1{font-size:clamp(34px,5.4vw,44px);max-width:22ch}
+.ed-intro h2{font-size:32px}.ed-intro p{max-width:42ch}
+.ed-sticky{position:static;top:auto}
+.ed-toc{display:flex;flex-wrap:wrap;max-width:none;gap:8px 14px;border:0;margin-top:22px}
+.ed-toc a{border:1px solid var(--line);border-radius:5px;padding:6px 9px;width:auto;font-size:12px}
+.about-mark{min-height:200px}
+.about-career-inner{padding:60px 24px}
+}
+@media(max-width:520px){
+.ed-wrap{padding:64px 22px;gap:31px}
+.ed-intro h1{font-size:35px;max-width:20ch}
+.ed-intro h2{font-size:29px}
+.ed-intro p{font-size:15px;max-width:36ch}
+.ed-grid{grid-template-columns:1fr;gap:0}
+.integration-toolbar{gap:10px}
+.integration-toolbar select{min-width:0;max-width:50%}
+.integration-card{padding:20px 0}
+.about-values .ed-row{grid-template-columns:1fr;gap:8px}
+.about-career-inner{padding:60px 22px;align-items:flex-start;flex-direction:column;gap:23px}
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px}
+.ed-blog-card{grid-template-columns:minmax(0,1fr) 75px}
+.ed-legal-section h2{font-size:22px}
+.ed-legal-section p{font-size:15px}
+}
 </style></head><body><header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/homepage" aria-label="Nodal home">
@@ -327,7 +420,7 @@ a.nav-link:hover { color: var(--fg); }
     <a class="nav-link login" href="/login"><span>Log in</span></a>
     <a class="nav-link" href="/signup"><span>Get started</span></a>
   </nav>
-</header><main><section class="ed-split"><div class="ed-wrap"><div class="ed-intro ed-sticky"><h1>Privacy policy.</h1><p>How information is handled when you visit Nodal or explore the workspace.</p><div class="ed-note">For the current Nodal showcase. Review before accepting production users or taking payments.</div><nav class="ed-toc" aria-label="Contents"><a href="#information">Information collected</a><a href="#use">How information is used</a><a href="#sharing">Third-party services</a><a href="#storage">Local storage and retention</a><a href="#choices">Your choices</a><a href="#children">Children’s information</a><a href="#contact">Contact</a></nav></div><div class="ed-text"><section class="ed-legal-section" id="information"><h2>Information collected</h2><p>Visiting the website may generate network information such as IP address, browser details, request paths and timestamps through the hosting provider. Workspace edits and preferences are stored locally in your browser.</p><p>Onboarding asks for a preferred setup path, desired workflow features, first goal and an optional note. When you choose to complete setup, those selections and a submission timestamp may be sent to the configured automation endpoint. Do not enter confidential or sensitive information.</p></section><section class="ed-legal-section" id="use"><h2>How information is used</h2><p>Local information is used to restore your workspace preferences between visits. Onboarding selections are used to prepare the requested setup workflow. Support and contact forms prepare text you can copy or download; the forms do not themselves deliver a message.</p></section><section class="ed-legal-section" id="sharing"><h2>Third-party services</h2><p>The website is hosted on Cloudflare. It may request Google Fonts, avatar images, integration icons and licensed Unsplash photos from external services. Such requests can expose ordinary network information to those providers. Onboarding uses a configured n8n automation endpoint. Third-party services have their own privacy practices.</p></section><section class="ed-legal-section" id="storage"><h2>Local storage and retention</h2><p>Workspace and onboarding data can remain on your device until you clear the site's storage. Clear the site's data in your browser settings to remove local records. The retention of hosting logs and automation submissions depends on the applicable provider configuration.</p></section><section class="ed-legal-section" id="choices"><h2>Your choices</h2><p>You may stop using the website, clear site data, block external resources through your browser, or choose not to send onboarding information. Contact Nodal with questions about information you previously submitted.</p></section><section class="ed-legal-section" id="children"><h2>Children’s information</h2><p>Nodal is designed for software teams, not for children. Do not submit information about children through the workspace or onboarding forms.</p></section><section class="ed-legal-section" id="contact"><h2>Contact</h2><p>For questions about this notice or information you have provided, use the <a class='ed-link' style='display:inline;margin:0' href='/contact'>contact page</a>. Please do not include sensitive data.</p></section></div></div></section></main><footer class="site-footer">
+</header><main><section class="ed-split"><div class="ed-wrap"><div class="ed-intro ed-sticky"><h1>Privacy policy.</h1><p>How Nodal handles your information.</p><nav class="ed-toc" aria-label="Contents"><a href="#information">Information collected</a><a href="#use">How information is used</a><a href="#sharing">Third-party services</a><a href="#storage">Local storage and retention</a><a href="#choices">Your choices</a><a href="#children">Children’s information</a><a href="#contact">Contact</a></nav></div><div class="ed-text"><section class="ed-legal-section" id="information"><h2>Information collected</h2><p>Our hosting provider may collect network information such as IP addresses, browser details and request timestamps. Workspace edits and preferences are stored in your browser.</p><p>When you complete onboarding, your selected preferences, optional note and submission time may be sent to the setup automation. Please do not include confidential information.</p></section><section class="ed-legal-section" id="use"><h2>How information is used</h2><p>Local information is used to restore your workspace preferences between visits. Onboarding selections are used to prepare the requested setup workflow. Support and contact forms prepare text you can copy or download; the forms do not themselves deliver a message.</p></section><section class="ed-legal-section" id="sharing"><h2>Third-party services</h2><p>Nodal is hosted on Cloudflare. External services may provide fonts, avatars or integration icons. These requests may share network information with those providers. Onboarding uses n8n. Each provider has its own privacy practices.</p></section><section class="ed-legal-section" id="storage"><h2>Local storage and retention</h2><p>Workspace and onboarding data can remain on your device until you clear the site's storage. Clear the site's data in your browser settings to remove local records. The retention of hosting logs and automation submissions depends on the applicable provider configuration.</p></section><section class="ed-legal-section" id="choices"><h2>Your choices</h2><p>You may stop using the website, clear site data, block external resources through your browser, or choose not to send onboarding information. Contact Nodal with questions about information you previously submitted.</p></section><section class="ed-legal-section" id="children"><h2>Children’s information</h2><p>Nodal is designed for software teams, not for children. Do not submit information about children through the workspace or onboarding forms.</p></section><section class="ed-legal-section" id="contact"><h2>Contact</h2><p>For questions about this notice or information you have provided, use the <a class='ed-link' style='display:inline;margin:0' href='/contact'>contact page</a>. Please do not include sensitive data.</p></section></div></div></section></main><footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-row">
       <div class="footer-brandline"><a class="brand" href="/homepage" aria-label="Nodal home">
