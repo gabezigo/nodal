@@ -77,14 +77,15 @@ a.nav-link:hover { color: var(--fg); }
 .hero { overflow: clip; padding: 76px 0 70px; background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
 .hero-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 32px; }
-.hero h1 { margin: 0; color: var(--fg); font-size: clamp(44px, 4.2vw, 62px); line-height: 1.035; letter-spacing: -.055em; font-weight: 600; text-wrap: balance; }
+.hero h1 { margin: 0; color: var(--fg); font-size: clamp(40px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -.055em; font-weight: 600; text-wrap: balance; }
 .hero p { color: var(--muted); font-size: 16px; line-height: 1.65; letter-spacing: -.015em; max-width: 365px; margin: 23px 0 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .hero-actions .cta { min-height: 42px; padding: 0 15px; font-size: 14px; }
 .hero-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; border: 1px solid rgba(240,227,222,.16); border-radius: 8px; color: var(--fg); background: #262421; font-size: 14px; font-weight: 500; transition: background .15s ease; }
 .hero-secondary:hover { background: var(--hover); }
+.hero .hero-note { margin: 12px 0 0; color: var(--muted); opacity: .8; font-size: 12px; line-height: 1.4; }
 .hero-product { --preview-scale: 1; min-width: 0; position: relative; width: calc(100% + max(24px, (100vw - 1180px) / 2 + 24px)); overflow: clip; mask-image: linear-gradient(to right, #000 0 calc(100% - 96px), transparent 100%), linear-gradient(to bottom, #000 0 82%, transparent 100%); mask-composite: intersect; }
-.hero-window { width: calc(1320px * var(--preview-scale)); height: calc(680px * var(--preview-scale)); position: relative; overflow: hidden; border: 1px solid rgba(240,227,222,.12); border-radius: 11px; background: #232221; }
+.hero-window { width: calc(1320px * var(--preview-scale)); height: calc(680px * var(--preview-scale)); position: relative; overflow: hidden; border: 1px solid rgba(240,227,222,.12); border-left-color: rgba(247,243,239,.7); border-radius: 11px; background: #232221; }
 .hero-window iframe { display: block; width: 1320px; height: 680px; border: 0; transform: scale(var(--preview-scale)); transform-origin: top left; }
 @media (min-width: 921px) and (max-width: 1199px) {
   .hero { padding-top: 62px; }
@@ -95,7 +96,7 @@ a.nav-link:hover { color: var(--fg); }
   .hero { padding: 58px 0 48px; background: var(--bg); }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; padding: 0 24px; gap: 40px; }
   .hero-copy { padding: 0; max-width: 530px; }
-  .hero h1 { font-size: clamp(42px, 7vw, 60px); text-wrap: initial; max-width: 500px; }
+  .hero h1 { font-size: clamp(38px, 6.2vw, 52px); text-wrap: initial; max-width: 500px; }
   .hero p { margin: 18px 0 24px; }
   .hero-product { --preview-scale: .78; }
 }
@@ -103,7 +104,7 @@ a.nav-link:hover { color: var(--fg); }
   .hero { padding-top: 48px; }
   .hero-inner { padding: 0 20px; gap: 36px; }
   .hero-product { --preview-scale: .67; width: calc(100% + 20px); mask-image: linear-gradient(to right, #000 0 calc(100% - 38px), transparent 100%), linear-gradient(to bottom, #000 0 84%, transparent 100%); }
-  .hero h1 { font-size: 42px; }
+  .hero h1 { font-size: 38px; }
   .hero p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-secondary { transition: none; } }
@@ -150,12 +151,13 @@ a.nav-link:hover { color: var(--fg); }
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
       <div class="hero-copy">
-        <h1 id="hero-title">Less busywork. More building.</h1>
-        <p>Issues, sprints, roadmaps, docs and team chat. One workspace for the way your team builds.</p>
+        <h1 id="hero-title">Issue tracking and team collaboration for small software teams.</h1>
+        <p>Deploy better software faster without slow, cluttered tools getting in the way.</p>
         <div class="hero-actions">
-          <a class="cta" href="/onboarding">Get started <!-- Keyline Icons, arrow-right (MIT) — https://keylineicons.com/ --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
-          <a class="hero-secondary" href="/app">Explore the demo</a>
+          <a class="cta" href="/onboarding">Start building <!-- Keyline Icons, arrow-right (MIT) — https://keylineicons.com/ --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
+          <a class="hero-secondary" href="/app?tour=1">Take a tour</a>
         </div>
+        <p class="hero-note">Free for teams of up to 5.</p>
       </div>
       <div class="hero-product">
         <div class="hero-window">
