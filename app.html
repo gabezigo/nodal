@@ -693,6 +693,8 @@
 
   <script>
     const HERO_PREVIEW = location.hash === '#preview';
+    const PRODUCT_TOUR = new URLSearchParams(location.search).get('tour') === '1';
+    const DEMO_MODE = HERO_PREVIEW || PRODUCT_TOUR;
     if (HERO_PREVIEW) document.documentElement.classList.add('hero-preview');
     // =====================================================================
     // REALISTIC DATA (14 Issues, 3 Sprints, 2 Roadmaps, 9 Docs)
@@ -1150,12 +1152,12 @@
     docs.forEach((d,i)=>d.comments=threads[i].map((text,j)=>({text,who:['Claire Bennett','Marcus Reid','Hannah Ortiz'][(i+j)%3],time:j?'22m ago':'1h ago'})));
     const storageKey='nodal-workspace-v2';
     function persist(){
-      if (HERO_PREVIEW) return true;
+      if (DEMO_MODE) return true;
       try{localStorage.setItem(storageKey,JSON.stringify({docs,chat,channels,dmUnread,issues,teams,templates,ws,integ,labelsList,perms,members,rules,slaOn}));return true}
       catch{showToast('Browser storage unavailable. Changes last for this session.');return false}
     }
     function restore(){
-      if (HERO_PREVIEW) return;
+      if (DEMO_MODE) return;
       try{
         const data=JSON.parse(localStorage.getItem(storageKey)); if(!data)return;
         for(const [k,list] of Object.entries({docs,channels,issues,teams,templates,labelsList,perms,members,rules}))if(Array.isArray(data[k])&&data[k].length)list.splice(0,list.length,...data[k]);
@@ -1434,14 +1436,14 @@
       { id: 'integrations', feature: 'integrations', target: '#tour-integrations', title: 'Turn on an integration', body: 'Toggle GitHub, Slack or GitLab to connect your tools.', on: 'integration_toggled' },
     ];
     const ONB_KEY = 'nodal_onboarding';
-    function onbStore() { if (HERO_PREVIEW) return {}; try { return JSON.parse(localStorage.getItem(ONB_KEY)) || {}; } catch (e) { return {}; } }
-    function onbSave() { if (HERO_PREVIEW) return; try { const o = onbStore(); o.done = onbDone; o.state = onbState; localStorage.setItem(ONB_KEY, JSON.stringify(o)); } catch (e) {} }
+    function onbStore() { if (DEMO_MODE) return {}; try { return JSON.parse(localStorage.getItem(ONB_KEY)) || {}; } catch (e) { return {}; } }
+    function onbSave() { if (DEMO_MODE) return; try { const o = onbStore(); o.done = onbDone; o.state = onbState; localStorage.setItem(ONB_KEY, JSON.stringify(o)); } catch (e) {} }
     // The signup form can save { features: ['issues','sprints'] } under nodal_onboarding to limit the steps.
     function onbSteps() { const f = onbStore().features; return f && f.length ? ONB_ALL.filter(x => f.includes(x.feature)) : ONB_ALL; }
     let onbDone = [], onbState = 'prompt';
 
     function send(name, data = {}) {
-      if (HERO_PREVIEW) return;
+      if (DEMO_MODE) return;
       const payload = Object.assign({ event: name, user: CURRENT_USER, workspace: 'Nodal', ts: new Date().toISOString(), done: onbDone.join(',') }, data);
       if (NODAL_EVENTS_URL) fetch(NODAL_EVENTS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(payload) });
     }
@@ -1462,10 +1464,10 @@
         onbState = 'complete';
         document.getElementById('tour-popover').classList.add('hidden');
         document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
-        showToast('Onboarding complete');
+        showToast(PRODUCT_TOUR ? 'Product tour complete' : 'Onboarding complete');
         send('onboarding_completed', { total: steps.length });
         // Demo completion webhook; no customer identifiers are exposed in the client.
-        if (!HERO_PREVIEW) fetch('https://looper.app.n8n.cloud/webhook-test/nodal-tour-completed', {
+        if (!DEMO_MODE) fetch('https://looper.app.n8n.cloud/webhook-test/nodal-tour-completed', {
           method: 'POST', mode: 'no-cors',
           body: new URLSearchParams({ event: 'onboarding_completed', onboarding_path: 'self_guided', total: String(steps.length), completed_at: new Date().toISOString() })
         }).catch(err => console.warn('Tour completion webhook failed', err));
@@ -1478,6 +1480,11 @@
       document.getElementById('onboarding-bar').style.width = Math.round((done / steps.length) * 100) + '%';
       document.getElementById('onboarding-desc').textContent = onbState === 'complete' ? "You're all set. The workspace is yours." : onbState === 'active' ? `${done} of ${steps.length} steps done` : onbState === 'later' ? 'Pick up where you left off anytime.' : 'Ready to start onboarding?';
       document.getElementById('onboarding-cta').textContent = onbState === 'active' ? 'Continue onboarding' : onbState === 'complete' ? 'Replay onboarding' : 'Start onboarding';
+      if (PRODUCT_TOUR) {
+        document.getElementById('onboarding-title').textContent = 'Product tour';
+        document.getElementById('onboarding-desc').textContent = onbState === 'complete' ? 'Tour complete. Keep exploring Nodal.' : onbState === 'active' ? `${done} of ${steps.length} steps done` : 'Explore Nodal at your own pace.';
+        document.getElementById('onboarding-cta').textContent = onbState === 'active' ? 'Continue tour' : onbState === 'complete' ? 'Replay tour' : 'Start tour';
+      }
     }
     function renderTourStep() {
       document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
@@ -1492,7 +1499,7 @@
         const el = document.querySelector(cur.target); if (el) el.classList.add('tour-highlight');
         set('tour-step-badge', `Step ${steps.indexOf(cur) + 1} of ${steps.length}`); set('tour-step-title', cur.title);
         set('tour-step-body', cur.body + ' It checks off by itself when you do it.');
-        set('tour-prev', 'Later'); set('tour-next', 'Skip step');
+        set('tour-prev', PRODUCT_TOUR ? 'Exit tour' : 'Later'); set('tour-next', 'Skip step');
         document.getElementById('tour-dots').innerHTML = steps.map(x => `<span class="w-1.5 h-1.5 rounded-full ${onbDone.includes(x.id) ? 'bg-[#e08a62]' : x === cur ? 'bg-[#d9d0ca]' : 'bg-[#f0e3de25]'}"></span>`).join('');
       }
     }
@@ -1518,6 +1525,7 @@
     function onbInit() {
       const st = onbStore(); onbDone = st.done || []; onbState = st.state || 'prompt'; window.onbReady = true;
       onbRefresh();
+      if (PRODUCT_TOUR) { startOnboarding(); return; }
       if (!location.hash && (onbState === 'prompt' || onbState === 'active')) setTimeout(() => { if(currentPage!=='issues'||sheet.open||selectedIssueId||anyModalOpen())return; document.getElementById('tour-popover').classList.remove('hidden'); renderTourStep(); }, 900);
     }
 
