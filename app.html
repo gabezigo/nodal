@@ -90,6 +90,19 @@
 
     /* Compact frame only for the isolated homepage preview. */
     .hero-preview body { padding: 3px; gap: 5px; background: #232221; }
+    /* Marketing workflow: only the workspace, isolated from the real app. */
+    .workflow-preview body { padding: 0; gap: 0; background: #232221; }
+    .workflow-preview #sidebar, .workflow-preview #mobile-nav,
+    .workflow-preview main > header button[title="Toggle sidebar"] { display: none !important; }
+    .workflow-preview body > main { border: 0; border-radius: 0; }
+    .workflow-preview #workspace-view { padding-bottom: 20px; }
+    .workflow-preview [data-roadmap-item] { cursor: pointer; }
+    .workflow-preview [data-roadmap-item]:hover { background: #e08a620c; }
+    @media (max-width: 767px) {
+      .workflow-preview #workspace-view { padding: 12px; }
+      .workflow-preview .docgrid { grid-template-columns: 1fr; }
+      .workflow-preview .docbuttons { max-height: 100px; }
+    }
 
     /* Collapsible Workspace Sidebar */
     #sidebar-drawer {
@@ -694,8 +707,10 @@
   <script>
     const HERO_PREVIEW = location.hash === '#preview';
     const PRODUCT_TOUR = new URLSearchParams(location.search).get('tour') === '1';
-    const DEMO_MODE = HERO_PREVIEW || PRODUCT_TOUR;
+    const WORKFLOW_PREVIEW = new URLSearchParams(location.search).get('showcase') === '1';
+    const DEMO_MODE = HERO_PREVIEW || PRODUCT_TOUR || WORKFLOW_PREVIEW;
     if (HERO_PREVIEW) document.documentElement.classList.add('hero-preview');
+    if (WORKFLOW_PREVIEW) document.documentElement.classList.add('workflow-preview');
     // =====================================================================
     // REALISTIC DATA (14 Issues, 3 Sprints, 2 Roadmaps, 9 Docs)
     // =====================================================================
@@ -1112,8 +1127,8 @@
             <div class="px-4 py-2 border-r border-[#f0e3de10]">Initiative</div>
             ${months.map(m => `<div class="px-3 py-2 text-center border-r border-[#f0e3de08]">${m}</div>`).join('')}
           </div>
-          ${rm.items.map(item => `
-            <div class="grid grid-cols-[260px_1fr] items-center border-b border-[#f0e3de0c]">
+          ${rm.items.map((item,index) => `
+            <div ${WORKFLOW_PREVIEW ? `data-roadmap-item="${rm.id}:${index}" role="button" tabindex="0" aria-label="View ${attr(item.title)}"` : ''} class="grid grid-cols-[260px_1fr] items-center border-b border-[#f0e3de0c]">
               <div class="px-4 py-3 border-r border-[#f0e3de10] flex items-center gap-2.5 min-w-0">
                 ${statusIcon(item.status, 14)}
                 <span class="text-[13px] text-[#d9d0ca] truncate">${esc(item.title)}</span>
@@ -1526,7 +1541,7 @@
       const st = onbStore(); onbDone = st.done || []; onbState = st.state || 'prompt'; window.onbReady = true;
       onbRefresh();
       if (PRODUCT_TOUR) { startOnboarding(); return; }
-      if (!location.hash && (onbState === 'prompt' || onbState === 'active')) setTimeout(() => { if(currentPage!=='issues'||sheet.open||selectedIssueId||anyModalOpen())return; document.getElementById('tour-popover').classList.remove('hidden'); renderTourStep(); }, 900);
+      if (!WORKFLOW_PREVIEW && !location.hash && (onbState === 'prompt' || onbState === 'active')) setTimeout(() => { if(currentPage!=='issues'||sheet.open||selectedIssueId||anyModalOpen())return; document.getElementById('tour-popover').classList.remove('hidden'); renderTourStep(); }, 900);
     }
 
     // =====================================================================
@@ -1891,7 +1906,30 @@
 
     document.getElementById('settings').addEventListener('click',()=>queueMicrotask(persist),true);
     document.getElementById('settings').addEventListener('change',()=>queueMicrotask(persist),true);
-    window.onload = () => { seedActivity(); restore(); if(ws.name!=="Nodal")syncName();updateLabels();syncIntegrations();renderWorkspace(); onbInit();followDoc(); };
+    window.onload = () => { seedActivity(); restore(); if(ws.name!=="Nodal")syncName();updateLabels();syncIntegrations();renderWorkspace(); onbInit();followDoc();
+      if (!WORKFLOW_PREVIEW) return;
+      window.showcasePage = page => {
+        if (!['roadmaps','sprints','issues','docs','chat','agent'].includes(page)) return;
+        if (sheet.open) sheet.close();
+        closeDetailPanel();
+        if (page === 'agent') { openChat('dm:Nodal', false); switchPage('chat'); }
+        else if (page === 'chat') { openChat('engineering', false); switchPage('chat'); }
+        else { switchPage(page); }
+        $id('workspace-view').scrollTop = 0;
+      };
+      const openRoadmapItem = target => {
+        const row = target.closest('[data-roadmap-item]'); if (!row) return;
+        const [id, index] = row.dataset.roadmapItem.split(':');
+        const roadmap = roadmaps.find(r => r.id === id), item = roadmap?.items[Number(index)];
+        if (!item) return;
+        dialog(item.title, `<div class="space-y-4"><p class="quiet">${esc(roadmap.name)} · ${esc(roadmap.quarter)}</p><div class="flex items-center gap-2">${statusIcon(item.status,16)} ${STATUS_META[item.status].label}</div><div class="flex items-center gap-2">${avatarBadge(item.owner,'w-6 h-6')} ${esc(item.owner)}</div></div>`);
+      };
+      $id('workspace-view').addEventListener('click', e => openRoadmapItem(e.target));
+      $id('workspace-view').addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-roadmap-item]')) { e.preventDefault(); openRoadmapItem(e.target); }
+      });
+      window.showcasePage('roadmaps');
+    };
   </script>
 </body>
 </html>
