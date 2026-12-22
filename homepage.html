@@ -252,7 +252,7 @@ a.nav-link:hover { color: var(--fg); }
 .story-nav.prev svg { transform: rotate(180deg); }
 .story-position { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin-left: 5px; }
 .stories-visual { display: grid; position: relative; min-width: 0; min-height: 355px; align-items: center; justify-items: center; }
-.story-logo-art { grid-area: 1/1; color: var(--accent); width: min(78%, 360px); aspect-ratio: 1; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(9px) scale(.985); transition: opacity 220ms ease, transform 320ms cubic-bezier(.22,1,.36,1), visibility 220ms; }
+.story-logo-art { grid-area: 1/1; color: var(--accent); width: min(78%, 360px); aspect-ratio: 1; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity 220ms ease, visibility 220ms; }
 .story-logo-art.is-active { opacity: 1; visibility: visible; transform: none; }
 .story-logo-art svg { display: block; width: 100%; height: 100%; mask-image: linear-gradient(135deg,#000 15%,#000 55%,#0009 100%); }
 .story-dialog { width: min(560px, calc(100% - 32px)); max-height: 85dvh; overflow: auto; margin: auto; color: var(--fg); background: #211f1d; border: 1px solid #f0e3de29; border-radius: 12px; padding: 32px; box-shadow: 0 20px 75px #0008; }
@@ -291,9 +291,9 @@ a.nav-link:hover { color: var(--fg); }
 .story-metric { font-size: clamp(25px, 2.5vw, 34px); }
 .story-quote { font-size: 18px; }
 .stories-controls { position: relative; z-index: 1; margin-top: auto; padding-top: 32px; }
-.stories-visual { position: absolute; right: -38px; bottom: -28px; width: clamp(300px, 29vw, 460px); min-height: 0; aspect-ratio: 1; pointer-events: none; z-index: 0; background: transparent; }
+.stories-visual { position: absolute; right: -25px; bottom: -20px; width: clamp(280px, 27vw, 435px); min-height: 0; aspect-ratio: 1; pointer-events: none; z-index: 0; background: transparent; }
 .story-logo-art { color: #e8dcd4; width: 100%; aspect-ratio: 1; }
-.story-logo-art svg { mask-image: none; }
+.story-logo-art svg { mask-image: linear-gradient(115deg, #0007 0%, #000c 35%, #000 75%); }
 @media (max-width: 920px) {
   .stories-copy { padding-top: 0; }
   .stories-inner { gap: 30px; }
@@ -660,9 +660,9 @@ a.nav-link:hover { color: var(--fg); }
         </div>
         <div class="stories-visual" aria-hidden="true">
           <div class="story-logo-art is-active" data-art="0">
-            <svg viewBox="64 40 175 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="64.4 40.4 173.6 173.6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <pattern id="story-dots-upgrid" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
+                <pattern id="story-dots-upgrid" width="4.7" height="4.7" patternUnits="userSpaceOnUse"><circle cx="0.78" cy="0.78" r="0.78" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></g></mask>
                 <radialGradient id="story-fade-upgrid" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
                 <mask id="story-fade-mask-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#story-fade-upgrid)"/></mask>
@@ -671,9 +671,9 @@ a.nav-link:hover { color: var(--fg); }
             </svg>
           </div>
           <div class="story-logo-art" data-art="1">
-            <svg viewBox="52 34 199 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="52 9.4 198.4 198.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <pattern id="story-dots-archer" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
+                <pattern id="story-dots-archer" width="5.37" height="5.37" patternUnits="userSpaceOnUse"><circle cx="0.90" cy="0.90" r="0.90" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
                         <defs>
                             <mask id="story-large-1-archer-mask">
@@ -691,9 +691,9 @@ a.nav-link:hover { color: var(--fg); }
             </svg>
           </div>
           <div class="story-logo-art" data-art="2">
-            <svg viewBox="70 61 162 132" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="70.6 30.1 161.2 161.2" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <pattern id="story-dots-vellar" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
+                <pattern id="story-dots-vellar" width="4.37" height="4.37" patternUnits="userSpaceOnUse"><circle cx="0.73" cy="0.73" r="0.73" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
                         <defs>
                             <mask id="story-large-2-vellar-mask">
@@ -714,9 +714,9 @@ a.nav-link:hover { color: var(--fg); }
             </svg>
           </div>
           <div class="story-logo-art" data-art="3">
-            <svg viewBox="64 40 175 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="64.4 40.4 173.6 173.6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <pattern id="story-dots-reframe" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
+                <pattern id="story-dots-reframe" width="4.7" height="4.7" patternUnits="userSpaceOnUse"><circle cx="0.78" cy="0.78" r="0.78" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-reframe" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
                         <defs>
                             <mask id="story-large-3-reframe-cut">
