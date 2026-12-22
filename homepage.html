@@ -474,6 +474,18 @@ a.nav-link:hover { color: var(--fg); }
  .workflow-mobile-slide { height:480px; }
  .workflow-mobile-deck { margin-top:29px; }
 }
+
+/* Mobile workflow keeps the active copy fixed above the swipeable preview. */
+@media (max-width:920px) {
+ .workflow-heading { color:var(--accent); font-size:15px; line-height:1.4; font-weight:500; letter-spacing:-.015em; margin:0 0 20px; }
+ .workflow-list { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto; row-gap:0; }
+ .workflow-label { display:none; }
+ .workflow-details,.workflow-step[data-active] .workflow-details { grid-row:1; grid-column:1; display:block; align-self:start; grid-template-rows:1fr; }
+ .workflow-details { visibility:hidden; opacity:0; }
+ .workflow-step[data-active] .workflow-details { visibility:visible; opacity:1; }
+ .workflow-details h3 { font-size:clamp(24px,4.5vw,29px); margin:0 0 12px; }
+ .workflow-details p { margin:0; max-width:40ch; }
+}
 </style>
 </head>
 <body>
@@ -1038,7 +1050,7 @@ matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false)
     function setupMobile() {
       if (!swipe.matches) { deck.replaceChildren(); return; }
       if (!deck.children.length) buttons.forEach(() => {
-        const slide = document.createElement('div'); slide.className = 'workflow-mobile-slide'; deck.append(slide);
+        const slide = document.createElement('div'); slide.className = 'workflow-mobile-slide'; slide.setAttribute('role','group'); slide.setAttribute('aria-label', 'Product preview: ' + buttons[deck.children.length].textContent); deck.append(slide);
       });
       preloadMobile(active);
       deck.scrollTo({left:slideOffset(active),behavior:'instant'});
