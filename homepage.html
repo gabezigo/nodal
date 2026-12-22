@@ -226,6 +226,57 @@ a.nav-link:hover { color: var(--fg); }
   .workflow-details p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .workflow-window.is-changing { transform: none; } }
+
+/* Customer stories */
+.customer-stories { border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); overflow: clip; }
+.stories-inner { max-width: 1180px; margin: 0 auto; padding: 78px 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
+.stories-copy { min-width: 0; }
+.stories-heading { font-size: clamp(32px, 3.5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.05em; margin: 0; max-width: 390px; }
+.stories-disclosure { font-size: 12px; color: var(--muted); opacity: .85; margin: 12px 0 36px; line-height: 1.5; }
+.story-deck { display: grid; }
+.story-copy { grid-area: 1/1; opacity: 0; visibility: hidden; transform: translateY(7px); transition: opacity 180ms ease, transform 260ms cubic-bezier(.22,1,.36,1), visibility 180ms; }
+.story-copy.is-active { opacity: 1; visibility: visible; transform: none; z-index: 1; }
+.story-company { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.story-company strong { color: var(--fg); font-weight: 650; font-size: 15px; letter-spacing: -.025em; }
+.story-company span { color: var(--muted); font-size: 12px; }
+.story-metric { margin: 0; color: var(--accent); font-size: clamp(27px, 2.65vw, 36px); font-weight: 550; line-height: 1.18; letter-spacing: -.05em; }
+.story-quote { margin: 16px 0 19px; color: var(--fg); font-size: 18px; line-height: 1.6; letter-spacing: -.02em; }
+.story-person { margin: 0; font-size: 13px; line-height: 1.55; font-weight: 550; }
+.story-role { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.story-link { display: inline-flex; gap: 7px; align-items: center; border: 0; padding: 0; margin: 23px 0 0; background: transparent; color: var(--accent); font-size: 14px; font-weight: 500; cursor: pointer; }
+.story-link svg, .story-nav svg { width: 17px; height: 17px; flex: none; transition: transform .2s ease; }
+.story-link:hover svg { transform: translateX(3px); }
+.stories-controls { margin-top: 30px; display: flex; align-items: center; gap: 9px; }
+.story-nav { width: 34px; height: 34px; border: 1px solid rgba(240,227,222,.16); color: var(--fg); border-radius: 7px; background: #252321; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .18s, color .18s, background .18s; }
+.story-nav:hover { border-color: #e08a6266; color: var(--accent); background: #332a24; }
+.story-nav.prev svg { transform: rotate(180deg); }
+.story-position { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin-left: 5px; }
+.stories-visual { display: grid; position: relative; min-width: 0; min-height: 355px; align-items: center; justify-items: center; }
+.story-logo-art { grid-area: 1/1; color: var(--accent); width: min(78%, 360px); aspect-ratio: 1; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(9px) scale(.985); transition: opacity 220ms ease, transform 320ms cubic-bezier(.22,1,.36,1), visibility 220ms; }
+.story-logo-art.is-active { opacity: 1; visibility: visible; transform: none; }
+.story-logo-art svg { display: block; width: 100%; height: 100%; mask-image: linear-gradient(135deg,#000 15%,#000 55%,#0009 100%); }
+.story-dialog { width: min(560px, calc(100% - 32px)); max-height: 85dvh; overflow: auto; margin: auto; color: var(--fg); background: #211f1d; border: 1px solid #f0e3de29; border-radius: 12px; padding: 32px; box-shadow: 0 20px 75px #0008; }
+.story-dialog::backdrop { background: #171412bd; backdrop-filter: blur(5px); }
+.story-dialog header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.story-dialog h2 { margin: 0; font-size: 27px; letter-spacing: -.04em; line-height: 1.2; }
+.story-dialog h3 { margin: 25px 0 8px; font-size: 16px; font-weight: 550; }
+.story-dialog p { color: var(--muted); line-height: 1.6; font-size: 14px; margin: 0; }
+.story-dialog .story-disclosure { margin: 8px 0 16px; font-size: 12px; }
+@media (min-width: 921px) and (max-width: 1199px) { .stories-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); } }
+@media (max-width: 920px) {
+  .customer-stories { background: var(--bg); }
+  .stories-inner { grid-template-columns: 1fr; padding: 52px 24px; gap: 24px; }
+  .stories-disclosure { margin-bottom: 27px; }
+  .story-deck { max-width: 560px; }
+  .stories-visual { background: #211f1d; min-height: 260px; }
+  .story-logo-art { width: min(62%, 270px); }
+}
+@media (max-width: 520px) {
+  .stories-inner { padding: 48px 20px; }
+  .story-quote { font-size: 16px; }
+  .stories-visual { min-height: 220px; }
+  .story-dialog { padding: 24px; }
+}
 </style>
 </head>
 <body>
@@ -490,6 +541,94 @@ a.nav-link:hover { color: var(--fg); }
       </div>
     </div>
   </section>
+
+  <section class="customer-stories" aria-labelledby="stories-title">
+    <div class="stories-inner">
+      <div class="stories-copy">
+        <h2 id="stories-title" class="stories-heading">How teams build with Nodal.</h2>
+        <p class="stories-disclosure">Illustrative stories, quotes and results from fictional teams.</p>
+        <div class="story-deck" aria-live="polite">
+          <article class="story-copy is-active" data-story="0">
+            <p class="story-company"><strong>UpGrid</strong><span>Cloud infrastructure software</span></p>
+            <h3 class="story-metric">4 hours back each week.</h3>
+            <blockquote class="story-quote">“We used to spend half our sprint planning going back and forth between tools. Now we have everything we need in one place.”</blockquote>
+            <p class="story-person">Maya Chen<span class="story-role">Engineering Manager, UpGrid</span></p>
+            <button type="button" class="story-link" data-read-story="0">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          </article>
+          <article class="story-copy" inert aria-hidden="true" data-story="1">
+            <p class="story-company"><strong>ARCHER</strong><span>Developer tooling</span></p>
+            <h3 class="story-metric">From 14 days to 7.</h3>
+            <blockquote class="story-quote">“Our releases were getting held up by work nobody knew was blocked. Now we can spot those issues before they get in the way.”</blockquote>
+            <p class="story-person">Elliot Hayes<span class="story-role">Co-founder &amp; CTO, ARCHER</span></p>
+            <button type="button" class="story-link" data-read-story="1">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          </article>
+          <article class="story-copy" inert aria-hidden="true" data-story="2">
+            <p class="story-company"><strong>VELLAR</strong><span>Analytics software</span></p>
+            <h3 class="story-metric">2 fewer status meetings a week.</h3>
+            <blockquote class="story-quote">“Everyone knows what’s in progress and what needs attention. We don’t need another meeting just to find out where things stand.”</blockquote>
+            <p class="story-person">Nina Shah<span class="story-role">Head of Product, VELLAR</span></p>
+            <button type="button" class="story-link" data-read-story="2">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          </article>
+          <article class="story-copy" inert aria-hidden="true" data-story="3">
+            <p class="story-company"><strong>ReFrame</strong><span>Design collaboration software</span></p>
+            <h3 class="story-metric">30% fewer reopened issues.</h3>
+            <blockquote class="story-quote">“Having the spec right next to the issue means the team can check what we agreed on before they build it.”</blockquote>
+            <p class="story-person">Amelia Brooks<span class="story-role">Product Manager, ReFrame</span></p>
+            <button type="button" class="story-link" data-read-story="3">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          </article>
+        </div>
+        <div class="stories-controls" aria-label="Customer story navigation">
+          <!-- Keyline Icons, arrow-right (MIT); left arrow mirrored -->
+          <button type="button" class="story-nav prev" aria-label="Previous customer story"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          <button type="button" class="story-nav next" aria-label="Next customer story"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+          <span class="story-position" aria-live="polite">01 / 04</span>
+        </div>
+      </div>
+      <div class="stories-visual" aria-hidden="true">
+        <div class="story-logo-art is-active" data-art="0">
+          <svg viewBox="-2 -2 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="story-dots-upgrid" width=".72" height=".72" patternUnits="userSpaceOnUse"><circle cx=".36" cy=".36" r=".205" fill="currentColor"/></pattern>
+              <mask id="story-mark-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></mask>
+            </defs>
+            <rect width="32" height="32" fill="url(#story-dots-upgrid)" mask="url(#story-mark-upgrid)"/>
+          </svg>
+        </div>
+        <div class="story-logo-art" data-art="1">
+          <svg viewBox="-2 -2 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="story-dots-archer" width=".72" height=".72" patternUnits="userSpaceOnUse"><circle cx=".36" cy=".36" r=".205" fill="currentColor"/></pattern>
+              <mask id="story-mark-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><path d="M16 1L32 29H0Z" fill="white"/><polygon points="16,14 24,28 8,28" fill="black"/><rect x="0" y="21" width="32" height="3.5" fill="black"/></mask>
+            </defs>
+            <rect width="32" height="32" fill="url(#story-dots-archer)" mask="url(#story-mark-archer)"/>
+          </svg>
+        </div>
+        <div class="story-logo-art" data-art="2">
+          <svg viewBox="-2 -2 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="story-dots-vellar" width=".72" height=".72" patternUnits="userSpaceOnUse"><circle cx=".36" cy=".36" r=".205" fill="currentColor"/></pattern>
+              <mask id="story-mark-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><g fill="white" transform="translate(3,5.5)"><path d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 .826395 11.5436 0 10.7937 0H.951838C.201968 0 -.252477 .826393 .15011 1.45791L5.07105 9.1772Z"/><path d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/><path d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 .826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 .826393 14.4045 1.45791L19.3255 9.1772Z"/></g><rect x="0" y="14.5" width="32" height="1.5" fill="black"/></mask>
+            </defs>
+            <rect width="32" height="32" fill="url(#story-dots-vellar)" mask="url(#story-mark-vellar)"/>
+          </svg>
+        </div>
+        <div class="story-logo-art" data-art="3">
+          <svg viewBox="-2 -2 36 36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="story-dots-reframe" width=".72" height=".72" patternUnits="userSpaceOnUse"><circle cx=".36" cy=".36" r=".205" fill="currentColor"/></pattern>
+              <mask id="story-mark-reframe" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><polygon points="2,30 30,30 2,2" fill="white"/><polygon points="9,27 24,27 9,12" fill="black"/><rect x="0" y="20" width="32" height="2" fill="black"/></mask>
+            </defs>
+            <rect width="32" height="32" fill="url(#story-dots-reframe)" mask="url(#story-mark-reframe)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-dialog-title">
+      <header><h2 id="story-dialog-title"></h2><button class="story-nav" type="button" data-story-close aria-label="Close customer story"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7L17 17M17 7L7 17"/></svg></button></header>
+      <p class="story-disclosure">Fictional example for the Nodal demo.</p>
+      <div class="story-dialog-content"></div>
+    </dialog>
+  </section>
 </main>
 <script>
 const toggle = document.querySelector('.menu-toggle');
@@ -562,6 +701,41 @@ matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false)
     window.addEventListener('scroll', onScroll, { passive: true });
     desktop.addEventListener('change', onScroll);
     onScroll();
+  })();
+
+  (() => {
+    const section = document.querySelector('.customer-stories');
+    const stories = [{"key":"upgrid","name":"UpGrid","desc":"Cloud infrastructure software","metric":"4 hours back each week.","quote":"We used to spend half our sprint planning going back and forth between tools. Now we have everything we need in one place.","person":"Maya Chen","role":"Engineering Manager","challenge":"Sprint planning took longer than it needed to. Issues lived in one tool, decisions in another and updates in chat.","approach":"UpGrid brought issues, sprint planning and team conversations into Nodal so the engineering team could work from the same information.","result":"In this example, the team gets four hours back each week to spend on engineering work."},{"key":"archer","name":"ARCHER","desc":"Developer tooling","metric":"From 14 days to 7.","quote":"Our releases were getting held up by work nobody knew was blocked. Now we can spot those issues before they get in the way.","person":"Elliot Hayes","role":"Co-founder & CTO","challenge":"Release work slipped when blockers and reviews were hard to spot across tools.","approach":"Archer grouped work into sprints, linked pull requests to issues and used the roadmap to see what was ready to release.","result":"This illustrative story shows a release cycle going from fourteen days to seven."},{"key":"vellar","name":"VELLAR","desc":"Analytics software","metric":"2 fewer status meetings a week.","quote":"Everyone knows what’s in progress and what needs attention. We don’t need another meeting just to find out where things stand.","person":"Nina Shah","role":"Head of Product","challenge":"The product and engineering teams relied on recurring meetings to find out what was moving and what was blocked.","approach":"VELLAR gave both teams a shared view of upcoming initiatives, sprint progress and issue ownership.","result":"In this example, the teams eliminate two weekly status meetings while staying aligned."},{"key":"reframe","name":"ReFrame","desc":"Design collaboration software","metric":"30% fewer reopened issues.","quote":"Having the spec right next to the issue means the team can check what we agreed on before they build it.","person":"Amelia Brooks","role":"Product Manager","challenge":"Unclear requirements led to changes being sent back and reopened after review.","approach":"ReFrame linked specifications directly to the issues their team was implementing, keeping decisions and discussions together.","result":"In the illustrative scenario, the team reduces reopened issues by thirty percent."}];
+    const slides = [...section.querySelectorAll('.story-copy')];
+    const artwork = [...section.querySelectorAll('.story-logo-art')];
+    const dialog = document.querySelector('#story-dialog');
+    let active = 0;
+    function select(index) {
+      active = (index + stories.length) % stories.length;
+      slides.forEach((slide, i) => {
+        const on = i === active;
+        slide.classList.toggle('is-active', on);
+        slide.inert = !on;
+        slide.setAttribute('aria-hidden', String(!on));
+        artwork[i].classList.toggle('is-active', on);
+      });
+      section.querySelector('.story-position').textContent = String(active + 1).padStart(2, '0') + ' / ' + String(stories.length).padStart(2, '0');
+    }
+    section.querySelector('.story-nav.prev').addEventListener('click', () => select(active - 1));
+    section.querySelector('.story-nav.next').addEventListener('click', () => select(active + 1));
+    slides.forEach((slide,i) => slide.querySelector('.story-link').addEventListener('click', () => {
+      const story = stories[i];
+      dialog.querySelector('h2').textContent = story.name + ': ' + story.metric;
+      const content = dialog.querySelector('.story-dialog-content');
+      content.replaceChildren();
+      [['The challenge',story.challenge],['How they use Nodal',story.approach],['The result',story.result]].forEach(([heading,body]) => {
+        const h = document.createElement('h3'), p = document.createElement('p');
+        h.textContent = heading; p.textContent = body; content.append(h,p);
+      });
+      dialog.showModal();
+    }));
+    dialog.querySelector('[data-story-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   })();
 </script>
 </body>
