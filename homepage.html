@@ -357,7 +357,7 @@ a.nav-link:hover { color: var(--fg); }
 
 /* Final CTA and footer */
 .end-cta { position:relative; isolation:isolate; overflow:hidden; background:var(--accent); color:#261c17; }
-.end-cta::before { content:""; position:absolute; z-index:-1; inset:0 0 0 38%; background-image:radial-gradient(#44271b40 1.3px,transparent 1.5px); background-size:7px 7px; mask-image:linear-gradient(45deg,transparent 5%,#0005 36%,#000a 64%,transparent 95%); pointer-events:none; }
+.end-cta::before { content:""; position:absolute; z-index:-1; inset:0 0 0 38%; background-image:radial-gradient(#44271b55 1.25px,transparent 1.5px); background-size:7px 7px; mask-image:linear-gradient(to right,transparent 0%,#0005 25%,#000b 63%,#000 100%); pointer-events:none; }
 .end-cta-inner { max-width:1180px; margin:auto; padding:90px 24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:48px; align-items:center; }
 .end-cta h2 { margin:0; font-size:clamp(38px,5vw,62px); line-height:1.06; font-weight:600; letter-spacing:-.055em; max-width:17ch; text-wrap:balance; }
 .end-cta p { margin:18px 0 0; max-width:39ch; font-size:16px; font-weight:500; line-height:1.6; color:#55372b; text-wrap:balance; }
@@ -453,6 +453,27 @@ a.nav-link:hover { color: var(--fg); }
  .workflow-product { margin-top:29px; }
  .stories-inner,.pricing-inner { padding:64px 20px; }
  .stories-content { padding:23px; }
+}
+
+
+/* Mobile swipe decks share the same edge spacing and snap rhythm. */
+@media (max-width:920px) {
+ .benefits-list,.workflow-list { display:flex; gap:10px; margin-inline:-24px; padding:0 12px 12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:12px; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:#514238 transparent; }
+ .benefit,.workflow-step { flex:0 0 min(calc(100% - 12px),500px); scroll-snap-align:start; }
+ .workflow-step { position:relative; display:block; min-width:0; padding:22px 24px 24px; background:#211f1d; border:1px solid var(--line); border-radius:9px; }
+ .workflow-step[data-active] { border-color:#e08a6240; }
+ .workflow-label { display:block; width:100%; min-height:0; padding:0 0 0 18px; margin-bottom:15px; font-size:13px; text-align:left; line-height:1.4; }
+ .workflow-label::before { left:0; top:3px; width:9px; height:9px; }
+ .workflow-step .workflow-label::after { content:none !important; }
+ .workflow-details,.workflow-step[data-active] .workflow-details { display:block; opacity:1; visibility:visible; }
+ .workflow-details > div { overflow:visible; }
+ .workflow-details h3 { font-size:24px; margin:0 0 9px; text-wrap:balance; }
+ .workflow-details p { max-width:36ch; margin:0; font-size:14px; line-height:1.6; }
+}
+@media (max-width:520px) {
+ .benefits-list,.workflow-list { gap:8px; margin-inline:-20px; padding-inline:10px; scroll-padding-inline:10px; }
+ .benefit,.workflow-step { flex-basis:calc(100% - 10px); }
+ .workflow-step { padding:21px 22px 24px; }
 }
 
 </style>
@@ -995,9 +1016,23 @@ matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false)
     function onScroll() {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }
+    const deck = section.querySelector('.workflow-list');
+    const swipe = matchMedia('(max-width: 920px)');
+    let snapFrame = 0;
+    const cardOffset = (button) => button.parentElement.getBoundingClientRect().left - deck.getBoundingClientRect().left + deck.scrollLeft - parseFloat(getComputedStyle(deck).scrollPaddingLeft || '0');
+    deck.addEventListener('scroll', () => {
+      if (!swipe.matches || snapFrame) return;
+      snapFrame = requestAnimationFrame(() => {
+        snapFrame = 0;
+        const left = deck.scrollLeft;
+        const index = buttons.reduce((best,button,i) => Math.abs(cardOffset(button)-left) < Math.abs(cardOffset(buttons[best])-left) ? i : best,0);
+        activate(index);
+      });
+    }, { passive:true });
     buttons.forEach((button, index) => button.addEventListener('click', () => {
       activate(index);
       if (desktop.matches) window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + distance() * index, behavior: 'instant' });
+      else if (swipe.matches) deck.scrollTo({left:cardOffset(button),behavior:reduced.matches?'instant':'smooth'});
     }));
     // Keep full desktop controls visible in the preview instead of clipping its interactive area.
     function fit() {
