@@ -52,7 +52,7 @@ a.nav-link:hover { color: var(--fg); }
   .menu-open .menu-label-track { transform: translateY(-50%); }
   .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: #181715; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; padding: 70px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translate3d(0,100%,0); transition: transform 340ms cubic-bezier(.65,0,.35,1) 415ms, visibility 0s 755ms; }
   .mobile-nav .nav-link { display: block; overflow: hidden; min-height: auto; font-size: clamp(30px,7.8vw,38px); font-weight: 400; letter-spacing: -.035em; line-height: 1.32; color: var(--fg); }
-  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((5 - var(--i)) * 35ms); }
+  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((6 - var(--i)) * 35ms); }
   .mobile-nav .nav-link:hover { color: var(--accent); }
   .mobile-nav .nav-link:nth-child(1) { --i: 0; }
   .mobile-nav .nav-link:nth-child(2) { --i: 1; }
@@ -60,6 +60,7 @@ a.nav-link:hover { color: var(--fg); }
   .mobile-nav .nav-link:nth-child(4) { --i: 3; }
   .mobile-nav .nav-link:nth-child(5) { --i: 4; }
   .mobile-nav .nav-link:nth-child(6) { --i: 5; }
+  .mobile-nav .nav-link:nth-child(7) { --i: 6; }
   .menu-open { overflow: hidden; }
   .menu-open .mobile-nav { visibility: visible; transform: translate3d(0,0,0); transition: transform 350ms cubic-bezier(.65,0,.35,1), visibility 0s; }
   .menu-open .mobile-nav .nav-link > span { opacity: 1; transform: translate3d(0,0,0); transition: transform 300ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; transition-delay: calc(350ms + var(--i) * 35ms); }
@@ -520,6 +521,7 @@ a.nav-link:hover { color: var(--fg); }
       <a class="nav-link" href="/app">Product</a>
       <span class="nav-link" aria-disabled="true">Solutions</span>
       <a class="nav-link" href="/">Resources</a>
+      <a class="nav-link" href="/customers">Customers</a>
       <a class="nav-link" href="/pricing">Pricing</a>
     </nav>
     <div class="header-actions">
@@ -531,6 +533,7 @@ a.nav-link:hover { color: var(--fg); }
     <a class="nav-link" href="/app"><span>Product</span></a>
     <span class="nav-link" aria-disabled="true"><span>Solutions</span></span>
     <a class="nav-link" href="/"><span>Resources</span></a>
+    <a class="nav-link" href="/customers"><span>Customers</span></a>
     <a class="nav-link" href="/pricing"><span>Pricing</span></a>
     <a class="nav-link login" href="/app"><span>Log in</span></a>
     <a class="nav-link" href="/onboarding"><span>Get started</span></a>
@@ -784,7 +787,7 @@ a.nav-link:hover { color: var(--fg); }
             <h3 class="story-metric">4 hours saved on weekly sprint planning.</h3>
             <blockquote class="story-quote">“We used to spend half our sprint planning going back and forth between tools. Now we have everything we need in one place.”</blockquote>
             <p class="story-person">Matt Dorsey<span class="story-role">Engineering Manager, UpGrid</span></p>
-            <button type="button" class="story-link" data-read-story="0">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+            <a class="story-link" href="/customers?story=upgrid">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
           </article>
           <article class="story-copy" inert aria-hidden="true" data-story="1">
             <p class="story-company"><span class="story-brand" role="img" aria-label="ARCHER"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -809,7 +812,7 @@ a.nav-link:hover { color: var(--fg); }
             <h3 class="story-metric">Release cycles down from 14 days to 7.</h3>
             <blockquote class="story-quote">“Our releases were getting held up by work nobody knew was blocked. Now we can spot those issues before they get in the way.”</blockquote>
             <p class="story-person">Ben Fletcher<span class="story-role">Co-founder &amp; CTO, ARCHER</span></p>
-            <button type="button" class="story-link" data-read-story="1">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+            <a class="story-link" href="/customers?story=archer">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
           </article>
           <article class="story-copy" inert aria-hidden="true" data-story="2">
             <p class="story-company"><span class="story-brand" role="img" aria-label="VELLAR"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -830,14 +833,14 @@ a.nav-link:hover { color: var(--fg); }
             <h3 class="story-metric">5 weekly status meetings down to 3.</h3>
             <blockquote class="story-quote">“Everyone knows what’s in progress and what needs attention. We don’t need another meeting just to find out where things stand.”</blockquote>
             <p class="story-person">Rachel Kim<span class="story-role">Head of Product, VELLAR</span></p>
-            <button type="button" class="story-link" data-read-story="2">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+            <a class="story-link" href="/customers?story=vellar">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
           </article>
           <article class="story-copy" inert aria-hidden="true" data-story="3">
             <p class="story-company"><span class="story-brand" role="img" aria-label="POLARIS"><svg class="story-brand-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><defs><mask id="story-small-polaris-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#story-small-polaris-mark)"/><circle cx="16" cy="16" r="1.2"/></svg><svg class="story-brand-wordmark" width="126" height="36" viewBox="0 0 126 36" aria-hidden="true"><text x="0" y="26" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" letter-spacing=".19em" >POLARIS</text></svg></span><span>Design collaboration software</span></p>
             <h3 class="story-metric">30% fewer reopened issues.</h3>
             <blockquote class="story-quote">“Having the spec right next to the issue means the team can check what we agreed on before they build it.”</blockquote>
             <p class="story-person">Kate Morgan<span class="story-role">Product Manager, POLARIS</span></p>
-            <button type="button" class="story-link" data-read-story="3">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></button>
+            <a class="story-link" href="/customers?story=polaris">Read customer story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
           </article>
         </div>
         <div class="stories-visual" aria-hidden="true">
@@ -979,7 +982,7 @@ a.nav-link:hover { color: var(--fg); }
     </div>
     <div class="footer-row footer-middle">
       <div class="footer-prompt"><span>Ready to build?</span><a class="footer-link" href="/onboarding">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></div>
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="#benefits">Benefits</a><a href="#workflow">Workflow</a><a href="#customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="#benefits">Benefits</a><a href="#workflow">Workflow</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a></nav>
     </div>
     <div class="footer-row footer-bottom"><span class="footer-copyright">© 2026 Nodal</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
   </div>
@@ -1122,17 +1125,6 @@ matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false)
     }
     section.querySelector('.story-nav.prev').addEventListener('click', () => select(active - 1));
     section.querySelector('.story-nav.next').addEventListener('click', () => select(active + 1));
-    slides.forEach((slide,i) => slide.querySelector('.story-link').addEventListener('click', () => {
-      const story = stories[i];
-      dialog.querySelector('h2').textContent = story.name + ': ' + story.metric;
-      const content = dialog.querySelector('.story-dialog-content');
-      content.replaceChildren();
-      [['The challenge',story.challenge],['How they use Nodal',story.approach],['The result',story.result]].forEach(([heading,body]) => {
-        const h = document.createElement('h3'), p = document.createElement('p');
-        h.textContent = heading; p.textContent = body; content.append(h,p);
-      });
-      dialog.showModal();
-    }));
     dialog.querySelector('[data-story-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   })();
