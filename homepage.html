@@ -180,6 +180,52 @@ a.nav-link:hover { color: var(--fg); }
 @media (min-width: 921px) and (max-width: 1199px) {
   .benefits { --benefit-row: 216px; --benefit-inset: 52px; --benefit-pin: 70px; }
 }
+
+/* Product workflow — connected progress and a single live workspace */
+.workflow { --workflow-step: clamp(300px, 52svh, 460px); border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
+.workflow-inner { max-width: 1180px; margin: 0 auto; padding: 68px 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
+.workflow-copy { min-width: 0; }
+.workflow-heading { margin: 0 0 32px; max-width: 370px; color: var(--fg); font-size: clamp(32px, 3.5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.05em; }
+.workflow-list { list-style: none; padding: 0; margin: 0; max-width: 360px; }
+.workflow-step { position: relative; padding: 0 0 0 29px; }
+.workflow-step:not(:last-child)::after { content: ''; position: absolute; top: 23px; bottom: -23px; left: 5px; width: 1px; background: repeating-linear-gradient(to bottom, #6c625b 0 2px, transparent 2px 6px); pointer-events: none; }
+.workflow-step[data-active]::after { background: repeating-linear-gradient(to bottom, #b77958 0 2px, transparent 2px 6px); }
+.workflow-label { position: relative; display: block; width: 100%; text-align: left; padding: 11px 0; min-height: 46px; border: 0; background: transparent; color: #aaa29b; cursor: pointer; font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.015em; transition: color .2s ease; }
+.workflow-label::before { content: ''; position: absolute; left: -29px; top: 18px; width: 11px; height: 11px; border: 1px solid #847970; background: var(--bg); border-radius: 50%; z-index: 1; box-sizing: border-box; transition: background .2s, border-color .2s, box-shadow .2s; }
+.workflow-label:hover { color: var(--fg); }
+.workflow-step[data-active] .workflow-label { color: var(--accent); }
+.workflow-step[data-active] .workflow-label::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px #e08a621c, 0 0 16px #e08a6230; }
+.workflow-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .32s cubic-bezier(.22,1,.36,1), opacity .2s ease, visibility .2s; }
+.workflow-step[data-active] .workflow-details { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.workflow-details > div { overflow: hidden; }
+.workflow-details h3 { margin: 1px 0 10px; font-size: clamp(23px, 2.2vw, 29px); font-weight: 550; line-height: 1.15; letter-spacing: -.045em; }
+.workflow-details p { margin: 0 0 21px; color: var(--muted); font-size: 15px; line-height: 1.65; letter-spacing: -.01em; max-width: 310px; }
+.workflow-product { position: relative; min-width: 0; width: calc(100% + max(24px, (100vw - 1180px) / 2 + 24px)); height: clamp(420px, 68svh, 650px); overflow: clip; mask-image: linear-gradient(to right, #000 0 calc(100% - 72px), transparent 100%), linear-gradient(to bottom, #000 0 86%, transparent 100%); mask-composite: intersect; }
+.workflow-window { position: relative; width: 100%; height: 100%; border: 1px solid rgba(240,227,222,.13); border-left-color: rgba(247,243,239,.65); border-radius: 11px; background: #232221; overflow: hidden; transition: opacity .22s ease, transform .28s cubic-bezier(.22,1,.36,1); }
+.workflow-window.is-changing { opacity: .15; transform: translateY(7px); }
+.workflow-window iframe { display: block; width: 100%; height: 100%; border: 0; transform-origin: top left; }
+@media (min-width: 921px) and (min-height: 650px) {
+  .workflow { height: calc(100svh + 5 * var(--workflow-step)); }
+  .workflow-inner { position: sticky; top: 0; min-height: 100svh; padding-top: 40px; padding-bottom: 40px; }
+}
+@media (min-width: 921px) and (max-width: 1199px) {
+  .workflow-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+}
+@media (max-width: 920px) {
+  .workflow { background: var(--bg); }
+  .workflow-inner { display: block; padding: 48px 24px; }
+  .workflow-heading { margin-bottom: 24px; }
+  .workflow-list { max-width: 530px; }
+  .workflow-product { margin-top: 30px; width: calc(100% + 24px); height: 540px; mask-image: linear-gradient(to right,#000 0 calc(100% - 34px),transparent 100%),linear-gradient(to bottom,#000 0 94%,transparent 100%); }
+}
+@media (max-width: 520px) {
+  .workflow-inner { padding: 48px 20px 30px; }
+  .workflow-product { width: calc(100% + 20px); height: 480px; }
+  .workflow-label { min-height: 43px; }
+  .workflow-details h3 { font-size: 24px; }
+  .workflow-details p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .workflow-window.is-changing { transform: none; } }
 </style>
 </head>
 <body>
@@ -387,6 +433,63 @@ a.nav-link:hover { color: var(--fg); }
       </ul>
     </div>
   </section>
+
+  <section class="workflow" aria-labelledby="workflow-title">
+    <div class="workflow-inner">
+      <div class="workflow-copy">
+        <h2 class="workflow-heading" id="workflow-title">From idea to release.</h2>
+        <ol class="workflow-list" aria-label="Explore the Nodal workflow">
+          <li class="workflow-step" data-active>
+            <button class="workflow-label" type="button" data-page="roadmaps" aria-expanded="true" aria-controls="workflow-roadmaps">Roadmaps</button>
+            <div class="workflow-details" id="workflow-roadmaps"><div>
+              <h3>Set a clear direction.</h3>
+              <p>Map out upcoming work, see who owns it and keep track of what’s coming next.</p>
+            </div></div>
+          </li>
+          <li class="workflow-step">
+            <button class="workflow-label" type="button" data-page="sprints" aria-expanded="false" aria-controls="workflow-sprints">Sprints</button>
+            <div class="workflow-details" id="workflow-sprints" inert><div>
+              <h3>Plan a sprint your team can finish.</h3>
+              <p>Choose what to work on and see how much is left before the sprint ends.</p>
+            </div></div>
+          </li>
+          <li class="workflow-step">
+            <button class="workflow-label" type="button" data-page="issues" aria-expanded="false" aria-controls="workflow-issues">Issues</button>
+            <div class="workflow-details" id="workflow-issues" inert><div>
+              <h3>Keep every issue moving.</h3>
+              <p>Track bugs and features from backlog to done, with clear priorities and owners.</p>
+            </div></div>
+          </li>
+          <li class="workflow-step">
+            <button class="workflow-label" type="button" data-page="docs" aria-expanded="false" aria-controls="workflow-docs">Docs</button>
+            <div class="workflow-details" id="workflow-docs" inert><div>
+              <h3>Keep decisions close to the work.</h3>
+              <p>Write specs and link them to issues so your team can find the context it needs.</p>
+            </div></div>
+          </li>
+          <li class="workflow-step">
+            <button class="workflow-label" type="button" data-page="chat" aria-expanded="false" aria-controls="workflow-chat">Chat</button>
+            <div class="workflow-details" id="workflow-chat" inert><div>
+              <h3>Talk where the work happens.</h3>
+              <p>Discuss issues in team channels or direct messages without switching apps.</p>
+            </div></div>
+          </li>
+          <li class="workflow-step">
+            <button class="workflow-label" type="button" data-page="agent" aria-expanded="false" aria-controls="workflow-agent">Nodal agent</button>
+            <div class="workflow-details" id="workflow-agent" inert><div>
+              <h3>Get answers without digging.</h3>
+              <p>Ask Nodal about an issue and get its status, owner and due date right in chat.</p>
+            </div></div>
+          </li>
+        </ol>
+      </div>
+      <div class="workflow-product">
+        <div class="workflow-window">
+          <iframe id="workflow-preview" src="/app?showcase=1#preview" title="Interactive Nodal roadmap preview" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <script>
 const toggle = document.querySelector('.menu-toggle');
@@ -402,6 +505,64 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !menu.inert) { setMenu(false); toggle.focus(); }
 });
 matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
+
+  // A single demo frame keeps its interactions and sample data between views.
+  (() => {
+    const section = document.querySelector('.workflow');
+    const pin = section.querySelector('.workflow-inner');
+    const buttons = [...section.querySelectorAll('.workflow-label')];
+    const frame = document.getElementById('workflow-preview');
+    const windowEl = section.querySelector('.workflow-window');
+    const desktop = matchMedia('(min-width: 921px) and (min-height: 650px)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 0, pending = 0, ticking = false;
+    const show = () => {
+      try { frame.contentWindow.showcasePage?.(buttons[active].dataset.page); } catch {}
+      frame.title = 'Interactive Nodal ' + buttons[active].textContent + ' preview';
+      windowEl.classList.remove('is-changing');
+    };
+    function activate(index) {
+      if (index === active) return;
+      active = index;
+      buttons.forEach((button, i) => {
+        const on = i === index;
+        button.parentElement.toggleAttribute('data-active', on);
+        button.setAttribute('aria-expanded', String(on));
+        button.nextElementSibling.inert = !on;
+      });
+      clearTimeout(pending);
+      if (reduced.matches) show();
+      else { windowEl.classList.add('is-changing'); pending = setTimeout(show, 130); }
+    }
+    const distance = () => (section.offsetHeight - pin.offsetHeight) / (buttons.length - 1);
+    function update() {
+      ticking = false;
+      if (!desktop.matches || distance() <= 0) return;
+      const index = Math.round(-section.getBoundingClientRect().top / distance());
+      activate(Math.max(0, Math.min(buttons.length - 1, index)));
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      activate(index);
+      if (desktop.matches) window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top + distance() * index, behavior: 'instant' });
+    }));
+    // Keep full desktop controls visible in the preview instead of clipping its interactive area.
+    function fit() {
+      const width = windowEl.clientWidth, height = windowEl.clientHeight;
+      const minimum = matchMedia('(min-width: 921px)').matches ? 780 : width;
+      const scale = Math.min(1, width / minimum);
+      frame.style.width = width / scale + 'px';
+      frame.style.height = height / scale + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    new ResizeObserver(fit).observe(windowEl);
+    frame.addEventListener('load', show);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    desktop.addEventListener('change', onScroll);
+    onScroll();
+  })();
 </script>
 </body>
 </html>
