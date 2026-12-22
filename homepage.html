@@ -325,7 +325,7 @@ a.nav-link:hover { color: var(--fg); }
   <section class="benefits" aria-labelledby="benefits-title">
     <div class="benefits-inner">
       <div class="benefits-intro">
-        <h2 id="benefits-title">Less friction.<br>Better software.</h2>
+        <h2 id="benefits-title">Spend less time<br>managing work.</h2>
       </div>
       <ul class="benefits-list">
         <li class="benefit">
@@ -335,25 +335,37 @@ a.nav-link:hover { color: var(--fg); }
           </div>
           <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true">
   <defs>
-    <pattern id="benefit-focus-sparse" width="8.5" height="8.5" patternUnits="userSpaceOnUse"><circle cx="4.25" cy="4.25" r="1.55" fill="currentColor"/></pattern>
+    <pattern id="benefit-focus-sparse" width="17" height="17" patternUnits="userSpaceOnUse"><g fill="currentColor"><circle cx="3.8" cy="4.3" r="1.5"/><circle cx="12.7" cy="3.5" r="1.45"/><circle cx="4.7" cy="12.4" r="1.55"/><circle cx="12.2" cy="13.1" r="1.4"/></g></pattern>
     <pattern id="benefit-focus-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern>
     <mask id="benefit-focus-chaos" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
       <rect width="300" height="250" fill="black"/>
-      <g transform="translate(7 62) rotate(-11 45 34)">
-        <rect x="0" y="0" width="88" height="66" rx="5" fill="black" stroke="#999" stroke-width="10"/>
-        <path d="M5 17H83" stroke="#999" stroke-width="9"/>
-        <circle cx="13" cy="8" r="3.8" fill="#bbb"/><circle cx="25" cy="8" r="3.8" fill="#bbb"/>
-        <path d="M14 31h56M14 45h37" stroke="#666" stroke-width="9" stroke-linecap="round"/>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <g>
+          <rect x="9" y="54" width="88" height="57" rx="3" fill="black" stroke="#aaa" stroke-width="9"/>
+          <path d="M10 72H96" stroke="#aaa" stroke-width="9"/>
+          <path d="M18 62h15" stroke="#ddd" stroke-width="7"/>
+          <path d="M20 85h43" stroke="#666" stroke-width="8"/>
+        </g>
+        <g>
+          <rect x="27" y="94" width="91" height="57" rx="3" fill="black" stroke="#bbb" stroke-width="9"/>
+          <path d="M28 112h89" stroke="#bbb" stroke-width="9"/>
+          <path d="M36 102h15" stroke="#ddd" stroke-width="7"/>
+          <path d="M38 126h44" stroke="#777" stroke-width="8"/>
+        </g>
+        <g>
+          <rect x="43" y="135" width="91" height="58" rx="3" fill="black" stroke="#ccc" stroke-width="9"/>
+          <path d="M44 153h89" stroke="#ccc" stroke-width="9"/>
+          <path d="M52 143h15" stroke="#eee" stroke-width="7"/>
+          <path d="M54 167h61M54 181h36" stroke="#999" stroke-width="8"/>
+        </g>
+        <g fill="none" stroke="#aaa" stroke-width="8">
+          <path d="M7 124v22q0 15 15 15h13m-9-9 9 9-9 9"/>
+          <path d="M113 56h12q13 0 13 13v25m-9-9 9 9 8-9"/>
+        </g>
       </g>
-      <g transform="translate(43 113) rotate(9 43 33)">
-        <rect x="0" y="0" width="87" height="64" rx="5" fill="black" stroke="#bbb" stroke-width="10"/>
-        <path d="M5 17H82" stroke="#bbb" stroke-width="9"/>
-        <circle cx="13" cy="8" r="3.8" fill="#ddd"/><circle cx="25" cy="8" r="3.8" fill="#ddd"/>
-        <path d="M14 31h56M14 45h37" stroke="#888" stroke-width="9" stroke-linecap="round"/>
-      </g>
-      <circle cx="118" cy="80" r="17" fill="#ddd"/>
-      <path d="M118 70v11m0 6v3" stroke="black" stroke-width="6" stroke-linecap="round"/>
-      <path d="M12 142v17q0 15 16 15h9m-11-10 11 10-11 10M113 51H96q-12 0-12-12m-9 10 9-10 9 10" fill="none" stroke="#aaa" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="97" cy="54" r="10" fill="#eee" stroke="black" stroke-width="4"/>
+      <circle cx="118" cy="94" r="10" fill="#eee" stroke="black" stroke-width="4"/>
+      <circle cx="134" cy="135" r="9" fill="#fff" stroke="black" stroke-width="4"/>
     </mask>
     <mask id="benefit-focus-build" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250">
       <rect width="300" height="250" fill="black"/>
