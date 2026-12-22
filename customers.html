@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1b19">
+<title>Customer stories | Nodal</title>
+<link rel="icon" href="/favicon.svg?v=e08a62" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: #1c1b19;
+  --fg: #f7f3ef;
+  --muted: #b7afa9;
+  --accent: #e08a62;
+  --line: rgba(240,227,222,.09);
+  --hover: #2a2927;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 60px; max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); width: max-content; flex: none; }
+.mark { width: 22px; height: 22px; flex: none; display: block; }
+.wordmark { width: 64px; height: 31px; display: block; overflow: visible; }
+.primary-nav { display: flex; align-items: center; gap: 36px; position: relative; padding-left: 22px; }
+.primary-nav::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 23px; width: 1px; background: rgba(240,227,222,.45); }
+.nav-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 400; letter-spacing: -.018em; white-space: nowrap; color: var(--muted); transition: color .15s ease; }
+a.nav-link:hover { color: var(--fg); }
+.header-actions { display: flex; margin-left: auto; align-items: center; gap: 24px; white-space: nowrap; }
+.login { color: var(--fg); }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid #f2ae8e; background: linear-gradient(180deg, #ec9d78 0%, #d88460 100%); color: #241811; border-radius: 8px; font-size: 13px; font-weight: 500; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.23), 0 3px 16px rgba(224,138,98,.17); transition: background .15s ease, box-shadow .15s ease; }
+.cta:hover { background: linear-gradient(180deg, #f0a783, #e08a62); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 22px rgba(224,138,98,.25); }
+.cta svg { width: 16px; height: 16px; flex: none; }
+.menu-toggle, .mobile-nav { display: none; }
+@media (max-width: 920px) {
+  .site-header { position: sticky; top: 0; z-index: 20; }
+  .header-inner { position: relative; z-index: 2; background: var(--bg); min-height: 54px; padding: 0 20px; --nav-gap: 14px; gap: var(--nav-gap); }
+  .brand .wordmark { margin-right: -11px; }
+  .primary-nav, .header-actions .login { display: none; }
+  .header-actions { margin-left: auto; gap: 0; }
+  .menu-toggle { display: inline-flex; align-items: center; min-height: 36px; border: 0; background: transparent; padding: 0 0 0 calc(var(--nav-gap) + 1px); position: relative; color: var(--fg); cursor: pointer; }
+  .menu-toggle::before { content: ''; position: absolute; left: 0; height: 19px; width: 1px; background: rgba(240,227,222,.45); }
+  .menu-label { display: block; overflow: hidden; height: 18px; width: 55px; text-align: left; font-size: 13px; font-weight: 500; letter-spacing: .08em; line-height: 18px; }
+  .menu-label-track { display: flex; flex-direction: column; transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .menu-open .menu-label-track { transform: translateY(-50%); }
+  .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: #181715; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; padding: 70px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translate3d(0,100%,0); transition: transform 340ms cubic-bezier(.65,0,.35,1) 415ms, visibility 0s 755ms; }
+  .mobile-nav .nav-link { display: block; overflow: hidden; min-height: auto; font-size: clamp(30px,7.8vw,38px); font-weight: 400; letter-spacing: -.035em; line-height: 1.32; color: var(--fg); }
+  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((6 - var(--i)) * 35ms); }
+  .mobile-nav .nav-link:hover { color: var(--accent); }
+  .mobile-nav .nav-link:nth-child(1) { --i: 0; }
+  .mobile-nav .nav-link:nth-child(2) { --i: 1; }
+  .mobile-nav .nav-link:nth-child(3) { --i: 2; }
+  .mobile-nav .nav-link:nth-child(4) { --i: 3; }
+  .mobile-nav .nav-link:nth-child(5) { --i: 4; }
+  .mobile-nav .nav-link:nth-child(6) { --i: 5; }
+  .mobile-nav .nav-link:nth-child(7) { --i: 6; }
+  .menu-open { overflow: hidden; }
+  .menu-open .mobile-nav { visibility: visible; transform: translate3d(0,0,0); transition: transform 350ms cubic-bezier(.65,0,.35,1), visibility 0s; }
+  .menu-open .mobile-nav .nav-link > span { opacity: 1; transform: translate3d(0,0,0); transition: transform 300ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; transition-delay: calc(350ms + var(--i) * 35ms); }
+}
+@media (max-width: 360px) {
+  .header-inner { padding: 0 14px; --nav-gap: 10px; }
+  .cta { padding: 0 8px; }
+}
+@media (max-height: 480px) and (max-width: 920px) {
+  .mobile-nav { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.end-cta { position:relative; isolation:isolate; overflow:hidden; background:var(--accent); color:#261c17; }
+.end-cta::before { content:""; position:absolute; z-index:-1; inset:0 0 0 38%; background-image:radial-gradient(#44271b55 1.25px,transparent 1.5px); background-size:7px 7px; mask-image:linear-gradient(to right,transparent 0%,#0005 25%,#000b 63%,#000 100%); pointer-events:none; }
+.end-cta-inner { max-width:1180px; margin:auto; padding:90px 24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:48px; align-items:center; }
+.end-cta h2 { margin:0; font-size:clamp(38px,5vw,62px); line-height:1.06; font-weight:600; letter-spacing:-.055em; max-width:17ch; text-wrap:balance; }
+.end-cta p { margin:18px 0 0; max-width:39ch; font-size:16px; font-weight:500; line-height:1.6; color:#55372b; text-wrap:balance; }
+.end-cta-actions { justify-self:end; display:flex; flex-direction:column; align-items:flex-start; gap:11px; }
+.end-cta-button { display:inline-flex; align-items:center; justify-content:space-between; gap:24px; min-height:45px; padding:0 16px; border-radius:7px; background:#211d1a; color:var(--fg); border:1px solid #382920; font-size:15px; font-weight:500; transition:background .18s; }
+.end-cta-button:hover { background:#332923; }
+.end-cta-button svg,.footer-link svg { width:17px; height:17px; flex:none; }
+.end-cta-note { color:#2b1c16; font-size:13px; font-weight:550; text-shadow:0 0 5px var(--accent),0 0 9px var(--accent); }
+.site-footer { background:var(--bg); border-top:1px solid var(--line); }
+.footer-inner { max-width:1180px; margin:auto; padding:97px 24px 91px; }
+.footer-row { display:flex; align-items:center; justify-content:space-between; gap:22px; }
+.footer-brandline { display:flex; align-items:center; gap:15px; }
+.footer-brandline .brand { color:var(--accent); }
+.footer-tagline { border-left:1px solid #f0e3de50; padding-left:15px; font-size:14px; color:var(--fg); }
+.footer-top-links,.footer-nav,.footer-legal { display:flex; align-items:center; gap:14px; }
+.footer-nav a + a,.footer-legal a + a { border-left:1px solid #f0e3de38; padding-left:14px; }
+.footer-top-links a,.footer-nav a,.footer-legal a,.footer-copyright { color:var(--muted); font-size:13px; line-height:1.35; }
+.footer-top-links a:hover,.footer-nav a:hover,.footer-legal a:hover { color:var(--fg); }
+.footer-middle { margin-top:38px; }
+.footer-prompt { display:flex; align-items:center; flex-wrap:wrap; gap:16px; color:var(--muted); font-size:14px; }
+.footer-link { display:inline-flex; align-items:center; gap:7px; color:var(--fg); font-weight:500; white-space:nowrap; }
+.footer-link:hover { color:var(--accent); }
+.footer-bottom { margin-top:27px; padding-top:24px; border-top:1px solid #e08a623f; }
+.footer-copyright { font-size:12px; }
+.footer-legal a { font-size:12px; }
+@media (max-width:920px) {
+ .end-cta-inner { padding:76px 24px; gap:34px; grid-template-columns:1fr; }
+ .end-cta-actions { justify-self:start; }
+ .end-cta::before { inset:0 0 0 25%; }
+ .footer-inner { padding:76px 24px; }
+ .footer-row { flex-wrap:wrap; }
+ .footer-middle { gap:25px; }
+}
+@media (max-width:520px) {
+ .end-cta-inner { padding:68px 20px; gap:28px; }
+ .end-cta h2 { font-size:36px; }
+ .end-cta p { font-size:15px; }
+ .footer-inner { padding:62px 20px 65px; }
+ .footer-row { flex-direction:column; align-items:flex-start; gap:26px; }
+ .footer-brandline { flex-direction:column; align-items:flex-start; gap:12px; }
+ .footer-tagline { border:0; padding:0; }
+ .footer-middle { margin-top:38px; gap:32px; }
+ .footer-prompt { gap:10px 16px; }
+ .footer-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px 0; width:100%; }
+ .footer-nav a { padding:0 10px; }
+ .footer-nav a:nth-child(3n+1) { padding-left:0; border:0; }
+ .footer-bottom { margin-top:26px; padding-top:25px; gap:26px; }
+}
+
+[hidden]{display:none!important}
+.customer-index{background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%)}
+.customer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,5vw,76px);padding:86px 24px 96px;align-items:start}
+.customer-intro{padding-top:5px}
+.customer-intro h1,.reading-heading{font-size:clamp(40px,4.6vw,58px);letter-spacing:-.055em;font-weight:600;line-height:1.09;margin:0;text-wrap:balance;max-width:16ch}
+.customer-intro p,.reading-lede{color:var(--muted);font-size:16px;line-height:1.65;max-width:35ch;text-wrap:balance;margin:20px 0 0}
+.customer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #f0e3de20;border-bottom:1px solid #f0e3de20}
+.customer-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:265px;padding:27px 24px 25px;border-left:1px solid var(--line);transition:background .22s}
+.customer-card:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.customer-card:nth-child(even){border-right:1px solid var(--line)}
+.customer-card:hover{background:#2a2521}
+.story-brand{display:inline-flex;align-items:center;gap:8px;max-width:100%;color:var(--fg);height:30px}
+.story-brand svg{flex:none;display:block}
+.story-brand-mark{width:25px;height:25px}
+.story-brand-wordmark{max-width:110px;height:29px;width:auto}
+.customer-industry{font-size:12px;color:var(--muted);margin:13px 0 22px;line-height:1.45}
+.customer-card h2{font-size:clamp(19px,2vw,25px);font-weight:550;letter-spacing:-.04em;line-height:1.25;text-wrap:balance;margin:0 0 26px;max-width:20ch}
+.customer-arrow,.reading-back{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:13px;font-weight:500}
+.customer-arrow{margin-top:auto}
+.customer-arrow svg,.reading-back svg{height:17px;width:17px;flex:none;transition:transform .2s}
+.customer-card:hover .customer-arrow svg{transform:translateX(4px)}
+.customer-watermark{position:absolute;z-index:-1;right:-27px;bottom:-24px;width:59%;aspect-ratio:1;pointer-events:none;opacity:.72;mask-image:linear-gradient(125deg,transparent,#000 60%)}
+.customer-watermark svg{display:block;width:100%;height:100%}
+.reading-hero{background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%);border-bottom:1px solid var(--line)}
+.reading-hero-inner{max-width:1180px;margin:auto;padding:67px 24px 76px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}
+.reading-back{margin-bottom:42px}
+.reading-back svg{transform:rotate(180deg)}
+.reading-heading{font-size:clamp(34px,4.4vw,54px);max-width:18ch}
+.reading-hero .story-brand{margin-bottom:17px}
+.reading-lede{font-size:14px;margin-top:20px}
+.reading-quote{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:38px 30px}
+.reading-quote blockquote{font-size:clamp(20px,2.35vw,29px);line-height:1.5;letter-spacing:-.025em;text-wrap:pretty;max-width:31ch;margin:0 0 25px}
+.reading-person{font-weight:550;font-size:14px;line-height:1.5;margin:0}
+.reading-person span{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.reading-quote .customer-watermark{width:55%;right:-3%;bottom:-16%;opacity:.8}
+.reading-content{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,5vw,76px);padding:76px 24px 88px;align-items:start}
+.reading-facts{border-top:1px solid #e08a6245;padding-top:24px}
+.reading-facts p{color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 0}
+.reading-facts strong{display:block;color:var(--accent);font-size:clamp(32px,4vw,49px);letter-spacing:-.05em;line-height:1.16;font-weight:550;max-width:15ch;text-wrap:balance}
+.reading-prose{max-width:64ch}
+.reading-prose section+section{margin-top:35px;padding-top:30px;border-top:1px solid var(--line)}
+.reading-prose h2{margin:0 0 12px;font-size:23px;font-weight:550;letter-spacing:-.035em;text-wrap:balance}
+.reading-prose p{margin:0;color:var(--muted);font-size:16px;line-height:1.75;text-wrap:pretty}
+.reading-next{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:25px;margin-top:36px}
+.reading-next a{color:var(--accent);font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.reading-next svg{width:17px;height:17px}
+@media(max-width:920px){
+ .customer-index,.reading-hero{background:var(--bg)}
+ .customer-inner,.reading-hero-inner,.reading-content{grid-template-columns:1fr;padding:64px 24px;gap:38px}
+ .customer-card{background:#211f1d;min-height:245px}
+ .reading-quote{padding:32px 24px;background:#211f1d;min-height:0;border:1px solid var(--line);border-radius:8px}
+ .reading-back{margin-bottom:30px}
+ .reading-content{padding-top:52px}
+}
+@media(max-width:520px){
+ .customer-inner,.reading-hero-inner,.reading-content{padding:62px 20px;gap:32px}
+ .customer-intro h1{font-size:36px}
+ .customer-grid{grid-template-columns:1fr;border-bottom:0}
+ .customer-card{padding:27px 24px;min-height:240px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .customer-card h2{font-size:24px}
+ .customer-watermark{width:46%;right:-18px;bottom:-22px}
+ .reading-heading{font-size:34px}
+ .reading-quote{padding:26px 23px}
+ .reading-prose p{font-size:15px}
+}
+</style></head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/homepage" aria-label="Nodal home">
+      <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="nodal-mark"><rect width="32" height="32" fill="white"/><rect x="-5" y="14" width="40" height="4" fill="black" transform="rotate(-45 16 16)"/></mask></defs>
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="6" mask="url(#nodal-mark)"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="wordmark" viewBox="0 0 75 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="mask-nodal"><rect width="100%" height="100%" fill="white"/><rect x="-10" y="16" width="100" height="1.5" fill="black" transform="rotate(-45 28 18)"/></mask></defs>
+        <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#mask-nodal)">Nodal</text>
+      </svg>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" type="button">
+      <span class="menu-label" aria-hidden="true"><span class="menu-label-track"><span>MENU</span><span>CLOSE</span></span></span>
+    </button>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a class="nav-link" href="/app">Product</a>
+      <span class="nav-link" aria-disabled="true">Solutions</span>
+      <a class="nav-link" href="/">Resources</a>
+      <a class="nav-link" href="/customers" aria-current="page">Customers</a>
+      <a class="nav-link" href="/pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-link login" href="/app">Log in</a>
+      <a class="cta" href="/onboarding">Get started <!-- Keyline Icons, arrow-right (MIT) — https://keylineicons.com/ --><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" inert>
+    <a class="nav-link" href="/app"><span>Product</span></a>
+    <span class="nav-link" aria-disabled="true"><span>Solutions</span></span>
+    <a class="nav-link" href="/"><span>Resources</span></a>
+    <a class="nav-link" href="/customers" aria-current="page"><span>Customers</span></a>
+    <a class="nav-link" href="/pricing"><span>Pricing</span></a>
+    <a class="nav-link login" href="/app"><span>Log in</span></a>
+    <a class="nav-link" href="/onboarding"><span>Get started</span></a>
+  </nav>
+</header>
+<main id="main"><section class="customer-index" id="customer-index"><div class="customer-inner"><div class="customer-intro"><h1>How teams build with Nodal.</h1><p>Explore example customer stories, from planning sprints to deploying better software.</p></div><div class="customer-grid"><a class="customer-card" href="/customers?story=upgrid" aria-label="Read UpGrid story: 4 hours saved on weekly sprint planning."><span class="story-brand" role="img" aria-label="UpGrid"><svg class="story-brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="card0-story-small-0-dot-brand-0-dots" width="2.6" height="2.6" patternUnits="userSpaceOnUse" x="14.7" y="14.7"><circle cx="1.3" cy="1.3" r="1" fill="currentColor"/></pattern><mask id="card0-story-small-0-dot-brand-0-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></mask></defs><rect width="32" height="32" fill="url(#card0-story-small-0-dot-brand-0-dots)" mask="url(#card0-story-small-0-dot-brand-0-cut)"/></svg><svg viewBox="0 0 85 36" width="85" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.02em" fill="currentColor">UpGrid</text>
+                </svg></span><p class="customer-industry">Cloud infrastructure software</p><h2>4 hours saved on weekly sprint planning.</h2><span class="customer-arrow">Read story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span><div class="customer-watermark" aria-hidden="true"><svg viewBox="64.4 40.4 173.6 173.6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cardart0-story-dots-upgrid" width="4.7" height="4.7" patternUnits="userSpaceOnUse"><circle cx="0.78" cy="0.78" r="0.78" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="cardart0-story-mark-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></g></mask>
+                <radialGradient id="cardart0-story-fade-upgrid" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="cardart0-story-fade-mask-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#cardart0-story-fade-upgrid)"/></mask>
+              </defs>
+              <g mask="url(#cardart0-story-fade-mask-upgrid)"><rect width="300" height="250" fill="url(#cardart0-story-dots-upgrid)" mask="url(#cardart0-story-mark-upgrid)"/></g>
+            </svg></div></a>
+<a class="customer-card" href="/customers?story=archer" aria-label="Read ARCHER story: Release cycles down from 14 days to 7."><span class="story-brand" role="img" aria-label="ARCHER"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="card1-story-small-1-archer-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="16,14 24,28 8,28" fill="black"/>
+                                <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 1 L 32 29 L 0 29 Z" fill="currentColor" mask="url(#card1-story-small-1-archer-mask)"/>
+                    </svg><svg viewBox="0 0 100 36" width="100" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <mask id="card1-story-word-1-mask-archer">
+                            <rect width="100%" height="100%" fill="white" />
+                            <!-- Precision strikethrough cut across the bold typography -->
+                            <rect x="0" y="16.5" width="100%" height="1.5" fill="black" />
+                        </mask>
+                    </defs>
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="0.02em" fill="currentColor" mask="url(#card1-story-word-1-mask-archer)">ARCHER</text>
+                </svg></span><p class="customer-industry">Developer tooling</p><h2>Release cycles down from 14 days to 7.</h2><span class="customer-arrow">Read story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span><div class="customer-watermark" aria-hidden="true"><svg viewBox="52 9.4 198.4 198.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cardart1-story-dots-archer" width="5.37" height="5.37" patternUnits="userSpaceOnUse"><circle cx="0.90" cy="0.90" r="0.90" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="cardart1-story-mark-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
+                        <defs>
+                            <mask id="cardart1-story-large-1-archer-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="16,14 24,28 8,28" fill="black"/>
+                                <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 1 L 32 29 L 0 29 Z" fill="white" mask="url(#cardart1-story-large-1-archer-mask)"/>
+                    </g></mask>
+                <radialGradient id="cardart1-story-fade-archer" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="cardart1-story-fade-mask-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#cardart1-story-fade-archer)"/></mask>
+              </defs>
+              <g mask="url(#cardart1-story-fade-mask-archer)"><rect width="300" height="250" fill="url(#cardart1-story-dots-archer)" mask="url(#cardart1-story-mark-archer)"/></g>
+            </svg></div></a>
+<a class="customer-card" href="/customers?story=vellar" aria-label="Read VELLAR story: 5 weekly status meetings down to 3."><span class="story-brand" role="img" aria-label="VELLAR"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="card2-story-small-2-vellar-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <g transform="translate(3, 5.5)" mask="url(#card2-story-small-2-vellar-mask)">
+                            <path fill="currentColor" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                            <path fill="currentColor" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                            <path fill="currentColor" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                        </g>
+                    </svg><svg viewBox="0 0 95 36" width="95" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.02em" fill="currentColor">VELLAR</text>
+                </svg></span><p class="customer-industry">Analytics software</p><h2>5 weekly status meetings down to 3.</h2><span class="customer-arrow">Read story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span><div class="customer-watermark" aria-hidden="true"><svg viewBox="70.6 30.1 161.2 161.2" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cardart2-story-dots-vellar" width="4.37" height="4.37" patternUnits="userSpaceOnUse"><circle cx="0.73" cy="0.73" r="0.73" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="cardart2-story-mark-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
+                        <defs>
+                            <mask id="cardart2-story-large-2-vellar-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <g transform="translate(3, 5.5)" mask="url(#cardart2-story-large-2-vellar-mask)">
+                            <path fill="white" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                            <path fill="white" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                            <path fill="white" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                        </g>
+                    </g></mask>
+                <radialGradient id="cardart2-story-fade-vellar" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="cardart2-story-fade-mask-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#cardart2-story-fade-vellar)"/></mask>
+              </defs>
+              <g mask="url(#cardart2-story-fade-mask-vellar)"><rect width="300" height="250" fill="url(#cardart2-story-dots-vellar)" mask="url(#cardart2-story-mark-vellar)"/></g>
+            </svg></div></a>
+<a class="customer-card" href="/customers?story=polaris" aria-label="Read POLARIS story: 30% fewer reopened issues."><span class="story-brand" role="img" aria-label="POLARIS"><svg class="story-brand-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><defs><mask id="card3-story-small-polaris-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#card3-story-small-polaris-mark)"/><circle cx="16" cy="16" r="1.2"/></svg><svg class="story-brand-wordmark" width="126" height="36" viewBox="0 0 126 36" aria-hidden="true"><text x="0" y="26" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" letter-spacing=".19em" >POLARIS</text></svg></span><p class="customer-industry">Design collaboration software</p><h2>30% fewer reopened issues.</h2><span class="customer-arrow">Read story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span><div class="customer-watermark" aria-hidden="true"><svg viewBox="52 28 198.4 198.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="cardart3-story-dots-polaris" width="5.37" height="5.37" patternUnits="userSpaceOnUse"><circle cx="0.90" cy="0.90" r="0.90" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="cardart3-story-mark-polaris" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)" fill="white"><defs><mask id="cardart3-story-large-polaris-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#cardart3-story-large-polaris-mark)"/><circle cx="16" cy="16" r="1.2"/></g></mask>
+                <radialGradient id="cardart3-story-fade-polaris" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="cardart3-story-fade-mask-polaris" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#cardart3-story-fade-polaris)"/></mask>
+              </defs>
+              <g mask="url(#cardart3-story-fade-mask-polaris)"><rect width="300" height="250" fill="url(#cardart3-story-dots-polaris)" mask="url(#cardart3-story-mark-polaris)"/></g>
+            </svg></div></a></div></div></section><article class="customer-reading" data-reading="upgrid" hidden><section class="reading-hero"><div class="reading-hero-inner"><div><a href="/customers" class="reading-back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All customer stories</a><div><span class="story-brand" role="img" aria-label="UpGrid"><svg class="story-brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><pattern id="detail0-story-small-0-dot-brand-0-dots" width="2.6" height="2.6" patternUnits="userSpaceOnUse" x="14.7" y="14.7"><circle cx="1.3" cy="1.3" r="1" fill="currentColor"/></pattern><mask id="detail0-story-small-0-dot-brand-0-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></mask></defs><rect width="32" height="32" fill="url(#detail0-story-small-0-dot-brand-0-dots)" mask="url(#detail0-story-small-0-dot-brand-0-cut)"/></svg><svg viewBox="0 0 85 36" width="85" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.02em" fill="currentColor">UpGrid</text>
+                </svg></span></div><h1 class="reading-heading">4 hours saved on weekly sprint planning.</h1><p class="reading-lede">Cloud infrastructure software · Example customer story</p></div><div class="reading-quote"><blockquote>“We used to spend half our sprint planning going back and forth between tools. Now we have everything we need in one place.”</blockquote><p class="reading-person">Matt Dorsey<span>Engineering Manager, UpGrid</span></p><div class="customer-watermark" aria-hidden="true"><svg viewBox="64.4 40.4 173.6 173.6" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="detailart0-story-dots-upgrid" width="4.7" height="4.7" patternUnits="userSpaceOnUse"><circle cx="0.78" cy="0.78" r="0.78" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="detailart0-story-mark-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></g></mask>
+                <radialGradient id="detailart0-story-fade-upgrid" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="detailart0-story-fade-mask-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#detailart0-story-fade-upgrid)"/></mask>
+              </defs>
+              <g mask="url(#detailart0-story-fade-mask-upgrid)"><rect width="300" height="250" fill="url(#detailart0-story-dots-upgrid)" mask="url(#detailart0-story-mark-upgrid)"/></g>
+            </svg></div></div></div></section><div class="reading-content"><aside class="reading-facts"><strong>4 hours</strong><p>Saved on weekly sprint planning</p></aside><div class="reading-prose"><section><h2>The challenge</h2><p>Sprint planning took longer than it needed to. Issues lived in one tool, decisions in another and updates in chat.</p></section><section><h2>How UpGrid uses Nodal</h2><p>UpGrid brought issues, sprint planning and team conversations into Nodal so the engineering team could work from the same information.</p></section><section><h2>The result</h2><p>In this example, weekly sprint planning drops from eight hours to four.</p></section><nav class="reading-next" aria-label="More stories"><a href="/customers">All stories</a><a href="/customers?story=archer">Next story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></nav></div></div></article>
+<article class="customer-reading" data-reading="archer" hidden><section class="reading-hero"><div class="reading-hero-inner"><div><a href="/customers" class="reading-back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All customer stories</a><div><span class="story-brand" role="img" aria-label="ARCHER"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="detail1-story-small-1-archer-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="16,14 24,28 8,28" fill="black"/>
+                                <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 1 L 32 29 L 0 29 Z" fill="currentColor" mask="url(#detail1-story-small-1-archer-mask)"/>
+                    </svg><svg viewBox="0 0 100 36" width="100" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <mask id="detail1-story-word-1-mask-archer">
+                            <rect width="100%" height="100%" fill="white" />
+                            <!-- Precision strikethrough cut across the bold typography -->
+                            <rect x="0" y="16.5" width="100%" height="1.5" fill="black" />
+                        </mask>
+                    </defs>
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="0.02em" fill="currentColor" mask="url(#detail1-story-word-1-mask-archer)">ARCHER</text>
+                </svg></span></div><h1 class="reading-heading">Release cycles down from 14 days to 7.</h1><p class="reading-lede">Developer tooling · Example customer story</p></div><div class="reading-quote"><blockquote>“Our releases were getting held up by work nobody knew was blocked. Now we can spot those issues before they get in the way.”</blockquote><p class="reading-person">Ben Fletcher<span>Co-founder &amp; CTO, ARCHER</span></p><div class="customer-watermark" aria-hidden="true"><svg viewBox="52 9.4 198.4 198.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="detailart1-story-dots-archer" width="5.37" height="5.37" patternUnits="userSpaceOnUse"><circle cx="0.90" cy="0.90" r="0.90" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="detailart1-story-mark-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
+                        <defs>
+                            <mask id="detailart1-story-large-1-archer-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="16,14 24,28 8,28" fill="black"/>
+                                <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 1 L 32 29 L 0 29 Z" fill="white" mask="url(#detailart1-story-large-1-archer-mask)"/>
+                    </g></mask>
+                <radialGradient id="detailart1-story-fade-archer" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="detailart1-story-fade-mask-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#detailart1-story-fade-archer)"/></mask>
+              </defs>
+              <g mask="url(#detailart1-story-fade-mask-archer)"><rect width="300" height="250" fill="url(#detailart1-story-dots-archer)" mask="url(#detailart1-story-mark-archer)"/></g>
+            </svg></div></div></div></section><div class="reading-content"><aside class="reading-facts"><strong>14 → 7 days</strong><p>Release cycle length</p></aside><div class="reading-prose"><section><h2>The challenge</h2><p>Release work slipped when blockers and reviews were hard to spot across tools.</p></section><section><h2>How ARCHER uses Nodal</h2><p>Archer grouped work into sprints, linked pull requests to issues and used the roadmap to see what was ready to release.</p></section><section><h2>The result</h2><p>This illustrative story shows a release cycle going from fourteen days to seven.</p></section><nav class="reading-next" aria-label="More stories"><a href="/customers">All stories</a><a href="/customers?story=vellar">Next story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></nav></div></div></article>
+<article class="customer-reading" data-reading="vellar" hidden><section class="reading-hero"><div class="reading-hero-inner"><div><a href="/customers" class="reading-back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All customer stories</a><div><span class="story-brand" role="img" aria-label="VELLAR"><svg class="story-brand-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="detail2-story-small-2-vellar-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <g transform="translate(3, 5.5)" mask="url(#detail2-story-small-2-vellar-mask)">
+                            <path fill="currentColor" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                            <path fill="currentColor" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                            <path fill="currentColor" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                        </g>
+                    </svg><svg viewBox="0 0 95 36" width="95" height="36" class="story-brand-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.02em" fill="currentColor">VELLAR</text>
+                </svg></span></div><h1 class="reading-heading">5 weekly status meetings down to 3.</h1><p class="reading-lede">Analytics software · Example customer story</p></div><div class="reading-quote"><blockquote>“Everyone knows what’s in progress and what needs attention. We don’t need another meeting just to find out where things stand.”</blockquote><p class="reading-person">Rachel Kim<span>Head of Product, VELLAR</span></p><div class="customer-watermark" aria-hidden="true"><svg viewBox="70.6 30.1 161.2 161.2" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="detailart2-story-dots-vellar" width="4.37" height="4.37" patternUnits="userSpaceOnUse"><circle cx="0.73" cy="0.73" r="0.73" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="detailart2-story-mark-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
+                        <defs>
+                            <mask id="detailart2-story-large-2-vellar-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <g transform="translate(3, 5.5)" mask="url(#detailart2-story-large-2-vellar-mask)">
+                            <path fill="white" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                            <path fill="white" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                            <path fill="white" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                        </g>
+                    </g></mask>
+                <radialGradient id="detailart2-story-fade-vellar" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="detailart2-story-fade-mask-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#detailart2-story-fade-vellar)"/></mask>
+              </defs>
+              <g mask="url(#detailart2-story-fade-mask-vellar)"><rect width="300" height="250" fill="url(#detailart2-story-dots-vellar)" mask="url(#detailart2-story-mark-vellar)"/></g>
+            </svg></div></div></div></section><div class="reading-content"><aside class="reading-facts"><strong>5 → 3 meetings</strong><p>Weekly status meetings</p></aside><div class="reading-prose"><section><h2>The challenge</h2><p>The product and engineering teams relied on recurring meetings to find out what was moving and what was blocked.</p></section><section><h2>How VELLAR uses Nodal</h2><p>VELLAR gave both teams a shared view of upcoming initiatives, sprint progress and issue ownership.</p></section><section><h2>The result</h2><p>In this example, weekly status meetings drop from five to three while both teams stay aligned.</p></section><nav class="reading-next" aria-label="More stories"><a href="/customers">All stories</a><a href="/customers?story=polaris">Next story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></nav></div></div></article>
+<article class="customer-reading" data-reading="polaris" hidden><section class="reading-hero"><div class="reading-hero-inner"><div><a href="/customers" class="reading-back"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All customer stories</a><div><span class="story-brand" role="img" aria-label="POLARIS"><svg class="story-brand-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><defs><mask id="detail3-story-small-polaris-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#detail3-story-small-polaris-mark)"/><circle cx="16" cy="16" r="1.2"/></svg><svg class="story-brand-wordmark" width="126" height="36" viewBox="0 0 126 36" aria-hidden="true"><text x="0" y="26" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" letter-spacing=".19em" >POLARIS</text></svg></span></div><h1 class="reading-heading">30% fewer reopened issues.</h1><p class="reading-lede">Design collaboration software · Example customer story</p></div><div class="reading-quote"><blockquote>“Having the spec right next to the issue means the team can check what we agreed on before they build it.”</blockquote><p class="reading-person">Kate Morgan<span>Product Manager, POLARIS</span></p><div class="customer-watermark" aria-hidden="true"><svg viewBox="52 28 198.4 198.4" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="detailart3-story-dots-polaris" width="5.37" height="5.37" patternUnits="userSpaceOnUse"><circle cx="0.90" cy="0.90" r="0.90" fill="rgba(232,220,212,.34)"/></pattern>
+                <mask id="detailart3-story-mark-polaris" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)" fill="white"><defs><mask id="detailart3-story-large-polaris-mark"><rect width="32" height="32" fill="white"/><circle cx="16" cy="16" r="3.3" fill="black"/><path d="M2 16h28M16 2v28" stroke="black" stroke-width="1.15"/></mask></defs><path d="M16 0c1.4 9.6 4.8 13 16 16-11.2 3-14.6 6.4-16 16C14.6 22.4 11.2 19 0 16 11.2 13 14.6 9.6 16 0Z" mask="url(#detailart3-story-large-polaris-mark)"/><circle cx="16" cy="16" r="1.2"/></g></mask>
+                <radialGradient id="detailart3-story-fade-polaris" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
+                <mask id="detailart3-story-fade-mask-polaris" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#detailart3-story-fade-polaris)"/></mask>
+              </defs>
+              <g mask="url(#detailart3-story-fade-mask-polaris)"><rect width="300" height="250" fill="url(#detailart3-story-dots-polaris)" mask="url(#detailart3-story-mark-polaris)"/></g>
+            </svg></div></div></div></section><div class="reading-content"><aside class="reading-facts"><strong>30% fewer</strong><p>Reopened issues</p></aside><div class="reading-prose"><section><h2>The challenge</h2><p>Unclear requirements led to changes being sent back and reopened after review.</p></section><section><h2>How POLARIS uses Nodal</h2><p>Polaris linked specifications directly to the issues their team was implementing, keeping decisions and discussions together.</p></section><section><h2>The result</h2><p>In the illustrative scenario, the team reduces reopened issues by thirty percent.</p></section><nav class="reading-next" aria-label="More stories"><a href="/customers">All stories</a><a href="/customers?story=upgrid">Next story <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></nav></div></div></article><section class="end-cta" aria-labelledby="end-cta-title">
+    <div class="end-cta-inner">
+      <div><h2 id="end-cta-title">Build without the busywork.</h2><p>Give your software team more time to focus on the product and less time managing the work.</p></div>
+      <div class="end-cta-actions"><a class="end-cta-button" href="/onboarding">Start building <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><span class="end-cta-note">Free for teams of up to 5.</span></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-row">
+      <div class="footer-brandline"><a class="brand" href="/homepage" aria-label="Nodal home">
+      <svg class="mark" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="footer-nodal-mark"><rect width="32" height="32" fill="white"/><rect x="-5" y="14" width="40" height="4" fill="black" transform="rotate(-45 16 16)"/></mask></defs>
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="6" mask="url(#footer-nodal-mark)"/>
+        <circle cx="16" cy="16" r="2.5" fill="currentColor"/>
+      </svg>
+      <svg class="wordmark" viewBox="0 0 75 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><mask id="footer-mask-nodal"><rect width="100%" height="100%" fill="white"/><rect x="-10" y="16" width="100" height="1.5" fill="black" transform="rotate(-45 28 18)"/></mask></defs>
+        <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="23" letter-spacing="-0.03em" fill="currentColor" mask="url(#footer-mask-nodal)">Nodal</text>
+      </svg>
+    </a><span class="footer-tagline">Less busywork. More building.</span></div>
+      <nav class="footer-top-links" aria-label="Account"><a href="/app?tour=1">Take a tour</a><a href="/app">Log in</a></nav>
+    </div>
+    <div class="footer-row footer-middle">
+      <div class="footer-prompt"><span>Ready to build?</span><a class="footer-link" href="/onboarding">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></div>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a></nav>
+    </div>
+    <div class="footer-row footer-bottom"><span class="footer-copyright">© 2026 Nodal</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
+  </div>
+</footer>
+<script>
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.getElementById('mobile-navigation');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menu.inert = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+toggle.addEventListener('click', () => setMenu(menu.inert));
+menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.inert) { setMenu(false); toggle.focus(); }
+});
+matchMedia('(max-width: 920px)').addEventListener('change', () => setMenu(false));
+
+
+
+const storyKey=new URLSearchParams(location.search).get('story');
+const selected=[...document.querySelectorAll('[data-reading]')].find(article=>article.dataset.reading===storyKey);
+if(selected){document.getElementById('customer-index').hidden=true;selected.hidden=false;document.title=selected.querySelector('h1').textContent+' | Nodal';}
+</script></body></html>
