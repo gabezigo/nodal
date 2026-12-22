@@ -250,7 +250,7 @@ a.nav-link:hover { color: var(--fg); }
    <section class="release-intro" id="hero" aria-labelledby="release-title">
     <h1 id="release-title">What’s new in Nodal.</h1>
     <p>Product releases, improvements and updates for your software team.</p>
-    <div class="release-intro-actions"><a class="pill pill-fill" id="recent" href="#list">View recent releases <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><div><a class="pill" id="calendar-toggle" href="#">Show Calendar View</a></div></div>
+    <div class="release-intro-actions"><a class="pill pill-fill" id="recent" href="#list">View recent releases <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><div hidden><a class="pill" id="calendar-toggle" href="#">Show Calendar View</a></div></div>
    </section>
    <div class="release-feed"><div class="calendar-container" id="calendar-view" aria-label="Project due date calendar" hidden></div><section class="grid" id="list" aria-label="Press releases"></section></div>
   </div>
@@ -358,7 +358,7 @@ function route(){
   hero.hidden=list.hidden=!!r;
   document.getElementById("release-index").hidden=!!r;
   view.hidden=!r;
-  document.getElementById("calendar-toggle").parentElement.hidden=!!r;
+  document.getElementById("calendar-toggle").parentElement.hidden=true;
   document.getElementById("calendar-view").hidden=!!r||!calendarShown;
   if(r){
     view.innerHTML=`<div class="article-intro"><a class="back" href="#all">${arrow} Back to all releases</a><div class="tag">${r.tag}</div><h1>${r.title}</h1><time>${r.date}</time></div><div class="article-body">`+
