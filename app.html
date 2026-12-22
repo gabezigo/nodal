@@ -113,6 +113,41 @@
       .workflow-preview .docbuttons { max-height: 100px; }
     }
 
+/* Focused product-page embeds only; ordinary app and homepage demos unchanged. */
+.feature-preview body {padding:0;gap:0;background:#232221}
+.feature-preview main > header {display:none !important}
+.feature-preview #filter-bar {display:none !important}
+.feature-preview #workspace-view {padding:14px!important;scrollbar-width:thin}
+.feature-preview[data-feature="issues-list"] #filter-bar {display:flex!important}
+.feature-preview[data-feature="issues-board"] #workspace-view > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.feature-preview[data-feature^="roadmaps-"] .roadmap-card:not(:first-child),
+.feature-preview[data-feature^="sprints-"] #workspace-view > section {display:none}
+.feature-preview[data-feature="sprints-active"] #workspace-view > section:nth-child(1),
+.feature-preview[data-feature="sprints-upcoming"] #workspace-view > section:nth-child(3),
+.feature-preview[data-feature="sprints-completed"] #workspace-view > section:nth-child(2) {display:block}
+.feature-preview[data-feature="roadmaps-timeline"] .roadmap-card > div:last-child:not(.roadmap-row),
+.feature-preview[data-feature="roadmaps-owner"] .roadmap-card > div:last-child:not(.roadmap-row) {display:none}
+.feature-preview[data-feature="roadmaps-activity"] .roadmap-months,
+.feature-preview[data-feature="roadmaps-activity"] .roadmap-row {display:none}
+.feature-preview[data-feature="roadmaps-owner"] .roadmap-row:nth-child(4) {background:#e08a6212;border-top:1px solid #e08a6250;border-bottom:1px solid #e08a6250}
+.feature-preview[data-feature^="docs-"] .docgrid {grid-template-columns:minmax(0,1fr)}
+.feature-preview[data-feature^="docs-"] .doclist {display:none}
+.feature-preview[data-feature="docs-spec"] .paper > section:last-child,
+.feature-preview[data-feature="docs-linked"] .paper > section:last-child,
+.feature-preview[data-feature="docs-comments"] .paper > .prosebody,
+.feature-preview[data-feature="docs-comments"] .paper > section:not(:last-child) {display:none}
+.feature-preview[data-feature="docs-linked"] .paper > .prosebody {display:none}
+.feature-preview[data-feature^="chat-"] #workspace-view > div,
+.feature-preview[data-feature^="agent-"] #workspace-view > div {height:100%!important;min-height:0!important}
+.feature-preview[data-feature^="agent-"] #workspace-view > div > div:first-child,
+.feature-preview[data-feature^="agent-"] #workspace-view > div > div:nth-child(2) > div:first-child,
+.feature-preview[data-feature="chat-direct"] #workspace-view > div > div:first-child,
+.feature-preview[data-feature="chat-direct"] #workspace-view > div > div:nth-child(2) > div:first-child,
+.feature-preview[data-feature="chat-linked"] #workspace-view > div > div:first-child,
+.feature-preview[data-feature="chat-linked"] #workspace-view > div > div:nth-child(2) > div:first-child {display:none!important}
+.feature-preview[data-feature="issues-detail"] #detail-panel {width:min(100%,470px);max-width:100%;right:0;top:0;bottom:0;border-radius:0}
+@media(max-width:480px){.feature-preview[data-feature="issues-board"] #workspace-view > div {grid-template-columns:repeat(2,minmax(150px,1fr));overflow-x:auto}.feature-preview #workspace-view{padding:8px!important}.feature-preview[data-feature^="roadmaps-"] .roadmap-card{--roadmap-label-width:118px}.feature-preview[data-feature^="roadmaps-"] .roadmap-row .absolute{padding-inline:4px;gap:3px}.feature-preview[data-feature^="roadmaps-"] .roadmap-row .absolute span{font-size:10px}}
+
     /* Collapsible Workspace Sidebar */
     #sidebar-drawer {
       width: 248px;
@@ -720,6 +755,12 @@
     const DEMO_MODE = HERO_PREVIEW || PRODUCT_TOUR || WORKFLOW_PREVIEW;
     if (HERO_PREVIEW) document.documentElement.classList.add('hero-preview');
     if (WORKFLOW_PREVIEW) document.documentElement.classList.add('workflow-preview');
+    const FEATURE_PREVIEW = WORKFLOW_PREVIEW ? new URLSearchParams(location.search).get('feature') : null;
+    const features = new Set(['roadmaps-timeline','roadmaps-owner','roadmaps-activity','sprints-active','sprints-upcoming','sprints-completed','issues-list','issues-board','issues-detail','docs-spec','docs-linked','docs-comments','chat-channels','chat-direct','chat-linked','agent-lookup','agent-context']);
+    if (features.has(FEATURE_PREVIEW)) {
+      document.documentElement.classList.add('feature-preview');
+      document.documentElement.dataset.feature = FEATURE_PREVIEW;
+    }
     // =====================================================================
     // REALISTIC DATA (14 Issues, 3 Sprints, 2 Roadmaps, 9 Docs)
     // =====================================================================
@@ -1321,6 +1362,13 @@
         container.innerHTML = renderRoadmapsPage();
       } else {
         container.innerHTML = renderDocsPage();
+      }
+      if (FEATURE_PREVIEW === 'roadmaps-owner' && currentPage === 'roadmaps') {
+        const rm = roadmaps[0], item = rm.items[1];
+        const panel = document.createElement('section');
+        panel.className = 'rounded-xl border border-[#e08a6240] bg-[#232221] p-4 space-y-3';
+        panel.innerHTML = `<div class="text-[12px] text-[#8d8682]">${esc(rm.name)} · ${esc(rm.quarter)}</div><h3 class="font-semibold text-[#f7f3ef] text-[16px]">${esc(item.title)}</h3><div class="flex items-center gap-5 text-[13px] text-[#d9d0ca]"><span class="flex items-center gap-2">${statusIcon(item.status,16)} ${STATUS_META[item.status].label}</span><span class="flex items-center gap-2">${avatarBadge(item.owner,'w-6 h-6')} ${esc(item.owner)}</span></div>`;
+        container.prepend(panel);
       }
       renderRecentIssues();
       updateCounts();
@@ -1947,7 +1995,20 @@
       $id('workspace-view').addEventListener('keydown', e => {
         if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-roadmap-item]')) { e.preventDefault(); openRoadmapItem(e.target); }
       });
-      window.showcasePage('roadmaps');
+      if (!features.has(FEATURE_PREVIEW)) { window.showcasePage('roadmaps'); return; }
+      const page = FEATURE_PREVIEW.split('-')[0];
+      window.showcasePage(page);
+      if (FEATURE_PREVIEW === 'issues-board') switchTab('board');
+      if (FEATURE_PREVIEW === 'issues-detail') openDetailPanel('NOD-139');
+      if (FEATURE_PREVIEW === 'docs-spec') selectDoc('doc-3');
+      if (FEATURE_PREVIEW === 'docs-linked') selectDoc('doc-1');
+      if (FEATURE_PREVIEW === 'docs-comments') selectDoc('doc-4');
+      if (FEATURE_PREVIEW === 'chat-direct') openChat('dm:Claire Bennett');
+      if (FEATURE_PREVIEW === 'agent-context') {
+        const question = 'What is NOD-142?';
+        chat['dm:Nodal'].splice(1,chat['dm:Nodal'].length-1,m('David Park',question,'10:04 AM'),m('Nodal',nodalAnswer(question),'10:04 AM'));
+        renderWorkspace();
+      }
     };
   </script>
 </body>
