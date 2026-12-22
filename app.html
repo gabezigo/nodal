@@ -145,6 +145,8 @@
 .feature-preview[data-feature="chat-direct"] #workspace-view > div > div:nth-child(2) > div:first-child,
 .feature-preview[data-feature="chat-linked"] #workspace-view > div > div:first-child,
 .feature-preview[data-feature="chat-linked"] #workspace-view > div > div:nth-child(2) > div:first-child {display:none!important}
+.feature-preview:is([data-feature="chat-linked"],[data-feature="docs-linked"],[data-feature="agent-context"]) #detail-panel {width:min(62%,390px);min-width:min(100%,265px);right:8px;top:8px;bottom:8px;border-radius:10px}
+@media(max-width:480px){.feature-preview:is([data-feature="chat-linked"],[data-feature="docs-linked"],[data-feature="agent-context"]) #detail-panel{width:min(78%,330px);min-width:min(100%,245px);right:4px}}
 .feature-preview[data-feature="issues-detail"] #detail-panel {width:min(100%,470px);max-width:100%;right:0;top:0;bottom:0;border-radius:0}
 @media(max-width:480px){.feature-preview[data-feature="issues-board"] #workspace-view > div {grid-template-columns:repeat(2,minmax(150px,1fr));overflow-x:auto}.feature-preview #workspace-view{padding:8px!important}.feature-preview[data-feature^="roadmaps-"] .roadmap-card{--roadmap-label-width:118px}.feature-preview[data-feature^="roadmaps-"] .roadmap-row .absolute{padding-inline:4px;gap:3px}.feature-preview[data-feature^="roadmaps-"] .roadmap-row .absolute span{font-size:10px}}
 
@@ -2004,10 +2006,13 @@
       if (FEATURE_PREVIEW === 'docs-linked') selectDoc('doc-1');
       if (FEATURE_PREVIEW === 'docs-comments') selectDoc('doc-4');
       if (FEATURE_PREVIEW === 'chat-direct') openChat('dm:Claire Bennett');
+      if (FEATURE_PREVIEW === 'chat-linked') openDetailPanel('NOD-142');
+      if (FEATURE_PREVIEW === 'docs-linked') openDetailPanel('NOD-142');
       if (FEATURE_PREVIEW === 'agent-context') {
         const question = 'What is NOD-142?';
         chat['dm:Nodal'].splice(1,chat['dm:Nodal'].length-1,m('David Park',question,'10:04 AM'),m('Nodal',nodalAnswer(question),'10:04 AM'));
         renderWorkspace();
+        openDetailPanel('NOD-142');
       }
     };
   </script>
