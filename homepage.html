@@ -111,6 +111,41 @@ a.nav-link:hover { color: var(--fg); }
   .hero p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-secondary { transition: none; } }
+
+/* Trust */
+.trust-logos { border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); padding: 52px 0; }
+.trust-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
+.trust-copy h2 { margin: 0; max-width: 300px; color: var(--fg); font-size: 25px; line-height: 1.3; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
+.trust-copy p { color: var(--muted); font-size: 12px; margin: 12px 0 0; opacity: .75; }
+.trust-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 16px; align-items: center; }
+.trust-brand { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #bdb7b0; white-space: nowrap; }
+.trust-brand svg { flex: none; width: 29px; height: 29px; }
+.trust-brand span { font-weight: 650; font-size: 22px; line-height: 1; letter-spacing: -.065em; }
+.trust-brand.orvyn span { font-weight: 600; font-size: 26px; letter-spacing: -.085em; }
+.trust-brand.merrow span { font-family: Georgia, serif; font-weight: 700; font-size: 28px; letter-spacing: -.07em; }
+.trust-brand.cirran span { font-size: 17px; font-weight: 700; letter-spacing: .12em; }
+.trust-brand.foldwell span { font-weight: 500; font-size: 21px; letter-spacing: -.045em; }
+.trust-brand.northform span { font-size: 20px; font-weight: 700; letter-spacing: -.065em; }
+@media (min-width: 921px) and (max-width: 1199px) {
+  .trust-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+  .trust-grid { gap: 28px 8px; }
+  .trust-brand { gap: 6px; }
+  .trust-brand svg { width: 25px; height: 25px; }
+  .trust-brand span, .trust-brand.foldwell span, .trust-brand.northform span { font-size: 19px; }
+  .trust-brand.orvyn span, .trust-brand.merrow span { font-size: 23px; }
+  .trust-brand.cirran span { font-size: 15px; }
+}
+@media (max-width: 920px) {
+  .trust-logos { background: var(--bg); padding: 44px 0; }
+  .trust-inner { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .trust-copy h2 { max-width: 360px; }
+}
+@media (max-width: 520px) {
+  .trust-inner { padding: 0 20px; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+  .trust-copy h2 { font-size: 23px; }
+  .trust-brand svg { width: 25px; height: 25px; }
+}
 </style>
 </head>
 <body>
@@ -167,6 +202,41 @@ a.nav-link:hover { color: var(--fg); }
           <iframe src="/app#preview" title="Preview of the Nodal issues workspace" sandbox="allow-scripts"></iframe>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="trust-logos" aria-labelledby="trust-title">
+    <div class="trust-inner">
+      <div class="trust-copy">
+        <h2 id="trust-title">Built for teams moving software forward.</h2>
+        <p>Illustrative customer logos for this demo.</p>
+      </div>
+      <ul class="trust-grid" aria-label="Fictional customer brands">
+        <li class="trust-brand tandrel">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 4h13l-5 7H3zM3 14h8v14H3zM19 4h10v7h-5v17h-8V14z"/></svg>
+          <span>Tandrel</span>
+        </li>
+        <li class="trust-brand orvyn">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 0 1 14 14h-6a8 8 0 0 0-8-8V2ZM2 16A14 14 0 0 1 16 2v6a8 8 0 0 0-8 8H2Zm14 14A14 14 0 0 1 2 16h6a8 8 0 0 0 8 8v6Zm0 0v-6a8 8 0 0 0 8-8h6a14 14 0 0 1-14 14Z"/><path d="M16 11l5 5-5 5-5-5z"/></svg>
+          <span>orvyn</span>
+        </li>
+        <li class="trust-brand merrow">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M3 22c5-1 6-12 11-12s6 11 15 11M3 14c5-1 6-8 11-8s6 9 15 9M7 26c3-2 4-7 7-7s4 5 8 6"/></svg>
+          <span>merrow.</span>
+        </li>
+        <li class="trust-brand cirran">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l3 10 10-3-6 8 6 8-10-3-3 10-3-10-10 3 6-8-6-8 10 3z" transform="translate(0 -1)"/><circle cx="16" cy="16" r="3.5" fill="#211f1d"/></svg>
+          <span>CIRRAN</span>
+        </li>
+        <li class="trust-brand foldwell">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M4 4h24v8H12v16H4z"/><path d="M15 15h13L15 28z" opacity=".66"/></svg>
+          <span>foldwell</span>
+        </li>
+        <li class="trust-brand northform">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 28V5l13 9L29 5v23l-13-9z"/><path d="M16 2l4 3-4 3-4-3z"/></svg>
+          <span>northform</span>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
