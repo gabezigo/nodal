@@ -94,17 +94,17 @@ a.nav-link:hover { color: var(--fg); }
 .footer-copyright { font-size:12px; }
 .footer-legal a { font-size:12px; }
 @media (max-width:920px) {
- .end-cta-inner { padding:76px 24px; gap:34px; grid-template-columns:1fr; }
- .end-cta-actions { justify-self:start; }
- .end-cta::before { inset:0 0 0 25%; }
+ 
+ 
+ 
  .footer-inner { padding:76px 24px; }
  .footer-row { flex-wrap:wrap; }
  .footer-middle { gap:25px; }
 }
 @media (max-width:520px) {
- .end-cta-inner { padding:68px 20px; gap:28px; }
- .end-cta h2 { font-size:36px; }
- .end-cta p { font-size:15px; }
+ 
+ 
+ 
  .footer-inner { padding:62px 20px 65px; }
  .footer-row { flex-direction:column; align-items:flex-start; gap:26px; }
  .footer-brandline { flex-direction:column; align-items:flex-start; gap:12px; }
@@ -131,69 +131,71 @@ a.nav-link:hover { color: var(--fg); }
  .footer-nav a:nth-child(6n){padding-right:0}
 }
 @media(min-width:521px) and (max-width:920px){.footer-nav{flex-wrap:wrap;row-gap:14px}}
-.end-cta { position:relative; isolation:isolate; overflow:hidden; background:var(--accent); color:#261c17; }
-.end-cta::before { content:""; position:absolute; z-index:-1; inset:0 0 0 38%; background-image:radial-gradient(#44271b55 1.25px,transparent 1.5px); background-size:7px 7px; mask-image:linear-gradient(to right,transparent 0%,#0005 25%,#000b 63%,#000 100%); pointer-events:none; }
-.end-cta-inner { max-width:1180px; margin:auto; padding:90px 24px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:48px; align-items:center; }
-.end-cta h2 { margin:0; font-size:clamp(38px,5vw,62px); line-height:1.06; font-weight:600; letter-spacing:-.055em; max-width:17ch; text-wrap:balance; }
-.end-cta p { margin:18px 0 0; max-width:39ch; font-size:16px; font-weight:500; line-height:1.6; color:#55372b; text-wrap:balance; }
-.end-cta-actions { justify-self:end; display:flex; flex-direction:column; align-items:flex-start; gap:11px; }
-.end-cta-button { display:inline-flex; align-items:center; justify-content:space-between; gap:24px; min-height:45px; padding:0 16px; border-radius:7px; background:#211d1a; color:var(--fg); border:1px solid #382920; font-size:15px; font-weight:500; transition:background .18s; }
-.end-cta-button:hover { background:#332923; }
-.end-cta-button svg,.footer-link svg { width:17px; height:17px; flex:none; }
-.end-cta-note { color:#2b1c16; font-size:13px; font-weight:550; text-shadow:0 0 5px var(--accent),0 0 9px var(--accent); }
-.product-nav{border-bottom:1px solid var(--line);background:var(--bg)}
-.product-nav-inner{max-width:1180px;padding:0 24px;margin:auto;display:flex;align-items:center;gap:clamp(18px,3.4vw,42px);overflow:auto;scrollbar-width:none}
-.product-nav-inner::-webkit-scrollbar{display:none}
-.product-nav a{display:inline-flex;align-items:center;min-height:53px;flex:none;font-size:13px;color:var(--muted);border-bottom:1px solid transparent;white-space:nowrap}
-.product-nav a:hover,.product-nav a[aria-current=page]{color:var(--accent)}
-.product-nav a[aria-current=page]{border-bottom-color:var(--accent)}
-.product-nav .product-back{margin-right:auto;color:var(--fg);gap:8px}
-.product-back svg{width:15px;height:15px;transform:rotate(180deg)}
-.product-section{overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%);border-bottom:1px solid var(--line)}
-.product-inner{max-width:1180px;margin:auto;padding:86px 24px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,5vw,76px);align-items:center}
-.product-hero .product-inner{padding-block:108px 96px;min-height:480px}
-.product-copy{min-width:0}
-.product-eyebrow{font-size:14px;color:var(--accent);font-weight:500;display:block;margin:0 0 20px}
-.product-copy h1,.product-copy h2{font-weight:600;letter-spacing:-.052em;line-height:1.1;text-wrap:balance;margin:0;color:var(--fg)}
-.product-copy h1{font-size:clamp(40px,4.7vw,61px);max-width:15ch}
-.product-copy h2{font-size:clamp(29px,3.1vw,42px);max-width:20ch}
-.product-copy p{font-size:16px;line-height:1.65;color:var(--muted);max-width:39ch;text-wrap:balance;margin:20px 0 0}
-.product-hero .cta{min-height:43px;padding:0 15px;gap:17px;margin-top:30px;font-size:14px}
-.product-hero .product-caption{margin-top:13px;font-size:12px;color:var(--muted)}
-.product-frame{margin:0;min-width:0}
-.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;color:var(--muted);font-size:12px;font-weight:500}
-.preview-head strong{font-weight:500;color:var(--fg)}
-.preview-head span{color:var(--muted);font-size:11px}
-.preview-head span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
-.product-window{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f0e3de24;border-top-color:#f0e3de48;border-left-color:#f0e3de48;background:#232221;border-radius:11px}
+
+
+
+
+
+
+
+
+
+
+
+/* Full-bleed product compositions. No card shell or extra navigation. */
+.product-section{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%)}
+.product-inner{max-width:1180px;margin:auto;padding:clamp(90px,9vw,148px) 24px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.product-copy{min-width:0;position:relative;z-index:1}
+.product-eyebrow{display:block;font-size:14px;color:var(--accent);font-weight:500;letter-spacing:-.015em;margin:0 0 19px}
+.product-copy h1,.feature-copy h2{font-weight:600;letter-spacing:-.052em;line-height:1.1;text-wrap:balance;margin:0;color:var(--fg)}
+.product-copy h1{font-size:clamp(38px,4.1vw,54px);max-width:16ch}
+.product-copy p,.feature-copy p{font-size:16px;line-height:1.67;color:var(--muted);max-width:38ch;text-wrap:balance;margin:22px 0 0}
+.product-frame{position:relative;margin:0;min-width:0}
+.product-hero .product-frame{width:calc(100% + clamp(32px,8vw,160px));margin-right:calc(-1 * clamp(32px,8vw,160px))}
+.product-window{position:relative;isolation:isolate;overflow:hidden;padding:20px 24px 30px;background:transparent;mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 83%,transparent 100%);mask-composite:intersect}
 .product-window iframe{display:block;width:100%;height:var(--frame-height);border:0;background:#232221}
-.product-window::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#211f1d80,transparent 22px);border-radius:inherit;z-index:1}
-.product-next{border-bottom:1px solid var(--line)}
-.product-next-inner{max-width:1180px;margin:auto;padding:49px 24px;display:flex;justify-content:space-between;gap:32px;align-items:center}
-.product-next a{display:flex;flex-direction:column;font-size:17px;gap:9px;font-weight:500;color:var(--fg)}
-.product-next small{color:var(--muted);font-size:12px;font-weight:400}
-.product-next a:last-child{text-align:right;align-items:flex-end;margin-left:auto}
-.product-next a:hover{color:var(--accent)}
-.product-next a svg{width:17px;height:17px;vertical-align:-3px;margin-left:7px;color:var(--accent)}
-.product-next a.prev svg{transform:rotate(180deg);margin-left:0;margin-right:7px}
+.product-hero .product-window{padding:25px 26px 42px;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 83%,transparent 100%)}
+.product-hero .product-window::before,.feature-window::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 46%,#e08a620b,transparent 72%);z-index:-1}
+.feature-spread{border-top:1px solid var(--line);overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 53%,#211f1d 53% 100%)}
+.feature-spread-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.feature-piece{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(66px,7vw,108px) clamp(22px,4vw,60px) clamp(68px,7vw,105px) 24px}
+.feature-piece+.feature-piece{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,60px);padding-right:24px;padding-top:clamp(84px,9vw,142px)}
+.feature-copy{min-width:0;margin-bottom:32px}
+.feature-copy .product-eyebrow{margin-bottom:15px}
+.feature-copy h2{font-size:clamp(28px,3.2vw,40px);max-width:22ch}
+.feature-copy p{margin-top:16px;max-width:38ch}
+.feature-piece .product-frame{margin:auto -16px 0;min-width:0}
+.feature-piece .product-window{padding:14px 18px 34px;mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 79%,transparent 100%)}
+.feature-spread.single .feature-spread-inner{display:block}
+.feature-spread.single .feature-piece{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(35px,6vw,95px);padding:clamp(72px,8vw,120px) 24px}
+.feature-spread.single .feature-copy{grid-column:2;grid-row:1;margin:0}
+.feature-spread.single .product-frame{grid-column:1;grid-row:1;margin:0 -18px 0 0}
 @media(max-width:920px){
-.product-nav-inner{padding-inline:24px;gap:25px}
-.product-section{background:var(--bg)}
-.product-inner,.product-hero .product-inner{grid-template-columns:1fr;padding:76px 24px;gap:39px;min-height:0}
-.product-copy h1{max-width:18ch}
-.product-copy p{max-width:45ch}
-.product-next-inner{padding:36px 24px}
-.end-cta-inner{padding:76px 24px;gap:34px;grid-template-columns:1fr}.end-cta-actions{justify-self:start}
+.product-section,.feature-spread{background:var(--bg)}
+.product-inner{grid-template-columns:1fr;padding:76px 24px 58px;gap:35px}
+.product-copy h1{max-width:19ch}
+.product-copy p,.feature-copy p{max-width:43ch}
+.product-hero .product-frame{width:calc(100% + 28px);margin-inline:-14px}
+.product-hero .product-window{padding:12px 12px 26px}
+.feature-spread-inner{grid-template-columns:1fr}
+.feature-piece,.feature-piece+.feature-piece{padding:66px 24px 58px;border-left:0}
+.feature-piece+.feature-piece{border-top:1px solid var(--line)}
+.feature-copy{margin-bottom:23px}
+.feature-piece .product-frame{margin:0 -12px}
+.feature-spread.single .feature-piece{display:flex;padding:66px 24px 58px;gap:25px}
+.feature-spread.single .feature-copy{margin:0}
+.feature-spread.single .product-frame{margin:0 -12px;order:1}
 }
 @media(max-width:520px){
-.product-nav-inner{padding-inline:20px;gap:20px}.product-nav a{min-height:45px;font-size:12px}
-.product-inner,.product-hero .product-inner{padding:62px 20px;gap:32px}
-.product-copy h1{font-size:38px;max-width:17ch}.product-copy h2{font-size:29px}.product-copy p{font-size:15px;max-width:36ch}
-.product-eyebrow{margin-bottom:14px}.product-hero .cta{margin-top:25px}
-.product-frame{margin-inline:-8px}.product-window{border-radius:9px}
-.product-window iframe{height:clamp(320px,var(--frame-height),420px)}
-.product-next-inner{padding:32px 20px}
-.end-cta-inner{padding:68px 20px;gap:28px}.end-cta h2{font-size:36px}.end-cta p{font-size:15px}
+.product-inner{padding:62px 20px 44px;gap:26px}
+.product-copy h1{font-size:37px;max-width:18ch}
+.product-copy p,.feature-copy p{font-size:15px;max-width:36ch;margin-top:15px}
+.product-eyebrow{margin-bottom:14px}
+.product-hero .product-frame{width:calc(100% + 18px);margin-inline:-9px}
+.product-window iframe{height:clamp(300px,var(--frame-height),430px)}
+.product-window,.product-hero .product-window,.feature-piece .product-window{padding:5px 6px 22px;mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 5%,#000 86%,transparent 100%)}
+.feature-piece,.feature-piece+.feature-piece,.feature-spread.single .feature-piece{padding:56px 20px 42px}
+.feature-copy h2{font-size:29px}
 }
 </style></head><body><header class="site-header">
   <div class="header-inner">
@@ -234,12 +236,7 @@ a.nav-link:hover { color: var(--fg); }
     <a class="nav-link login" href="/app"><span>Log in</span></a>
     <a class="nav-link" href="/onboarding"><span>Get started</span></a>
   </nav>
-</header><nav class="product-nav" aria-label="Product workflows"><div class="product-nav-inner"><a class="product-back" href="/homepage#workflow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg> All workflows</a><a href="/product-roadmaps">Roadmaps</a><a href="/product-sprints">Sprints</a><a href="/product-issues">Issues</a><a href="/product-docs">Docs</a><a href="/product-chat" aria-current="page">Chat</a><a href="/product-agent">Nodal agent</a></div></nav><main><section class="product-section product-hero" aria-labelledby="product-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Chat</span><h1 id="product-title">Move conversations closer to the work.</h1><p>Use dedicated channels for engineering, releases and incidents so the right people can find the right discussion.</p><a class="cta" href="/onboarding">Start building <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><div class="product-caption">Free for teams of up to 5.</div></div><figure class="product-frame"><figcaption class="preview-head"><strong>Team channels</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:390px"><iframe loading="eager" title="Chat – Team channels" src="/app?showcase=1&amp;feature=chat-channels#preview"></iframe></div></figure></div></section><section class="product-section" aria-labelledby="feature-1-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Direct messages</span><h2 id="feature-1-title">Get a quick answer from the right person.</h2><p>Send a teammate a direct message when a decision or review can’t wait for the next team meeting.</p></div><figure class="product-frame"><figcaption class="preview-head"><strong>Direct messages</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:320px"><iframe loading="lazy" title="Chat – Direct messages" src="/app?showcase=1&amp;feature=chat-direct#preview"></iframe></div></figure></div></section><section class="product-section" aria-labelledby="feature-2-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Linked issues</span><h2 id="feature-2-title">Go straight from a conversation to an issue.</h2><p>Click an issue ID in chat to open its details. Check the status or owner without copying links into another tool.</p></div><figure class="product-frame"><figcaption class="preview-head"><strong>Linked issues</strong><span>Interactive preview</span></figcaption><div class="product-window" style="--frame-height:365px"><iframe loading="lazy" title="Chat – Linked issues" src="/app?showcase=1&amp;feature=chat-linked#preview"></iframe></div></figure></div></section><nav class="product-next" aria-label="More product workflows"><div class="product-next-inner"><a class="prev" href="/product-docs"><small>Previous workflow</small><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg>Docs</span></a><a href="/product-agent"><small>Next workflow</small><span>Nodal agent<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></span></a></div></nav><section class="end-cta" aria-labelledby="end-cta-title">
-    <div class="end-cta-inner">
-      <div><h2 id="end-cta-title">Build without the busywork.</h2><p>Give your software team more time to focus on the product and less time managing the work.</p></div>
-      <div class="end-cta-actions"><a class="end-cta-button" href="/onboarding">Start building <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a><span class="end-cta-note">Free for teams of up to 5.</span></div>
-    </div>
-  </section></main><footer class="site-footer">
+</header><main><section class="product-section product-hero" aria-labelledby="product-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Chat</span><h1 id="product-title">Move conversations closer to the work.</h1><p>Use dedicated channels for engineering, releases and incidents so the right people can find the right discussion.</p></div><figure class="product-frame"><div class="product-window" style="--frame-height:418px"><iframe loading="eager" title="Chat – Team channels" src="/app?showcase=1&amp;feature=chat-channels#preview"></iframe></div></figure></div></section><section class="feature-spread" aria-label="More chat features"><div class="feature-spread-inner"><article class="feature-piece" aria-labelledby="feature-1-title"><div class="feature-copy"><span class="product-eyebrow">Direct messages</span><h2 id="feature-1-title">Get a quick answer from the right person.</h2><p>Send a teammate a direct message when a decision or review can’t wait for the next team meeting.</p></div><figure class="product-frame"><div class="product-window" style="--frame-height:355px"><iframe loading="lazy" title="Chat – Direct messages" src="/app?showcase=1&amp;feature=chat-direct#preview"></iframe></div></figure></article><article class="feature-piece" aria-labelledby="feature-2-title"><div class="feature-copy"><span class="product-eyebrow">Linked issues</span><h2 id="feature-2-title">Go straight from a conversation to an issue.</h2><p>Click an issue ID in chat to open its details. Check the status or owner without copying links into another tool.</p></div><figure class="product-frame"><div class="product-window" style="--frame-height:420px"><iframe loading="lazy" title="Chat – Linked issues" src="/app?showcase=1&amp;feature=chat-linked#preview"></iframe></div></figure></article></div></section></main><footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-row">
       <div class="footer-brandline"><a class="brand" href="/homepage" aria-label="Nodal home">
