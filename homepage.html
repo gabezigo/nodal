@@ -121,19 +121,20 @@ a.nav-link:hover { color: var(--fg); }
 .trust-brand { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #bdb7b0; white-space: nowrap; }
 .trust-brand svg { flex: none; width: 29px; height: 29px; }
 .trust-brand span { font-weight: 650; font-size: 22px; line-height: 1; letter-spacing: -.065em; }
-.trust-brand.orvyn span { font-weight: 600; font-size: 26px; letter-spacing: -.085em; }
-.trust-brand.merrow span { font-family: Georgia, serif; font-weight: 700; font-size: 28px; letter-spacing: -.07em; }
-.trust-brand.cirran span { font-size: 17px; font-weight: 700; letter-spacing: .12em; }
+.trust-brand.waypoint span { font-weight: 650; font-size: 22px; letter-spacing: -.065em; }
+.trust-brand.daybreak span { font-family: Georgia, serif; font-weight: 700; font-size: 25px; letter-spacing: -.055em; }
+.trust-brand.fieldnote span { font-size: 16px; font-weight: 700; letter-spacing: .075em; }
 .trust-brand.foldwell span { font-weight: 500; font-size: 21px; letter-spacing: -.045em; }
-.trust-brand.northform span { font-size: 20px; font-weight: 700; letter-spacing: -.065em; }
+.trust-brand.relay span { font-size: 25px; font-weight: 700; letter-spacing: -.07em; }
 @media (min-width: 921px) and (max-width: 1199px) {
   .trust-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
   .trust-grid { gap: 28px 8px; }
   .trust-brand { gap: 6px; }
   .trust-brand svg { width: 25px; height: 25px; }
-  .trust-brand span, .trust-brand.foldwell span, .trust-brand.northform span { font-size: 19px; }
-  .trust-brand.orvyn span, .trust-brand.merrow span { font-size: 23px; }
-  .trust-brand.cirran span { font-size: 15px; }
+  .trust-brand span, .trust-brand.foldwell span, .trust-brand.relay span { font-size: 19px; }
+  .trust-brand.waypoint span { font-size: 19px; }
+  .trust-brand.daybreak span { font-size: 22px; }
+  .trust-brand.fieldnote span { font-size: 13px; }
 }
 @media (max-width: 920px) {
   .trust-logos { background: var(--bg); padding: 44px 0; }
@@ -212,29 +213,29 @@ a.nav-link:hover { color: var(--fg); }
         <p>Illustrative customer logos for this demo.</p>
       </div>
       <ul class="trust-grid" aria-label="Fictional customer brands">
-        <li class="trust-brand tandrel">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 4h13l-5 7H3zM3 14h8v14H3zM19 4h10v7h-5v17h-8V14z"/></svg>
-          <span>Tandrel</span>
+        <li class="trust-brand gridline">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.2" opacity=".4"/><rect x="12" y="2" width="8" height="8" rx="1.2" opacity=".65"/><rect x="22" y="2" width="8" height="8" rx="1.2"/><rect x="2" y="12" width="8" height="8" rx="1.2" opacity=".65"/><rect x="12" y="12" width="8" height="8" rx="1.2"/><rect x="22" y="12" width="8" height="8" rx="1.2"/><rect x="2" y="22" width="8" height="8" rx="1.2"/><rect x="12" y="22" width="8" height="8" rx="1.2"/></svg>
+          <span>Gridline</span>
         </li>
-        <li class="trust-brand orvyn">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 0 1 14 14h-6a8 8 0 0 0-8-8V2ZM2 16A14 14 0 0 1 16 2v6a8 8 0 0 0-8 8H2Zm14 14A14 14 0 0 1 2 16h6a8 8 0 0 0 8 8v6Zm0 0v-6a8 8 0 0 0 8-8h6a14 14 0 0 1-14 14Z"/><path d="M16 11l5 5-5 5-5-5z"/></svg>
-          <span>orvyn</span>
+        <li class="trust-brand waypoint">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a13 13 0 0 1 13 13c0 7.3-8.3 12.3-13 16C11.3 27.3 3 22.3 3 15A13 13 0 0 1 16 2Zm0 4.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4Z"/><path d="m19.6 10.7-1.7 6.5-5.5 3.1 1.7-6.5z"/></svg>
+          <span>Waypoint</span>
         </li>
-        <li class="trust-brand merrow">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M3 22c5-1 6-12 11-12s6 11 15 11M3 14c5-1 6-8 11-8s6 9 15 9M7 26c3-2 4-7 7-7s4 5 8 6"/></svg>
-          <span>merrow.</span>
+        <li class="trust-brand daybreak">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 17a14 14 0 0 1 28 0H2Zm1 3h26l-2 3H5Zm5 6h16a14 14 0 0 1-16 0Z"/></svg>
+          <span>daybreak.</span>
         </li>
-        <li class="trust-brand cirran">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l3 10 10-3-6 8 6 8-10-3-3 10-3-10-10 3 6-8-6-8 10 3z" transform="translate(0 -1)"/><circle cx="16" cy="16" r="3.5" fill="#211f1d"/></svg>
-          <span>CIRRAN</span>
+        <li class="trust-brand fieldnote">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 2h21a2 2 0 0 1 2 2v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm4 4v20h15V6H9Z" fill-rule="evenodd"/><path d="M12 9h9v2H12zm0 5h9v2h-9zm0 5h6v2h-6z"/></svg>
+          <span>FIELDNOTE</span>
         </li>
         <li class="trust-brand foldwell">
           <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M4 4h24v8H12v16H4z"/><path d="M15 15h13L15 28z" opacity=".66"/></svg>
           <span>foldwell</span>
         </li>
-        <li class="trust-brand northform">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 28V5l13 9L29 5v23l-13-9z"/><path d="M16 2l4 3-4 3-4-3z"/></svg>
-          <span>northform</span>
+        <li class="trust-brand relay">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="m2 7 10 9L2 25h8l11-9L10 7z"/><path d="m14 7 10 9-10 9h7l11-9L21 7z" opacity=".65"/></svg>
+          <span>relay</span>
         </li>
       </ul>
     </div>
