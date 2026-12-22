@@ -411,20 +411,20 @@ a.nav-link:hover { color: var(--fg); }
 .people-arrow:disabled{opacity:.35;cursor:default}
 .people-count{margin-left:9px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .ed-wrap.about-people-wrap> .about-people-panel{padding-right:0;min-width:0;overflow:hidden}
-.about-people-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(290px,43%);gap:18px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-right:max(28px,calc((100vw - 1180px)/2 + 24px));scroll-padding-right:max(28px,calc((100vw - 1180px)/2 + 24px))}
+.about-people-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(290px,43%);gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;padding-right:max(28px,calc((100vw - 1180px)/2 + 24px));scroll-padding-right:max(28px,calc((100vw - 1180px)/2 + 24px))}
 .about-people-track::-webkit-scrollbar{display:none}
-.about-people-track .about-person{scroll-snap-align:start;min-width:0;overflow:hidden}
+.about-people-track .about-person{scroll-snap-align:start;min-width:0;overflow:hidden;background:#252321;border:1px solid #f0e3de22;border-top-color:#f0e3de32;border-radius:8px;transition:border-color .2s ease}
 .about-people-track .about-person:last-child{scroll-snap-align:end}
-.about-people-track .about-person-photo{position:relative;aspect-ratio:4/5;background:#24221f;border:1px solid #f0e3de1c;border-radius:9px;overflow:hidden}
-.about-people-track .about-person-photo img{filter:saturate(.50) contrast(1.04) brightness(.91);object-position:center 32%;transition:filter .3s ease;display:block}
-.about-people-track .about-person-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 68%,#1c1b192b 92%,#1c1b1970);border-radius:inherit}
-.about-people-track .about-person:hover img{filter:saturate(.88) contrast(1.01) brightness(.97)}
-.about-people-track .about-person-details{padding:17px 0 0;gap:5px}
+.about-people-track .about-person-photo{position:relative;aspect-ratio:4/4.8;background:#252321;border:0;border-radius:7px 7px 0 0;overflow:hidden}
+.about-people-track .about-person-photo img{filter:saturate(.32) contrast(1.06) brightness(.90);object-position:center 32%;transition:filter .3s ease;display:block;mask-image:linear-gradient(180deg,#000 0%,#000 72%,#000d 84%,#0007 94%,transparent 100%)}
+.about-people-track .about-person-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(145deg,#f0e3de08 0%,transparent 28%,transparent 75%,#25232145 100%);border-radius:inherit}
+.about-people-track .about-person:hover{border-color:#e08a6248}.about-people-track .about-person:hover img{filter:saturate(.65) contrast(1.04) brightness(.96)}
+.about-people-track .about-person-details{padding:5px 18px 20px;gap:6px}
 .about-people-track .about-person-details h3{font-size:21px;font-weight:550;letter-spacing:-.035em;color:var(--fg);line-height:1.2;text-wrap:balance}
 .about-people-track .about-person-details p{font-size:13px;font-weight:400;line-height:1.45;color:var(--accent);text-wrap:balance}
 @media(min-width:1500px){.about-people-track{grid-auto-columns:290px}}
 @media(max-width:920px){.about-people{background:var(--bg)}.about-people-wrap{gap:28px}.about-people-intro{gap:22px}.ed-wrap.about-people-wrap> .about-people-panel{padding:0;margin-right:-24px}.about-people-track{grid-auto-columns:min(280px,44%);padding-right:24px;scroll-padding-right:24px}}
-@media(max-width:520px){.about-people-intro h2{font-size:31px}.about-people-intro p{font-size:15px}.ed-wrap.about-people-wrap> .about-people-panel{margin-inline:-22px}.about-people-track{grid-auto-columns:82%;gap:10px;padding-inline:10px;scroll-padding-inline:10px}.about-people-track .about-person-details{padding-inline:4px}.about-people-track .about-person-details h3{font-size:20px}}
+@media(max-width:520px){.about-people-intro h2{font-size:31px}.about-people-intro p{font-size:15px}.ed-wrap.about-people-wrap> .about-people-panel{margin-inline:-22px}.about-people-track{grid-auto-columns:82%;gap:10px;padding-inline:10px;scroll-padding-inline:10px}.about-people-track .about-person-details{padding:5px 16px 18px}.about-people-track .about-person-details h3{font-size:20px}}
 </style></head><body><header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/homepage" aria-label="Nodal home">
