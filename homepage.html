@@ -119,22 +119,14 @@ a.nav-link:hover { color: var(--fg); }
 .trust-copy p { color: var(--muted); font-size: 12px; margin: 12px 0 0; opacity: .75; }
 .trust-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 16px; align-items: center; }
 .trust-brand { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #bdb7b0; white-space: nowrap; }
-.trust-brand svg { flex: none; width: 29px; height: 29px; }
-.trust-brand span { font-weight: 650; font-size: 22px; line-height: 1; letter-spacing: -.065em; }
-.trust-brand.waypoint span { font-weight: 650; font-size: 22px; letter-spacing: -.065em; }
-.trust-brand.daybreak span { font-family: Georgia, serif; font-weight: 700; font-size: 25px; letter-spacing: -.055em; }
-.trust-brand.fieldnote span { font-size: 16px; font-weight: 700; letter-spacing: .075em; }
-.trust-brand.foldwell span { font-weight: 500; font-size: 21px; letter-spacing: -.045em; }
-.trust-brand.relay span { font-size: 25px; font-weight: 700; letter-spacing: -.07em; }
+.trust-brand .trust-mark { flex: none; width: 29px; height: 29px; }
+.trust-brand .trust-wordmark { flex: none; width: auto; height: 36px; }
 @media (min-width: 921px) and (max-width: 1199px) {
   .trust-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
   .trust-grid { gap: 28px 8px; }
   .trust-brand { gap: 6px; }
-  .trust-brand svg { width: 25px; height: 25px; }
-  .trust-brand span, .trust-brand.foldwell span, .trust-brand.relay span { font-size: 19px; }
-  .trust-brand.waypoint span { font-size: 19px; }
-  .trust-brand.daybreak span { font-size: 22px; }
-  .trust-brand.fieldnote span { font-size: 13px; }
+  .trust-brand .trust-mark { width: 25px; height: 25px; }
+  .trust-brand .trust-wordmark { height: 30px; }
 }
 @media (max-width: 920px) {
   .trust-logos { background: var(--bg); padding: 44px 0; }
@@ -145,7 +137,8 @@ a.nav-link:hover { color: var(--fg); }
   .trust-inner { padding: 0 20px; }
   .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
   .trust-copy h2 { font-size: 23px; }
-  .trust-brand svg { width: 25px; height: 25px; }
+  .trust-brand .trust-mark { width: 25px; height: 25px; }
+  .trust-brand .trust-wordmark { height: 30px; }
 }
 </style>
 </head>
@@ -213,29 +206,127 @@ a.nav-link:hover { color: var(--fg); }
         <p>Illustrative customer logos for this demo.</p>
       </div>
       <ul class="trust-grid" aria-label="Fictional customer brands">
-        <li class="trust-brand gridline">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.2" opacity=".4"/><rect x="12" y="2" width="8" height="8" rx="1.2" opacity=".65"/><rect x="22" y="2" width="8" height="8" rx="1.2"/><rect x="2" y="12" width="8" height="8" rx="1.2" opacity=".65"/><rect x="12" y="12" width="8" height="8" rx="1.2"/><rect x="22" y="12" width="8" height="8" rx="1.2"/><rect x="2" y="22" width="8" height="8" rx="1.2"/><rect x="12" y="22" width="8" height="8" rx="1.2"/></svg>
-          <span>Gridline</span>
+        <li class="trust-brand" aria-label="UpGrid">
+          <svg class="trust-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="currentColor">
+                            <!-- Row 1 -->
+                            <circle cx="3" cy="3" r="1.8" opacity="0.25"/>
+                            <circle cx="9.5" cy="3" r="1.8" opacity="0.25"/>
+                            <circle cx="16" cy="3" r="2" opacity="1.0"/>
+                            <circle cx="22.5" cy="3" r="2" opacity="1.0"/>
+                            <circle cx="29" cy="3" r="2" opacity="1.0"/>
+                            <!-- Row 2 -->
+                            <circle cx="3" cy="9.5" r="1.8" opacity="0.25"/>
+                            <circle cx="9.5" cy="9.5" r="1.8" opacity="0.25"/>
+                            <circle cx="16" cy="9.5" r="1.8" opacity="0.25"/>
+                            <circle cx="22.5" cy="9.5" r="2" opacity="1.0"/>
+                            <circle cx="29" cy="9.5" r="2" opacity="1.0"/>
+                            <!-- Row 3 -->
+                            <circle cx="3" cy="16" r="1.8" opacity="0.25"/>
+                            <circle cx="9.5" cy="16" r="1.8" opacity="0.25"/>
+                            <circle cx="16" cy="16" r="1.8" opacity="1.0"/>
+                            <circle cx="22.5" cy="16" r="1.8" opacity="0.25"/>
+                            <circle cx="29" cy="16" r="2" opacity="1.0"/>
+                            <!-- Row 4 -->
+                            <circle cx="3" cy="22.5" r="1.8" opacity="0.25"/>
+                            <circle cx="9.5" cy="22.5" r="2" opacity="1.0"/>
+                            <circle cx="16" cy="22.5" r="1.8" opacity="0.25"/>
+                            <circle cx="22.5" cy="22.5" r="1.8" opacity="0.25"/>
+                            <circle cx="29" cy="22.5" r="1.8" opacity="0.25"/>
+                            <!-- Row 5 -->
+                            <circle cx="3" cy="29" r="2" opacity="1.0"/>
+                            <circle cx="9.5" cy="29" r="1.8" opacity="0.25"/>
+                            <circle cx="16" cy="29" r="1.8" opacity="0.25"/>
+                            <circle cx="22.5" cy="29" r="1.8" opacity="0.25"/>
+                            <circle cx="29" cy="29" r="1.8" opacity="0.25"/>
+                        </g>
+                    </svg>
+          <svg viewBox="0 0 85 36" width="85" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.02em" fill="currentColor">UpGrid</text>
+                </svg>
         </li>
-        <li class="trust-brand waypoint">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a13 13 0 0 1 13 13c0 7.3-8.3 12.3-13 16C11.3 27.3 3 22.3 3 15A13 13 0 0 1 16 2Zm0 4.8a8.2 8.2 0 1 0 0 16.4 8.2 8.2 0 0 0 0-16.4Z"/><path d="m19.6 10.7-1.7 6.5-5.5 3.1 1.7-6.5z"/></svg>
-          <span>Waypoint</span>
+        <li class="trust-brand" aria-label="ARCHER">
+          <svg class="trust-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="archer-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="16,14 24,28 8,28" fill="black"/>
+                                <rect x="0" y="21" width="32" height="3.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 1 L 32 29 L 0 29 Z" fill="currentColor" mask="url(#archer-mask)"/>
+                    </svg>
+          <svg viewBox="0 0 100 36" width="100" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <mask id="mask-archer">
+                            <rect width="100%" height="100%" fill="white" />
+                            <!-- Precision strikethrough cut across the bold typography -->
+                            <rect x="0" y="16.5" width="100%" height="1.5" fill="black" />
+                        </mask>
+                    </defs>
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="0.02em" fill="currentColor" mask="url(#mask-archer)">ARCHER</text>
+                </svg>
         </li>
-        <li class="trust-brand daybreak">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 17a14 14 0 0 1 28 0H2Zm1 3h26l-2 3H5Zm5 6h16a14 14 0 0 1-16 0Z"/></svg>
-          <span>daybreak.</span>
+        <li class="trust-brand" aria-label="VELLAR">
+          <svg class="trust-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="vellar-mask">
+                                <rect width="32" height="32" fill="white"/>
+                                <rect x="0" y="14.5" width="32" height="1.5" fill="black"/>
+                            </mask>
+                        </defs>
+                        <g transform="translate(3, 5.5)" mask="url(#vellar-mask)">
+                            <path fill="currentColor" d="M5.07105 9.1772C5.44448 9.76298 6.30109 9.76298 6.67451 9.1772L11.5955 1.45792C11.998 0.826395 11.5436 0 10.7937 0H0.951838C0.201968 0 -0.252477 0.826393 0.15011 1.45791L5.07105 9.1772Z"/>
+                            <path fill="currentColor" d="M12.6734 20.5607C13.0468 21.1464 13.9035 21.1464 14.2769 20.5607L19.1978 12.8414C19.6004 12.2099 19.146 11.3835 18.3961 11.3835H8.5542C7.80434 11.3835 7.34989 12.2099 7.75248 12.8414L12.6734 20.5607Z"/>
+                            <path fill="currentColor" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
+                        </g>
+                    </svg>
+          <svg viewBox="0 0 95 36" width="95" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.02em" fill="currentColor">VELLAR</text>
+                </svg>
         </li>
-        <li class="trust-brand fieldnote">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 2h21a2 2 0 0 1 2 2v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm4 4v20h15V6H9Z" fill-rule="evenodd"/><path d="M12 9h9v2H12zm0 5h9v2h-9zm0 5h6v2h-6z"/></svg>
-          <span>FIELDNOTE</span>
+        <li class="trust-brand" aria-label="POLARIS">
+          <svg class="trust-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="polaris-cut">
+                                <rect width="32" height="32" fill="white"/>
+                                <circle cx="16" cy="16" r="4" fill="black"/>
+                            </mask>
+                        </defs>
+                        <path d="M 16 0 Q 16 16 32 16 Q 16 16 16 32 Q 16 16 0 16 Q 16 16 16 0 Z" fill="currentColor" mask="url(#polaris-cut)"/>
+                        <circle cx="16" cy="16" r="1.5" fill="currentColor"/>
+                    </svg>
+          <svg viewBox="0 0 120 36" width="120" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="25" font-family="system-ui, -apple-system, sans-serif" font-weight="300" font-size="20" letter-spacing="0.22em" fill="currentColor">POLARIS</text>
+                </svg>
         </li>
-        <li class="trust-brand foldwell">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M4 4h24v8H12v16H4z"/><path d="M15 15h13L15 28z" opacity=".66"/></svg>
-          <span>foldwell</span>
+        <li class="trust-brand" aria-label="ReFrame">
+          <svg class="trust-mark" aria-hidden="true" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <mask id="reframe-cut">
+                                <rect width="32" height="32" fill="white"/>
+                                <polygon points="9,27 24,27 9,12" fill="black"/>
+                                <rect x="0" y="20" width="32" height="2" fill="black"/>
+                            </mask>
+                        </defs>
+                        <polygon points="2,30 30,30 2,2" fill="currentColor" mask="url(#reframe-cut)"/>
+                    </svg>
+          <svg viewBox="0 0 110 36" width="110" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="21" letter-spacing="0.01em" fill="currentColor">ReFrame</text>
+                </svg>
         </li>
-        <li class="trust-brand relay">
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="m2 7 10 9L2 25h8l11-9L10 7z"/><path d="m14 7 10 9-10 9h7l11-9L21 7z" opacity=".65"/></svg>
-          <span>relay</span>
+        <li class="trust-brand" aria-label="Fourm">
+          <svg class="trust-mark" aria-hidden="true" viewBox="4 9 72 72" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(40,45)">
+                            <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="currentColor" opacity="0.25" transform="translate(0,-20) rotate(45)"/>
+                            <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="currentColor" opacity="0.5" transform="translate(-20,0) rotate(45)"/>
+                            <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="currentColor" opacity="0.5" transform="translate(20,0) rotate(45)"/>
+                            <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="currentColor" opacity="1.0" transform="translate(0,20) rotate(45)"/>
+                        </g>
+                    </svg>
+          <svg viewBox="0 0 85 36" width="85" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.02em" fill="currentColor">Fourm</text>
+                </svg>
         </li>
       </ul>
     </div>
