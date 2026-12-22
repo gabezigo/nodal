@@ -199,6 +199,15 @@ a.nav-link:hover { color: var(--fg); }
  .support-form-bottom p{max-width:35ch}
  .support-faq .support-inner{padding-top:56px;padding-bottom:64px}
 }
+
+.footer-link svg{width:17px;height:17px;flex:none}
+@media(min-width:921px){
+ .footer-nav{display:grid;grid-template-columns:repeat(6,max-content);gap:14px 0;justify-content:end}
+ .footer-nav a{padding-right:14px}
+ .footer-nav a:nth-child(6n+1){border-left:0;padding-left:0}
+ .footer-nav a:nth-child(6n){padding-right:0}
+}
+@media(min-width:521px) and (max-width:920px){.footer-nav{flex-wrap:wrap;row-gap:14px}}
 </style></head><body>
 <header class="site-header">
   <div class="header-inner">
@@ -258,7 +267,7 @@ a.nav-link:hover { color: var(--fg); }
     </div>
     <div class="footer-row footer-middle">
       <div class="footer-prompt"><span>Ready to build?</span><a class="footer-link" href="/onboarding">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></div>
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/docs">Docs</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a><a href="/support" aria-current="page">Support</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/docs">Docs</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a><a href="/support" aria-current="page">Support</a><a href="/contact">Contact</a><a href="/community">Community</a><a href="/careers">Careers</a></nav>
     </div>
     <div class="footer-row footer-bottom"><span class="footer-copyright">© 2026 Nodal</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
   </div>
