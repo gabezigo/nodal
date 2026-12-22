@@ -53,7 +53,7 @@ a.nav-link:hover { color: var(--fg); }
   .menu-open .menu-label-track { transform: translateY(-50%); }
   .mobile-nav { display: flex; position: fixed; inset: 0; z-index: 1; background: #181715; flex-direction: column; justify-content: center; align-items: flex-start; gap: 5px; padding: 70px clamp(26px,10vw,80px) 24px; overflow-y: auto; visibility: hidden; transform: translate3d(0,100%,0); transition: transform 340ms cubic-bezier(.65,0,.35,1) 415ms, visibility 0s 755ms; }
   .mobile-nav .nav-link { display: block; overflow: hidden; min-height: auto; font-size: clamp(30px,7.8vw,38px); font-weight: 400; letter-spacing: -.035em; line-height: 1.32; color: var(--fg); }
-  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((6 - var(--i)) * 35ms); }
+  .mobile-nav .nav-link > span { display: block; transform: translate3d(0,105%,0); opacity: .2; transition: transform 240ms cubic-bezier(.55,0,.78,.35), opacity 240ms ease; transition-delay: calc((7 - var(--i)) * 35ms); }
   .mobile-nav .nav-link:hover { color: var(--accent); }
   .mobile-nav .nav-link:nth-child(1) { --i: 0; }
   .mobile-nav .nav-link:nth-child(2) { --i: 1; }
@@ -62,6 +62,7 @@ a.nav-link:hover { color: var(--fg); }
   .mobile-nav .nav-link:nth-child(5) { --i: 4; }
   .mobile-nav .nav-link:nth-child(6) { --i: 5; }
   .mobile-nav .nav-link:nth-child(7) { --i: 6; }
+  .mobile-nav .nav-link:nth-child(8) { --i: 7; }
   .menu-open { overflow: hidden; }
   .menu-open .mobile-nav { visibility: visible; transform: translate3d(0,0,0); transition: transform 350ms cubic-bezier(.65,0,.35,1), visibility 0s; }
   .menu-open .mobile-nav .nav-link > span { opacity: 1; transform: translate3d(0,0,0); transition: transform 300ms cubic-bezier(.22,1,.36,1), opacity 260ms ease; transition-delay: calc(350ms + var(--i) * 35ms); }
@@ -275,6 +276,7 @@ a.nav-link:hover { color: var(--fg); }
  .reading-quote blockquote { max-width:29ch; }
  .reading-prose p { max-width:40ch; }
 }
+.primary-nav { gap:clamp(16px,2.2vw,28px); }
 </style></head>
 <body>
 <header class="site-header">
@@ -297,6 +299,7 @@ a.nav-link:hover { color: var(--fg); }
       <a class="nav-link" href="/app">Product</a>
       <span class="nav-link" aria-disabled="true">Solutions</span>
       <a class="nav-link" href="/">Resources</a>
+      <a class="nav-link" href="/docs">Docs</a>
       <a class="nav-link" href="/customers" aria-current="page">Customers</a>
       <a class="nav-link" href="/pricing">Pricing</a>
     </nav>
@@ -309,6 +312,7 @@ a.nav-link:hover { color: var(--fg); }
     <a class="nav-link" href="/app"><span>Product</span></a>
     <span class="nav-link" aria-disabled="true"><span>Solutions</span></span>
     <a class="nav-link" href="/"><span>Resources</span></a>
+    <a class="nav-link" href="/docs"><span>Docs</span></a>
     <a class="nav-link" href="/customers" aria-current="page"><span>Customers</span></a>
     <a class="nav-link" href="/pricing"><span>Pricing</span></a>
     <a class="nav-link login" href="/app"><span>Log in</span></a>
@@ -608,7 +612,7 @@ a.nav-link:hover { color: var(--fg); }
     </div>
     <div class="footer-row footer-middle">
       <div class="footer-prompt"><span>Ready to build?</span><a class="footer-link" href="/onboarding">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a></div>
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/app">Product</a><a href="/homepage#benefits">Benefits</a><a href="/homepage#workflow">Workflow</a><a href="/docs">Docs</a><a href="/customers">Customers</a><a href="/pricing">Pricing</a><a href="/">Releases</a></nav>
     </div>
     <div class="footer-row footer-bottom"><span class="footer-copyright">© 2026 Nodal</span><nav class="footer-legal" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
   </div>
