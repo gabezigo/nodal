@@ -182,7 +182,7 @@ a.nav-link:hover { color: var(--fg); }
 }
 
 /* Product workflow — connected progress and a single live workspace */
-.workflow { --workflow-step: clamp(300px, 52svh, 460px); border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
+.workflow { overflow-x: clip; --workflow-step: clamp(300px, 52svh, 460px); border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
 .workflow-inner { max-width: 1180px; margin: 0 auto; padding: 68px 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
 .workflow-copy { min-width: 0; }
 .workflow-heading { margin: 0 0 32px; max-width: 370px; color: var(--fg); font-size: clamp(32px, 3.5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.05em; }
