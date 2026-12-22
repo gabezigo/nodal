@@ -228,7 +228,7 @@ a.nav-link:hover { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .workflow-window.is-changing { transform: none; } }
 
 /* Customer stories */
-.customer-stories { border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); overflow: clip; }
+.customer-stories { position: relative; border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); overflow: clip; }
 .stories-inner { max-width: 1180px; margin: 0 auto; padding: 78px 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: center; }
 .stories-copy { min-width: 0; }
 .stories-heading { font-size: clamp(32px, 3.5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.05em; margin: 0; max-width: 390px; }
@@ -282,7 +282,7 @@ a.nav-link:hover { color: var(--fg); }
 .stories-inner { align-items: start; }
 .stories-copy { padding-top: 8px; display: flex; flex-direction: column; align-self: stretch; }
 .stories-subheading { margin: 18px 0 0; color: var(--muted); max-width: 320px; font-size: 15px; line-height: 1.65; letter-spacing: -.015em; }
-.stories-content { position: relative; min-width: 0; min-height: 365px; isolation: isolate; }
+.stories-content { position: static; min-width: 0; min-height: 365px; isolation: isolate; }
 .story-deck { position: relative; z-index: 1; width: min(100%, 440px); }
 .story-company { align-items: center; gap: 12px; margin-bottom: 17px; }
 .story-company .story-brand { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); }
@@ -291,19 +291,19 @@ a.nav-link:hover { color: var(--fg); }
 .story-metric { font-size: clamp(25px, 2.5vw, 34px); }
 .story-quote { font-size: 18px; }
 .stories-controls { position: relative; z-index: 1; margin-top: auto; padding-top: 32px; }
-.stories-visual { position: absolute; right: calc(-1 * max(148px, (100vw - 1180px)/2 + 155px)); bottom: -155px; width: clamp(440px, 49vw, 700px); min-height: 0; aspect-ratio: 300/250; pointer-events: none; z-index: 0; background: transparent; }
-.story-logo-art { color: #e8dcd4; width: 100%; aspect-ratio: 300/250; }
+.stories-visual { position: absolute; right: -38px; bottom: -28px; width: clamp(300px, 29vw, 460px); min-height: 0; aspect-ratio: 1; pointer-events: none; z-index: 0; background: transparent; }
+.story-logo-art { color: #e8dcd4; width: 100%; aspect-ratio: 1; }
 .story-logo-art svg { mask-image: none; }
 @media (max-width: 920px) {
   .stories-copy { padding-top: 0; }
   .stories-inner { gap: 30px; }
-  .stories-content { min-height: 0; padding: 24px; background: #211f1d; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
-  .stories-visual { inset: auto -48px -57px auto; width: min(65%, 360px); min-height: 0; }
+  .stories-content { position: relative; min-height: 0; padding: 24px; background: #211f1d; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .stories-visual { inset: auto -22px -18px auto; width: min(48%, 280px); min-height: 0; }
 }
 @media (max-width: 520px) {
   .stories-content { padding: 20px; }
   .story-quote { font-size: 16px; }
-  .stories-visual { width: min(68%, 280px); }
+  .stories-visual { width: min(55%, 220px); }
 }
 </style>
 </head>
@@ -660,18 +660,18 @@ a.nav-link:hover { color: var(--fg); }
         </div>
         <div class="stories-visual" aria-hidden="true">
           <div class="story-logo-art is-active" data-art="0">
-            <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="64 40 175 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="story-dots-upgrid" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)"><rect width="32" height="32" fill="black"/><path d="M2 30V20h8V10h10V2h10v28Z" fill="white"/><path d="M10 20h10v10M20 10h10" fill="none" stroke="black" stroke-width="2.4"/></g></mask>
-                <radialGradient id="story-fade-upgrid" cx="76%" cy="83%" r="74%"><stop offset="0%" stop-color="white"/><stop offset="55%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>
+                <radialGradient id="story-fade-upgrid" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
                 <mask id="story-fade-mask-upgrid" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#story-fade-upgrid)"/></mask>
               </defs>
               <g mask="url(#story-fade-mask-upgrid)"><rect width="300" height="250" fill="url(#story-dots-upgrid)" mask="url(#story-mark-upgrid)"/></g>
             </svg>
           </div>
           <div class="story-logo-art" data-art="1">
-            <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="52 34 199 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="story-dots-archer" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
@@ -684,14 +684,14 @@ a.nav-link:hover { color: var(--fg); }
                         </defs>
                         <path d="M 16 1 L 32 29 L 0 29 Z" fill="white" mask="url(#story-large-1-archer-mask)"/>
                     </g></mask>
-                <radialGradient id="story-fade-archer" cx="76%" cy="83%" r="74%"><stop offset="0%" stop-color="white"/><stop offset="55%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>
+                <radialGradient id="story-fade-archer" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
                 <mask id="story-fade-mask-archer" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#story-fade-archer)"/></mask>
               </defs>
               <g mask="url(#story-fade-mask-archer)"><rect width="300" height="250" fill="url(#story-dots-archer)" mask="url(#story-mark-archer)"/></g>
             </svg>
           </div>
           <div class="story-logo-art" data-art="2">
-            <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="70 61 162 132" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="story-dots-vellar" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
@@ -707,14 +707,14 @@ a.nav-link:hover { color: var(--fg); }
                             <path fill="white" d="M19.3255 9.1772C19.6989 9.76298 20.5555 9.76298 20.9289 9.1772L25.8499 1.45792C26.2525 0.826395 25.798 0 25.0482 0H15.2063C14.4564 0 14.002 0.826393 14.4045 1.45791L19.3255 9.1772Z"/>
                         </g>
                     </g></mask>
-                <radialGradient id="story-fade-vellar" cx="76%" cy="83%" r="74%"><stop offset="0%" stop-color="white"/><stop offset="55%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>
+                <radialGradient id="story-fade-vellar" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
                 <mask id="story-fade-mask-vellar" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#story-fade-vellar)"/></mask>
               </defs>
               <g mask="url(#story-fade-mask-vellar)"><rect width="300" height="250" fill="url(#story-dots-vellar)" mask="url(#story-mark-vellar)"/></g>
             </svg>
           </div>
           <div class="story-logo-art" data-art="3">
-            <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="64 40 175 175" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="story-dots-reframe" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="0.9" cy="0.9" r="0.9" fill="rgba(232,220,212,.34)"/></pattern>
                 <mask id="story-mark-reframe" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g transform="translate(52 28) scale(6.2)">
@@ -727,7 +727,7 @@ a.nav-link:hover { color: var(--fg); }
                         </defs>
                         <polygon points="2,30 30,30 2,2" fill="white" mask="url(#story-large-3-reframe-cut)"/>
                     </g></mask>
-                <radialGradient id="story-fade-reframe" cx="76%" cy="83%" r="74%"><stop offset="0%" stop-color="white"/><stop offset="55%" stop-color="white"/><stop offset="100%" stop-color="black"/></radialGradient>
+                <radialGradient id="story-fade-reframe" cx="75%" cy="75%" r="85%"><stop offset="0%" stop-color="white"/><stop offset="45%" stop-color="white"/><stop offset="100%" stop-color="#555"/></radialGradient>
                 <mask id="story-fade-mask-reframe" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="url(#story-fade-reframe)"/></mask>
               </defs>
               <g mask="url(#story-fade-mask-reframe)"><rect width="300" height="250" fill="url(#story-dots-reframe)" mask="url(#story-mark-reframe)"/></g>
