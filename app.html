@@ -98,6 +98,15 @@
     .workflow-preview #workspace-view { padding-bottom: 20px; }
     .workflow-preview [data-roadmap-item] { cursor: pointer; }
     .workflow-preview [data-roadmap-item]:hover { background: #e08a620c; }
+    /* Keep the month headers and timeline tracks on the exact same grid. */
+    .workflow-preview .roadmap-card { --roadmap-label-width: clamp(132px, 35%, 260px); }
+    .workflow-preview .roadmap-months { display: grid; grid-template-columns: var(--roadmap-label-width) repeat(3, minmax(0, 1fr)); }
+    .workflow-preview .roadmap-row { display: grid; grid-template-columns: var(--roadmap-label-width) minmax(0, 1fr); }
+    .workflow-preview .roadmap-months > div { min-width: 0; white-space: nowrap; }
+    @media (max-width: 480px) {
+      .workflow-preview .roadmap-months > div { padding-left: 6px; padding-right: 6px; }
+      .workflow-preview .roadmap-row > div:first-child { padding-left: 8px; padding-right: 8px; }
+    }
     @media (max-width: 767px) {
       .workflow-preview #workspace-view { padding: 12px; }
       .workflow-preview .docgrid { grid-template-columns: 1fr; }
@@ -1116,19 +1125,23 @@
     }
 
     function renderRoadmapsPage() {
-      const months = ['Month 1', 'Month 2', 'Month 3'];
+      const allMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const monthsFor = rm => {
+        const start = allMonths.indexOf(rm.quarter.slice(0,3));
+        return WORKFLOW_PREVIEW && start >= 0 ? Array.from({length:3}, (_,i) => allMonths[(start+i)%12]) : ['Month 1','Month 2','Month 3'];
+      };
       return roadmaps.map(rm => `
-        <section class="rounded-xl border border-[#f0e3de14] bg-[#1c1b19]/90 overflow-hidden">
+        <section class="roadmap-card rounded-xl border border-[#f0e3de14] bg-[#1c1b19]/90 overflow-hidden">
           <div class="px-4 py-3 border-b border-[#f0e3de12] bg-[#232221] flex items-center justify-between">
             <h3 class="text-[14px] font-semibold text-[#f7f3ef]">${rm.name}</h3>
             <span class="text-[12px] text-[#8d8682]">${rm.quarter}</span>
           </div>
-          <div class="grid grid-cols-[260px_repeat(3,1fr)] border-b border-[#f0e3de10] text-[11.5px] text-[#8d8682] bg-[#232221]/50">
+          <div class="roadmap-months grid grid-cols-[260px_repeat(3,1fr)] border-b border-[#f0e3de10] text-[11.5px] text-[#8d8682] bg-[#232221]/50">
             <div class="px-4 py-2 border-r border-[#f0e3de10]">Initiative</div>
-            ${months.map(m => `<div class="px-3 py-2 text-center border-r border-[#f0e3de08]">${m}</div>`).join('')}
+            ${monthsFor(rm).map(m => `<div class="px-3 py-2 text-center border-r border-[#f0e3de08]">${m}</div>`).join('')}
           </div>
           ${rm.items.map((item,index) => `
-            <div ${WORKFLOW_PREVIEW ? `data-roadmap-item="${rm.id}:${index}" role="button" tabindex="0" aria-label="View ${attr(item.title)}"` : ''} class="grid grid-cols-[260px_1fr] items-center border-b border-[#f0e3de0c]">
+            <div ${WORKFLOW_PREVIEW ? `data-roadmap-item="${rm.id}:${index}" role="button" tabindex="0" aria-label="View ${attr(item.title)}"` : ''} class="roadmap-row grid grid-cols-[260px_1fr] items-center border-b border-[#f0e3de0c]">
               <div class="px-4 py-3 border-r border-[#f0e3de10] flex items-center gap-2.5 min-w-0">
                 ${statusIcon(item.status, 14)}
                 <span class="text-[13px] text-[#d9d0ca] truncate">${esc(item.title)}</span>
