@@ -140,6 +140,35 @@ a.nav-link:hover { color: var(--fg); }
   .trust-brand .trust-mark { width: 25px; height: 25px; }
   .trust-brand .trust-wordmark { height: 30px; }
 }
+
+/* Benefits */
+.benefits { border-top: 1px solid var(--line); background: linear-gradient(90deg, var(--bg) 0 calc(50% - 120px), #211f1d calc(50% - 120px) 100%); }
+.benefits-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); align-items: start; }
+.benefits-intro { padding: 76px 0; position: sticky; top: 0; }
+.benefits-intro h2 { margin: 0; max-width: 380px; color: var(--fg); font-size: clamp(32px, 3.5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.05em; text-wrap: balance; }
+.benefits-list { list-style: none; margin: 0; padding: 18px 0; }
+.benefit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 16px; min-height: 248px; padding: 14px 0; }
+.benefit + .benefit { border-top: 1px solid var(--line); }
+.benefit h3 { margin: 0; color: var(--fg); font-size: 22px; font-weight: 550; letter-spacing: -.04em; line-height: 1.25; }
+.benefit p { max-width: 290px; margin: 12px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; letter-spacing: -.01em; }
+.benefit-motif { display: block; width: 100%; max-width: 300px; aspect-ratio: 6/5; color: var(--accent); pointer-events: none; }
+@media (min-width: 921px) and (max-width: 1199px) {
+  .benefits-inner { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); }
+  .benefit { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); min-height: 216px; }
+}
+@media (max-width: 920px) {
+  .benefits { background: var(--bg); }
+  .benefits-inner { display: block; padding: 0 24px; }
+  .benefits-intro { position: static; padding: 48px 0 16px; }
+  .benefits-list { padding: 0 0 32px; }
+  .benefit { min-height: 216px; }
+}
+@media (max-width: 520px) {
+  .benefits-inner { padding: 0 20px; }
+  .benefit { grid-template-columns: minmax(0, 1fr) 42%; gap: 12px; min-height: 172px; }
+  .benefit h3 { font-size: 20px; }
+  .benefit p { font-size: 14px; margin-top: 8px; }
+}
 </style>
 </head>
 <body>
@@ -277,6 +306,37 @@ a.nav-link:hover { color: var(--fg); }
           <svg viewBox="0 0 85 36" width="85" height="36" class="trust-wordmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                     <text x="0" y="26" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.02em" fill="currentColor">Fourm</text>
                 </svg>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="benefits" aria-labelledby="benefits-title">
+    <div class="benefits-inner">
+      <div class="benefits-intro">
+        <h2 id="benefits-title">Less friction.<br>Better software.</h2>
+      </div>
+      <ul class="benefits-list">
+        <li class="benefit">
+          <div>
+            <h3>Spend more time building.</h3>
+            <p>Spend less time switching between tools and chasing updates, and more time solving problems.</p>
+          </div>
+          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="benefit-focus-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern><mask id="benefit-focus-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><rect x="23" y="64" width="49" height="35" rx="2" fill="#777"/><rect x="44" y="137" width="35" height="49" rx="2" fill="#999"/><rect x="86" y="45" width="28" height="28" rx="2" fill="#666"/><rect x="86" y="108" width="42" height="35" rx="2" fill="#aaa"/><rect x="100" y="171" width="21" height="21" fill="#666"/><path d="M72 80h22l61 28v11L94 94H72zM79 158h22l54-25v12l-54 27H79z" fill="#666"/><rect x="156" y="57" width="119" height="133" rx="3" fill="white"/><path d="M156 99h119M156 148h119M198 57v133M240 57v133" stroke="black" stroke-width="3.8"/></mask></defs><rect width="300" height="250" fill="url(#benefit-focus-dots)" mask="url(#benefit-focus-cut)"/></svg>
+        </li>
+        <li class="benefit">
+          <div>
+            <h3>Keep everyone aligned.</h3>
+            <p>Give your team clarity on what matters, who’s doing what and what needs to happen next.</p>
+          </div>
+          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="benefit-alignment-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern><mask id="benefit-alignment-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><g stroke="#969696" stroke-width="16" stroke-linecap="round"><path d="M150 125 72 67M150 125l78-58M150 125 72 183M150 125l78 58"/></g><g fill="white"><circle cx="72" cy="67" r="30"/><circle cx="228" cy="67" r="30"/><circle cx="72" cy="183" r="30"/><circle cx="228" cy="183" r="30"/><path d="M150 85l35 20v40l-35 20-35-20v-40z"/></g><g fill="black"><circle cx="72" cy="67" r="16"/><circle cx="228" cy="67" r="16"/><circle cx="72" cy="183" r="16"/><circle cx="228" cy="183" r="16"/><path d="M150 102l20 12v22l-20 12-20-12v-22z"/></g><circle cx="150" cy="125" r="8" fill="white"/></mask></defs><rect width="300" height="250" fill="url(#benefit-alignment-dots)" mask="url(#benefit-alignment-cut)"/></svg>
+        </li>
+        <li class="benefit">
+          <div>
+            <h3>Deploy faster.</h3>
+            <p>Move from idea to release with fewer handoffs, delays and distractions along the way.</p>
+          </div>
+          <svg class="benefit-motif" viewBox="0 0 300 250" aria-hidden="true"><defs><pattern id="benefit-deploy-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.55" fill="currentColor"/></pattern><mask id="benefit-deploy-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="250"><rect width="300" height="250" fill="black"/><path d="M24 72h37l73 53-73 53H24l73-53z" fill="#666"/><path d="M87 58h41l88 67-88 67H87l88-67z" fill="#aaa"/><path d="M153 42h45l100 83-100 83h-45l100-83z" fill="white"/></mask></defs><rect width="300" height="250" fill="url(#benefit-deploy-dots)" mask="url(#benefit-deploy-cut)"/></svg>
         </li>
       </ul>
     </div>
