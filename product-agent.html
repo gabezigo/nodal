@@ -142,60 +142,162 @@ a.nav-link:hover { color: var(--fg); }
 
 
 
-/* Full-bleed product compositions. No card shell or extra navigation. */
-.product-section{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 calc(50% - 120px),#211f1d calc(50% - 120px) 100%)}
-.product-inner{max-width:1180px;margin:auto;padding:clamp(90px,9vw,148px) 24px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.product-copy{min-width:0;position:relative;z-index:1}
-.product-eyebrow{display:block;font-size:14px;color:var(--accent);font-weight:500;letter-spacing:-.015em;margin:0 0 19px}
-.product-copy h1,.feature-copy h2{font-weight:600;letter-spacing:-.052em;line-height:1.1;text-wrap:balance;margin:0;color:var(--fg)}
-.product-copy h1{font-size:clamp(38px,4.1vw,54px);max-width:16ch}
-.product-copy p,.feature-copy p{font-size:16px;line-height:1.67;color:var(--muted);max-width:38ch;text-wrap:balance;margin:22px 0 0}
-.product-frame{position:relative;margin:0;min-width:0}
-.product-hero .product-frame{width:calc(100% + clamp(32px,8vw,160px));margin-right:calc(-1 * clamp(32px,8vw,160px))}
-.product-window{position:relative;isolation:isolate;overflow:hidden;padding:20px 24px 30px;background:transparent;mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 87%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 83%,transparent 100%);mask-composite:intersect}
-.product-window iframe{display:block;width:100%;height:var(--frame-height);border:0;background:#232221}
-.product-hero .product-window{padding:25px 26px 42px;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 83%,transparent 100%)}
-.product-hero .product-window::before,.feature-window::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 52% 46%,#e08a620b,transparent 72%);z-index:-1}
-.feature-spread{border-top:1px solid var(--line);overflow:hidden;background:linear-gradient(90deg,var(--bg) 0 53%,#211f1d 53% 100%)}
-.feature-spread-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.feature-piece{min-width:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(66px,7vw,108px) clamp(22px,4vw,60px) clamp(68px,7vw,105px) 24px}
-.feature-piece+.feature-piece{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,60px);padding-right:24px;padding-top:clamp(84px,9vw,142px)}
-.feature-copy{min-width:0;margin-bottom:32px}
-.feature-copy .product-eyebrow{margin-bottom:15px}
-.feature-copy h2{font-size:clamp(28px,3.2vw,40px);max-width:22ch}
-.feature-copy p{margin-top:16px;max-width:38ch}
-.feature-piece .product-frame{margin:auto -16px 0;min-width:0}
-.feature-piece .product-window{padding:14px 18px 34px;mask-image:linear-gradient(to right,transparent 0%,#000 6%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 7%,#000 79%,transparent 100%)}
-.feature-spread.single .feature-spread-inner{display:block}
-.feature-spread.single .feature-piece{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(35px,6vw,95px);padding:clamp(72px,8vw,120px) 24px}
-.feature-spread.single .feature-copy{grid-column:2;grid-row:1;margin:0}
-.feature-spread.single .product-frame{grid-column:1;grid-row:1;margin:0 -18px 0 0}
+
+/* Product features: static UI compositions, with no embedded workspace. */
+.product-section{background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
+.product-inner{max-width:1180px;margin:auto;padding:clamp(72px,7.5vw,112px) 24px;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);column-gap:clamp(40px,6vw,88px);align-items:center}
+.product-hero .product-inner{padding-block:clamp(88px,9vw,136px)}
+.product-copy{min-width:0}
+.product-eyebrow{display:block;color:var(--accent);font-size:14px;font-weight:500;letter-spacing:-.015em;margin:0 0 17px}
+.product-copy h1,.product-copy h2{margin:0;line-height:1.12;font-weight:600;letter-spacing:-.05em;text-wrap:balance}
+.product-copy h1{font-size:clamp(37px,4vw,54px);max-width:16ch}
+.product-copy h2{font-size:clamp(28px,3vw,40px);max-width:19ch}
+.product-copy p{color:var(--muted);font-size:16px;line-height:1.68;max-width:37ch;margin:21px 0 0;text-wrap:balance}
+.product-visual{margin:0;min-width:0;width:100%;display:flex;justify-content:center}
+.visual-art{width:100%;min-width:0;position:relative;overflow:hidden;pointer-events:none;user-select:none;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 5%,#000 91%,transparent 100%);mask-composite:intersect;padding:8px 7px 14px}
+.visual-art:has(>.v-narrow){max-width:480px}
+.visual-art *{box-sizing:border-box;min-width:0}
+.visual-art svg{flex:none;vertical-align:middle}
+.visual-art strong,.visual-art b{font-weight:550}
+.v-panel{border:1px solid #f0e3de1c;border-top-color:#f0e3de31;border-left-color:#f0e3de28;border-radius:12px;background:#232221;color:#d9d0ca;font-size:13px;line-height:1.45;overflow:hidden;text-align:left}
+.v-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 19px;border-bottom:1px solid #f0e3de13;background:#242322}
+.v-header strong{display:flex;align-items:center;gap:8px;font-size:14px;color:#f7f3ef;flex-wrap:wrap;line-height:1.4}
+.v-muted,.v-time,.v-id{color:#a59d96;font-size:11.5px}
+.v-time{white-space:nowrap;text-align:right}
+.v-id{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,monospace}
+.v-avatar{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;border:1px solid #f0e3de22;overflow:hidden;background:#302c29;color:#c8bdb5;font-size:11px;vertical-align:middle}
+.v-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.v-avatar.v-agent{color:var(--accent);background:#352a25}
+.v-tag,.v-issue-chip,.v-status{display:inline-flex;align-items:center;gap:6px;line-height:1.3;white-space:nowrap;vertical-align:middle}
+.v-tag,.v-issue-chip{border:1px solid #f0e3de1c;border-radius:5px;background:#2a2927;padding:3px 7px;font-size:11px}
+.v-tag i{width:6px;height:6px;border-radius:50%;background:var(--tag);flex:none}
+.v-issue-chip{color:#e5dcd6;font-size:11.5px}
+.v-issue-row{display:grid;grid-template-columns:16px 61px minmax(0,1fr) auto 25px;align-items:center;gap:9px;padding:11px 17px;border-bottom:1px solid #f0e3de0e}
+.v-issue-row:last-child{border-bottom:0}
+.v-issue-title{font-size:12.5px;line-height:1.4;text-wrap:pretty}
+.v-filter{display:flex;gap:7px;flex-wrap:wrap;padding:0 7px 9px}
+.v-filter span{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid #f0e3de20;border-radius:6px;font-size:11px;color:#b9b0a9;background:#252422}
+.v-filter svg{width:11px;height:11px}
+.v-list-stack{display:grid;gap:7px}
+.v-list-stack .v-header{padding-block:9px}
+.v-list-stack .v-header strong{font-size:12px}
+.v-list-stack .v-issue-row{padding-block:8px}
+.v-badge{font-size:10px;line-height:1.4;font-weight:500;padding:3px 7px;border:1px solid #f0e3de26;border-radius:30px;color:#b9afa8}
+.v-badge.active{color:var(--accent);background:#e08a6215;border-color:#e08a6240}
+.v-badge.completed{color:#35c996;background:#00bd7d15;border-color:#00bd7d30}
+.v-progress{padding:14px 19px;color:#aaa19b;font-size:11px;border-bottom:1px solid #f0e3de13}
+.v-track{margin-top:7px;height:5px;border-radius:6px;background:#35312f;overflow:hidden}
+.v-track i{display:block;height:100%;border-radius:6px;background:var(--progress)}
+.v-timeline-head,.v-timeline-row{display:grid;grid-template-columns:39% minmax(0,1fr);align-items:stretch;border-bottom:1px solid #f0e3de13}
+.v-timeline-head>span{color:#aaa19b;font-size:11px;padding:12px 15px}
+.v-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid #f0e3de12}
+.v-months.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.v-months span{font-size:10.5px;color:#aaa19b;text-align:center;padding:12px 2px;border-right:1px solid #f0e3de12;white-space:nowrap}
+.v-timeline-label{padding:15px 12px 15px 15px;display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.35}
+.v-timeline-track{position:relative;display:flex;align-items:center;min-height:60px;background:repeating-linear-gradient(to right,#f0e3de12 0 1px,transparent 1px calc(100% / 3))}
+.v-timeline-track.six{background:repeating-linear-gradient(to right,#f0e3de12 0 1px,transparent 1px calc(100% / 6))}
+.v-timeline-track.six::after{content:"";position:absolute;inset:0 auto 0 16.666%;border-left:1px solid #e08a6260;pointer-events:none}
+.v-bar{position:absolute;left:var(--start);width:var(--width);min-width:34px;padding:4px 5px;border:1px solid #e08a6255;border-radius:6px;display:flex;align-items:center;gap:5px;background:#e08a6219;color:#e7dcd4;font-size:10px;white-space:nowrap;overflow:hidden}
+.v-bar .v-avatar{height:17px;width:17px;flex-basis:17px}
+.v-bar.in_progress{background:#ffc84d13;border-color:#ffc84d40}
+.v-bar.in_review{background:#00bd7d13;border-color:#00bd7d3c}
+.v-bar.backlog{background:#4db8ff13;border-color:#4db8ff35}
+.v-bar.todo{background:#f0e3de0b;border-color:#e08a6245}
+.v-owner-body,.v-detail,.v-doc{padding:21px}
+.v-property{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #f0e3de12}
+.v-property:last-child{border-bottom:0}
+.v-property>span:first-child{color:#aaa19b;font-size:12px;flex:none}
+.v-property>span:last-child{display:inline-flex;align-items:center;gap:7px;text-align:right;flex-wrap:wrap;justify-content:flex-end}
+.v-feed{padding:9px 19px}
+.v-event{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid #f0e3de0e}
+.v-event:last-child{border-bottom:0}
+.v-event-icon{width:25px;height:25px;border:1px solid #f0e3de1b;background:#2a2927;display:grid;place-items:center;border-radius:50%}
+.v-event-text{font-size:12.5px;line-height:1.65}
+.v-event-text .v-status{font-size:11.5px}
+.v-note{border-left:1px solid #f0e3de25;padding-left:10px;margin-top:7px;color:#b9b0a9;font-size:12px;line-height:1.5}
+.v-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.v-board-col{min-width:0}
+.v-col-head{display:flex;align-items:center;gap:5px;color:#ded6cf;padding:9px 1px;font-size:11px;white-space:nowrap}
+.v-col-head small{color:#a59d96;font-size:10px;margin-left:auto}
+.v-ticket{background:#232221;border:1px solid #f0e3de1b;border-radius:8px;padding:10px;margin-bottom:8px;min-height:128px;display:flex;flex-direction:column;gap:8px}
+.v-ticket-top,.v-ticket-bottom{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.v-ticket-bottom{margin-top:auto}
+.v-ticket strong{font-size:12px;line-height:1.45;color:#ded4cc}
+.v-ticket .v-tag{font-size:10px;padding:3px 4px}
+.v-ticket .v-avatar{width:20px;height:20px;flex-basis:20px}
+.v-detail h3,.v-doc h3{margin:0 0 12px;color:#f7f3ef;font-size:19px;font-weight:600;letter-spacing:-.035em;line-height:1.35;text-wrap:balance}
+.v-detail p,.v-doc p{color:#bcb3ac;font-size:13px;line-height:1.7;margin:0 0 13px}
+.v-activity-title{font-size:12px;font-weight:550;color:#d9d0ca;margin:16px 0 8px}
+.v-doc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 23px}
+.v-doc-actions span{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #f0e3de1b;background:#2a2927;border-radius:5px;font-size:11px;color:#c4b9b0}
+.v-doc-actions span:last-child{color:var(--accent);border-color:#e08a6250}
+.v-chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.v-search{margin:13px 17px 10px;border:1px solid #f0e3de1c;border-radius:6px;background:#2a2927;display:flex;align-items:center;gap:9px;padding:9px 12px;color:#aaa19b;font-size:12px}
+.v-doc-list{display:flex;align-items:center;gap:10px;padding:10px 17px;color:#bdb1a8;border-bottom:1px solid #f0e3de0d}
+.v-doc-list>div,.v-link-row>div{flex:1;min-width:0}
+.v-doc-list strong,.v-link-row strong{display:block;color:#e5dcd5;font-size:12px}
+.v-doc-list small,.v-link-row small{display:block;color:#a59d96;font-size:11px;margin-top:3px}
+.v-doc-list.selected,.v-channel.selected{background:#e08a620f;color:var(--accent);border-left:2px solid var(--accent)}
+.v-link-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #f0e3de13}
+.v-link-row:last-child{border-bottom:0}
+.v-messages{padding:10px 19px}
+.v-message{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0}
+.v-message-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.v-message-head b{color:#f7f3ef;font-size:12.5px}
+.v-message-head>span:not(.v-agent-label){color:#a59d96;font-size:10px}
+.v-agent-label{font-size:9px;background:#e08a6219;color:var(--accent);border-radius:3px;padding:2px 5px}
+.v-message p{margin:6px 0 0;font-size:13px;color:#d9d0ca;line-height:1.6}
+.v-composer{border-top:1px solid #f0e3de13;display:flex;align-items:center;gap:9px;padding:12px 17px}
+.v-composer>span:first-child,.v-input{padding:10px 11px;flex:1;border-radius:6px;color:#a59d96;border:1px solid #f0e3de22;background:#2a2927;font-size:12px}
+.v-send{display:grid;place-items:center;width:35px;height:35px;border-radius:6px;background:#dc8b68;color:#241811}
+.v-channel{display:flex;align-items:center;gap:9px;padding:10px 19px;font-size:13px;border-bottom:1px solid #f0e3de0d}
+.v-channel>b{margin-left:auto;color:var(--accent);background:#e08a621c;border-radius:4px;padding:2px 6px;font-size:10px}
+.v-channel-heading{padding-inline:19px}
+.v-online{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:auto}
 @media(max-width:920px){
-.product-section,.feature-spread{background:var(--bg)}
-.product-inner{grid-template-columns:1fr;padding:76px 24px 58px;gap:35px}
+.product-inner{grid-template-columns:1fr;gap:36px;padding:76px 24px 62px}
+.product-hero .product-inner{padding:81px 24px 64px}
 .product-copy h1{max-width:19ch}
-.product-copy p,.feature-copy p{max-width:43ch}
-.product-hero .product-frame{width:calc(100% + 28px);margin-inline:-14px}
-.product-hero .product-window{padding:12px 12px 26px}
-.feature-spread-inner{grid-template-columns:1fr}
-.feature-piece,.feature-piece+.feature-piece{padding:66px 24px 58px;border-left:0}
-.feature-piece+.feature-piece{border-top:1px solid var(--line)}
-.feature-copy{margin-bottom:23px}
-.feature-piece .product-frame{margin:0 -12px}
-.feature-spread.single .feature-piece{display:flex;padding:66px 24px 58px;gap:25px}
-.feature-spread.single .feature-copy{margin:0}
-.feature-spread.single .product-frame{margin:0 -12px;order:1}
+.product-copy p{max-width:43ch}
+.product-visual{max-width:760px;justify-self:center}
 }
 @media(max-width:520px){
-.product-inner{padding:62px 20px 44px;gap:26px}
-.product-copy h1{font-size:37px;max-width:18ch}
-.product-copy p,.feature-copy p{font-size:15px;max-width:36ch;margin-top:15px}
-.product-eyebrow{margin-bottom:14px}
-.product-hero .product-frame{width:calc(100% + 18px);margin-inline:-9px}
-.product-window iframe{height:clamp(300px,var(--frame-height),430px)}
-.product-window,.product-hero .product-window,.feature-piece .product-window{padding:5px 6px 22px;mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 5%,#000 86%,transparent 100%)}
-.feature-piece,.feature-piece+.feature-piece,.feature-spread.single .feature-piece{padding:56px 20px 42px}
-.feature-copy h2{font-size:29px}
+.product-inner,.product-hero .product-inner{padding:60px 20px 46px;gap:27px}
+.product-copy h1{font-size:36px;max-width:18ch}
+.product-copy h2{font-size:29px}
+.product-copy p{font-size:15px;margin-top:16px;max-width:36ch}
+.product-visual{width:calc(100% + 14px);margin-inline:-7px}
+.visual-art{padding:4px 5px 8px;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 94%,transparent)}
+.v-header{padding:12px;gap:6px}
+.v-header strong{font-size:12px}
+.v-muted,.v-time{font-size:10px}
+.v-issue-row{grid-template-columns:14px 53px minmax(0,1fr) 22px;gap:6px;padding:9px 10px}
+.v-issue-row .v-tag{display:none}
+.v-issue-title{font-size:11px}
+.v-id{font-size:10px}
+.v-avatar{width:22px;height:22px;flex-basis:22px}
+.v-progress{padding:10px 12px}
+.v-timeline-head,.v-timeline-row{grid-template-columns:43% minmax(0,1fr)}
+.v-timeline-label{font-size:10px;padding:10px 6px 10px 10px;gap:4px}
+.v-timeline-label svg{width:12px;height:12px}
+.v-months span{font-size:9px}
+.v-timeline-track{min-height:52px}
+.v-bar{padding:3px;min-width:28px;font-size:9px;gap:2px}
+.v-bar .v-avatar{width:13px;height:13px;flex-basis:13px}
+.v-bar span:not(.v-avatar){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.v-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v-ticket{min-height:110px}
+.v-owner-body,.v-detail,.v-doc{padding:15px}
+.v-event{grid-template-columns:22px minmax(0,1fr);gap:8px;padding:10px 0}
+.v-event .v-time{grid-column:2;text-align:left;margin-top:-5px}
+.v-event-text{font-size:12px}
+.v-feed,.v-messages{padding:7px 12px}
+.v-doc-list{padding:10px 12px}
+.v-link-row{gap:6px;flex-wrap:wrap}
+.v-link-row>div{min-width:110px}
+.v-message p{font-size:12px}
+.v-message{gap:8px;padding:10px 0}
+.v-doc h3,.v-detail h3{font-size:17px}
 }
 </style></head><body><header class="site-header">
   <div class="header-inner">
@@ -236,7 +338,7 @@ a.nav-link:hover { color: var(--fg); }
     <a class="nav-link login" href="/app"><span>Log in</span></a>
     <a class="nav-link" href="/onboarding"><span>Get started</span></a>
   </nav>
-</header><main><section class="product-section product-hero" aria-labelledby="product-title"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Nodal agent</span><h1 id="product-title">Get a straight answer without digging.</h1><p>Ask Nodal about an issue and get its status, owner and due date without searching through your workspace.</p></div><figure class="product-frame"><div class="product-window" style="--frame-height:385px"><iframe loading="eager" title="Nodal agent – Issue lookup" src="/app?showcase=1&amp;feature=agent-lookup#preview"></iframe></div></figure></div></section><section class="feature-spread single" aria-label="More Nodal agent features"><div class="feature-spread-inner"><article class="feature-piece" aria-labelledby="feature-1-title"><div class="feature-copy"><span class="product-eyebrow">Issue links</span><h2 id="feature-1-title">Go from the answer to the actual work.</h2><p>Open the issue referenced in Nodal’s reply to see its full details, recent activity and discussion.</p></div><figure class="product-frame"><div class="product-window" style="--frame-height:420px"><iframe loading="lazy" title="Nodal agent – Issue links" src="/app?showcase=1&amp;feature=agent-context#preview"></iframe></div></figure></article></div></section></main><footer class="site-footer">
+</header><main><section class="product-section product-hero" aria-labelledby="product-title-0"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Nodal agent</span><h1 id="product-title-0">Get a straight answer without digging.</h1><p>Ask Nodal about an issue and get its status, owner and due date without searching through your workspace.</p></div><figure class="product-visual" aria-label="Nodal agent"><div class="visual-art" role="img" aria-label="Nodal agent: Get a straight answer without digging."><div class="v-panel v-chat-panel"><div class="v-header"><strong>Nodal</strong><span class="v-muted">Nodal agent</span></div><div class="v-messages"><div class="v-message"><span class="v-avatar "><img src="https://i.pravatar.cc/80?img=12" alt="" loading="lazy" width="26" height="26"></span><div><div class="v-message-head"><b>David Park</b><span>10:04 AM</span></div><p>Who owns <span class="v-issue-chip"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffc84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102ZM12 6.1584L16.2571 8.6476C16.7172 8.9166 17 9.4095 17 9.9425V14.0575C17 14.5905 16.7172 15.0834 16.2571 15.3524L12 17.8416V6.1584Z" /></svg>NOD-139</span>, and when is it due?</p></div></div><div class="v-message"><span class="v-avatar v-agent"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 16.4C2.9 14.9 2 13 2 11C2 6.6 6.5 3 12 3S22 6.6 22 11S17.5 19 12 19C11.2 19 10.4 18.9 9.6 18.8L5 21L4.6 16.4ZM11 8.6L11.5 11.6M15 8L15.4 11"/></svg></span><div><div class="v-message-head"><b>Nodal</b><span class="v-agent-label">AGENT</span><span>10:04 AM</span></div><p><span class="v-issue-chip"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffc84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102ZM12 6.1584L16.2571 8.6476C16.7172 8.9166 17 9.4095 17 9.9425V14.0575C17 14.5905 16.7172 15.0834 16.2571 15.3524L12 17.8416V6.1584Z" /></svg>NOD-139</span> is in progress, assigned to Marcus Reid, due Dec 23.</p></div></div></div><div class="v-composer"><span>Message Nodal</span><span class="v-send"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.7 7.7L22 2L16.3 21.3L9.9 14.9L2.7 7.7ZM9.6 14.4L22 2"/></svg></span></div></div></div></figure></div></section><section class="product-section" aria-labelledby="product-title-1"><div class="product-inner"><div class="product-copy"><span class="product-eyebrow">Issue links</span><h2 id="product-title-1">Go from the answer to the actual work.</h2><p>Open the issue referenced in Nodal’s reply to see its details, assignee, recent activity and discussion.</p></div><figure class="product-visual" aria-label="Issue links"><div class="visual-art" role="img" aria-label="Issue links: Go from the answer to the actual work."><div class="v-panel v-narrow v-detail-panel"><div class="v-header"><strong><span class="v-id">NOD-139</span></strong><span class="v-muted"><span class="v-tag"><i style="--tag:#4db8ff"></i>Feature</span></span></div><div class="v-detail"><h3>Link pull requests to issues automatically</h3><p>Parse NOD-XXX tokens in GitHub PR titles and branch names to link PRs and update status on merge.</p><div class="v-properties"><div class="v-property"><span>Status</span><span class="v-status"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffc84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102ZM12 6.1584L16.2571 8.6476C16.7172 8.9166 17 9.4095 17 9.9425V14.0575C17 14.5905 16.7172 15.0834 16.2571 15.3524L12 17.8416V6.1584Z" /></svg>In progress</span></div><div class="v-property"><span>Priority</span><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#ffc84d" stroke-width="1.7" stroke-linecap="round"><path d="M4 14v-3 M9 14V7"/></svg>Medium</span></div><div class="v-property"><span>Assignee</span><span><span class="v-avatar "><img src="https://i.pravatar.cc/80?img=68" alt="" loading="lazy" width="26" height="26"></span>Marcus Reid</span></div><div class="v-property"><span>Estimate</span><span>5 pt</span></div></div><div class="v-activity-title">Activity</div><div class="v-event"><span class="v-avatar "><img src="https://i.pravatar.cc/80?img=68" alt="" loading="lazy" width="26" height="26"></span><div><span class="v-event-text"><b>Marcus Reid</b> created the issue</span></div><span class="v-time">3d ago</span></div><div class="v-event"><span class="v-event-icon"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffc84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102ZM12 6.1584L16.2571 8.6476C16.7172 8.9166 17 9.4095 17 9.9425V14.0575C17 14.5905 16.7172 15.0834 16.2571 15.3524L12 17.8416V6.1584Z" /></svg></span><div><span class="v-event-text"><b>Marcus Reid</b> moved this from <span class="v-status"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f7f3ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102Z" /></svg>Ready</span> to <span class="v-status"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffc84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4857 2.4102C10.9452 2.1416 11.4678 2 12 2C12.5322 2 13.0548 2.1416 13.5143 2.4102L19.5143 5.9185C20.4344 6.4565 21 7.4424 21 8.5083V15.4917C21 16.5576 20.4344 17.5435 19.5143 18.0815L13.5143 21.5898C13.0548 21.8584 12.5322 22 12 22C11.4678 22 10.9452 21.8584 10.4857 21.5898L4.4857 18.0815C3.5656 17.5435 3 16.5576 3 15.4917V8.5083C3 7.4424 3.5656 6.4565 4.4857 5.9185L10.4857 2.4102ZM12 6.1584L16.2571 8.6476C16.7172 8.9166 17 9.4095 17 9.9425V14.0575C17 14.5905 16.7172 15.0834 16.2571 15.3524L12 17.8416V6.1584Z" /></svg>In progress</span></span></div><span class="v-time">now</span></div></div></div></div></figure></div></section></main><footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-row">
       <div class="footer-brandline"><a class="brand" href="/homepage" aria-label="Nodal home">
