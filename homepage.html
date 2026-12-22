@@ -309,28 +309,28 @@ a.nav-link:hover { color: var(--fg); }
 /* Homepage pricing */
 .pricing { border-top: 1px solid var(--line); scroll-margin-top: 64px; }
 .pricing-inner { max-width:1180px; margin:0 auto; padding:76px 24px 72px; }
-.pricing-intro { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:clamp(36px,5vw,76px); align-items:end; margin-bottom:39px; }
+.pricing-intro { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:clamp(36px,5vw,76px); align-items:end; margin-bottom:27px; }
 .pricing-heading { font-size:clamp(32px,3.5vw,48px); font-weight:600; line-height:1.12; letter-spacing:-.05em; margin:0; max-width:410px; }
 .pricing-sub { color:var(--muted); font-size:15px; line-height:1.65; margin:17px 0 0; max-width:340px; }
-.billing-control { display:flex; gap:10px; align-items:center; justify-self:end; margin-bottom:3px; color:var(--muted); font-size:13px; }
+.billing-control { display:flex; gap:10px; align-items:center; justify-self:end; margin-bottom:0; color:var(--muted); font-size:13px; }
 .billing-control label { cursor:pointer; }
 .billing-control label.active { color:var(--fg); }
 .billing-switch { display:inline-flex; position:relative; cursor:pointer; align-items:center; width:34px; height:20px; flex:none; border:1px solid #ffffff20; border-radius:999px; background:#302d2a; transition:background .18s,border-color .18s; }
 .billing-switch input { position:absolute; margin:0; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-.billing-switch:focus-within { outline:2px solid var(--accent); outline-offset:4px; }
+.billing-switch:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:4px; }
 .billing-knob { width:14px; height:14px; margin-left:2px; background:#a8a19c; border-radius:50%; pointer-events:none; transition:transform .2s ease,background .2s; }
 .billing-switch:has(input:checked) { background:#e08a6255; border-color:#e08a6280; }
 .billing-switch input:checked + .billing-knob { transform:translateX(14px); background:var(--accent); }
 .pricing-plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); background:#211f1d; }
-.pricing-plan { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:29px clamp(19px,3vw,38px) 31px; }
+.pricing-plan { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:30px clamp(21px,3vw,38px) 34px; }
 .pricing-plan + .pricing-plan { border-left:1px solid var(--line); }
-.plan-name { font-size:21px; line-height:1.25; font-weight:550; letter-spacing:-.035em; margin:0; }
-.plan-description { min-height:68px; margin:12px 0 24px; color:var(--muted); font-size:14px; line-height:1.6; max-width:245px; }
+.plan-name { font-size:17px; line-height:1.35; font-weight:550; letter-spacing:-.02em; margin:0 0 24px; }
+.plan-description { min-height:68px; margin:0 0 25px; color:var(--muted); font-size:14px; line-height:1.65; max-width:260px; }
 .plan-price { display:flex; align-items:baseline; gap:7px; margin:0; white-space:nowrap; }
-.plan-price strong { font-size:clamp(40px,4.6vw,57px); font-weight:550; line-height:1; letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
+.plan-price strong { font-size:clamp(45px,5vw,64px); font-weight:550; line-height:1; letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
 .plan-price span { font-size:12px; color:var(--muted); }
-.plan-billing { font-size:12px; color:var(--muted); margin:10px 0 26px; min-height:18px; line-height:1.5; }
-.plan-action { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; width:100%; padding:0 13px; border:1px solid #f0e3de26; border-radius:7px; font-size:14px; font-weight:500; background:#272522; margin-top:auto; transition:border-color .18s,background .18s; }
+.plan-billing { font-size:12px; color:var(--muted); margin:10px 0 21px; min-height:18px; line-height:1.5; }
+.plan-action { display:inline-flex; align-items:center; justify-content:space-between; gap:13px; min-height:36px; width:max-content; padding:0 12px; border:1px solid #f0e3de26; border-radius:7px; font-size:14px; font-weight:500; background:#272522; margin-top:auto; transition:border-color .18s,background .18s; }
 .plan-action:not(.cta):hover { background:#302c28; border-color:#f0e3de4d; }
 .plan-action.cta { border-color:#f2ae8e; background:linear-gradient(180deg,#ec9d78,#d88460); }
 .plan-action svg,.pricing-link svg { width:16px; height:16px; flex:none; }
@@ -786,23 +786,23 @@ a.nav-link:hover { color: var(--fg); }
       <div class="pricing-plans">
         <article class="pricing-plan" data-plan="free" data-monthly="0" data-annual="0">
           <h3 class="plan-name">Free</h3>
-          <p class="plan-description">For small software teams of up to 5 people.</p>
           <p class="plan-price"><strong>$0</strong></p>
           <p class="plan-billing">Free for up to 5 users</p>
+          <p class="plan-description">For small software teams of up to 5 people.</p>
           <a class="plan-action" href="/onboarding?plan=free">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
         </article>
         <article class="pricing-plan" data-plan="standard" data-monthly="12" data-annual="10">
           <h3 class="plan-name">Standard</h3>
-          <p class="plan-description">For software teams managing projects, issues and development cycles.</p>
           <p class="plan-price"><strong>$12</strong><span>/ user / month</span></p>
           <p class="plan-billing">Billed monthly</p>
+          <p class="plan-description">For software teams managing projects, issues and development cycles.</p>
           <a class="plan-action cta" href="/onboarding?plan=standard&amp;billing=monthly">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
         </article>
         <article class="pricing-plan" data-plan="business" data-monthly="20" data-annual="17">
           <h3 class="plan-name">Business</h3>
-          <p class="plan-description">For growing software teams that need advanced collaboration and workspace controls.</p>
           <p class="plan-price"><strong>$20</strong><span>/ user / month</span></p>
           <p class="plan-billing">Billed monthly</p>
+          <p class="plan-description">For growing software teams that need advanced collaboration and workspace controls.</p>
           <a class="plan-action" href="/onboarding?plan=business&amp;billing=monthly">Get started <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19"/></svg></a>
         </article>
       </div>
